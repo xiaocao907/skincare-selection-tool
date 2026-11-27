@@ -5,7 +5,7 @@ import re
 
 ROOT = 'C:/Users/cg003/WorkBuddy/2026-11-23-13-36-46/'
 
-# ---------- 看板主样式（overseas-selection-v15.html） ----------
+# ---------- 看板主样式（overseas-selection-v16.html） ----------
 BOARD_CSS = """
 :root{--bg:#f4f6f9;--panel:#ffffff;--panel2:#f0f3f8;--line:#dfe4ec;--txt:#1f2733;--mut:#57606e;--dim:#8b95a5;
 --red:#d92d20;--green:#087443;--amber:#a15c00;--blue:#1f5fd6;--purple:#6d28d9}
@@ -225,8 +225,8 @@ def replace_style_block(path, new_css):
     print('已换肤:', path)
 
 
-replace_style_block(ROOT + 'overseas-selection-v15.html', BOARD_CSS)
-replace_style_block(ROOT + 'publish/tool-guide-v15.html', GUIDE_CSS)
+replace_style_block(ROOT + 'overseas-selection-v16.html', BOARD_CSS)
+replace_style_block(ROOT + 'publish/tool-guide-v16.html', GUIDE_CSS)
 replace_style_block(ROOT + 'publish/admin.html', ADMIN_CSS)
 
 # 生成器 login_css 整体替换
@@ -240,8 +240,8 @@ print('已换肤:', gpath)
 
 # 正文内联颜色残留（style 块已整体替换，这里只处理 body 里的 inline style）
 for p, mapping in [
-    (ROOT + 'overseas-selection-v15.html', {'#dcc9ff': '#6d28d9'}),
-    (ROOT + 'publish/tool-guide-v15.html', {'#dcc9ff': '#6d28d9'}),
+    (ROOT + 'overseas-selection-v16.html', {'#dcc9ff': '#6d28d9'}),
+    (ROOT + 'publish/tool-guide-v16.html', {'#dcc9ff': '#6d28d9'}),
     (ROOT + 'publish/admin.html', {'color:#94a3b8': 'color:#57606e'}),
 ]:
     s = open(p, encoding='utf-8').read()

@@ -3,7 +3,7 @@
 import re, json
 from pathlib import Path
 
-h = Path('overseas-selection-v15.html').read_text(encoding='utf-8')
+h = Path('overseas-selection-v16.html').read_text(encoding='utf-8')
 m = re.search(r'const DATA = (\{.*?\});\nconst ORDER = ', h, re.S)
 D = json.loads(m.group(1))
 ASIN = re.compile(r'^[A-Z0-9]{10}$')

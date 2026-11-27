@@ -3,7 +3,7 @@
 import re, json, io
 
 ROOT = 'C:/Users/cg003/WorkBuddy/2026-11-23-13-36-46/'
-src = open(ROOT + 'overseas-selection-v15.html', encoding='utf-8').read()
+src = open(ROOT + 'overseas-selection-v16.html', encoding='utf-8').read()
 blob_b64 = open(ROOT + 'data/_blob.b64', encoding='utf-8').read().strip()
 
 PUBLIC_CONFIG = {

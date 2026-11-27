@@ -5,7 +5,7 @@ import io, os
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
 SRC = os.path.join(ROOT, 'tool-guide-v14.html')
-OUT = os.path.join(ROOT, 'tool-guide-v15.html')
+OUT = os.path.join(ROOT, 'tool-guide-v16.html')
 s = io.open(SRC, encoding='utf-8').read()
 
 
@@ -18,7 +18,7 @@ def rep(old, new, cnt=1):
 
 
 # P0-4 文件引用：说明头部仍写对应 v13
-rep('本说明对应 overseas-selection-v13.html', '本说明对应 overseas-selection-v15.html')
+rep('本说明对应 overseas-selection-v13.html', '本说明对应 overseas-selection-v16.html')
 # P1-6 已移除指标版本标注补 V15
 rep('（竞品毛利率、供货价上限已从 V13/V14 移除）', '（竞品毛利率、供货价上限已从 V13/V14/V15 移除）')
 # P1-7 精华液边界：卖家份额是看板已删指标，非历史表缺列
@@ -84,7 +84,7 @@ rep('<p><b>Q：为什么几个商品毛利率一样？</b><br>A：它们映射�
     '<p><b>Q：为什么几个商品毛利率一样？</b><br>A：它们映射到了同一个规格。V15 的粒度是「我的规格」，不是「竞品 ASIN」。需要区分时，给它们各自指定不同规格或新增规格行。</p>\n<p><b>Q：规格表为什么只看到 1 个品类的规格？</b><br>A：规格表与品类默认规格按「当前产品分组」筛选，只显示该分组，方便逐个品类管理。切换顶部品类标签会自动同步；也可用规格表顶部的「当前产品分组」下拉切换。</p>\n<p><b>Q：品牌名后面的 ↗ 链接是什么？</b><br>A：优先是该品牌的 Amazon 店铺链接（来自卖家精灵导出或页面采集），标注「店铺」；少数品牌没有店铺链接时用该品类下它的代表性商品链接，标注「代表品」。都可点开核对。</p>\n<p><b>Q：商品标题为什么是英文？</b><br>A：为满足核对需要，标题统一改用原始 Amazon 链接的商品原版英文标题（来自卖家精灵导出或商品页采集），不使用中文译名。可点「查看商品」核对。</p>')
 
 rep('本说明对应文件：<code>overseas-selection-v14.html</code>。构建脚本：<code>data/build_v14.py</code>；回归测试：<code>data/test_v14.js</code>（当前 50 项全通过）。',
-    '本说明对应文件：<code>overseas-selection-v15.html</code>。构建脚本：<code>data/build_v15.py</code>（看板改造）+ <code>data/patch_data_v15.py</code>（数据修补：英文标题/品牌链接/关键词TOP20）；回归测试：<code>data/test_v15.js</code>（当前 65 项全通过）。')
+    '本说明对应文件：<code>overseas-selection-v16.html</code>。构建脚本：<code>data/build_v16.py</code>（看板改造）+ <code>data/patch_data_v16.py</code>（数据修补：英文标题/品牌链接/关键词TOP20）；回归测试：<code>data/test_v16.js</code>（当前 65 项全通过）。')
 
 io.open(OUT, 'w', encoding='utf-8').write(s)
 print('written', OUT)

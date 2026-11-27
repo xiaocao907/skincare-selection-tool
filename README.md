@@ -80,8 +80,8 @@
 ├── publish/                    # 发布页（线上运行的三个页面）
 │   ├── index.html              # 选品看板 + 登录门禁
 │   ├── admin.html              # 后台管理
-│   └── tool-guide-v15.html     # 使用说明
-├── overseas-selection-v15.html # 看板源文件
+│   └── tool-guide-v16.html     # 使用说明
+├── overseas-selection-v16.html # 看板源文件
 ├── 关键词/                      # 各品类关键词导出 xlsx（20 个）
 ├── 当前综合数据/                # 当前卖家精灵数据 xlsx（9 个）
 ├── 历史数据/                    # 历史原始导出 xlsx（8 个）
@@ -113,7 +113,7 @@
 
 | 测试套件 | 项数 |
 | --- | --- |
-| 看板功能 `test_v15.js` | 44 |
+| 看板功能 `test_v16.js` | 44 |
 | 登录/注册鉴权 `test_auth_v16.js` | 19 |
 | 后台管理 `test_admin_v16.js` | 35 |
 | Excel 导入内核 `test_import_core.js` | 25 |
@@ -131,4 +131,4 @@
 - 评分为 Amazon 页面真实抓取但覆盖不全，未显示即未采到。
 - 关键词布局只看类目通用词，品牌词的高需供比不代表蓝海。
 
-> 详细的数据口径、字段词典、趋势算法、导入流程见 [`publish/tool-guide-v15.html`](publish/tool-guide-v15.html)。
+> 详细的数据口径、字段词典、趋势算法、导入流程见 [`publish/tool-guide-v16.html`](publish/tool-guide-v16.html)。

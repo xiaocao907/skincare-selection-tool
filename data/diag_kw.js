@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm');
-const s=fs.readFileSync('overseas-selection-v15.html','utf8');
+const s=fs.readFileSync('overseas-selection-v16.html','utf8');
 // 列顶层常量
 const re=/^const ([A-Za-z0-9_]+)\s*=/gm; let m;
 console.log('=== 顶层 const ===');

@@ -2,7 +2,7 @@
 """源看板：分组行显示导入时间。前端由生成器读取源看板生成。"""
 import io, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-p = os.path.join(ROOT, 'overseas-selection-v15.html')
+p = os.path.join(ROOT, 'overseas-selection-v16.html')
 s = io.open(p, encoding='utf-8').read()
 
 # 1) 样式：在 CSS 末尾（</style> 前）加 .gtime

@@ -134,8 +134,8 @@ Branch 'main' set up to track remote branch 'main' from 'origin'.
 把下面这些**核心文件/文件夹**拖进上传区域（可以一次多选）：
 
 ```
-publish/                    （3 个文件：index.html、admin.html、tool-guide-v15.html）
-overseas-selection-v15.html （源看板）
+publish/                    （3 个文件：index.html、admin.html、tool-guide-v16.html）
+overseas-selection-v16.html （源看板）
 v16-更新说明.md             （本次更新说明）
 ```
 

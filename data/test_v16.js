@@ -3,7 +3,7 @@ const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
 const ROOT = path.dirname(__dirname);
-const html = fs.readFileSync(path.join(ROOT, 'overseas-selection-v15.html'), 'utf8');
+const html = fs.readFileSync(path.join(ROOT, 'overseas-selection-v16.html'), 'utf8');
 const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
 let pass = 0, fail = 0;

@@ -40,12 +40,12 @@ for cat,name in catfile.items():
     print(f'[{cat}] 英文标题ASIN {len(titles)}, 品牌链接品牌 {len(brandlinks)}')
 
 # 对照 V15 DATA：中文标题能否被英文覆盖 + 品牌链接覆盖
-h=open(os.path.join(base,'overseas-selection-v15.html'),encoding='utf-8').read()
+h=open(os.path.join(base,'overseas-selection-v16.html'),encoding='utf-8').read()
 a=h.index('const DATA = '); b=h.index('\nconst ORDER = ',a)
 ctx={}; import subprocess
 # 用 node 导出 DATA 到 json
 jf=os.path.join(os.path.dirname(__file__),'dump_data.js')
-raw=subprocess.check_output(['node',jf,os.path.join(base,'overseas-selection-v15.html')]).decode('utf-8')
+raw=subprocess.check_output(['node',jf,os.path.join(base,'overseas-selection-v16.html')]).decode('utf-8')
 D=json.loads(raw)
 
 print('\n=== 中文标题覆盖评估 ===')

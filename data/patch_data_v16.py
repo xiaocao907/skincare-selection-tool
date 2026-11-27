@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""V15 数据层修补（在 build_v15.py 之后运行）：
+"""V15 数据层修补（在 build_v16.py 之后运行）：
 1) 品牌份额每个品牌补真实店铺链接（Excel 品牌链接 / 八爪鱼 Brand_URL）；
 2) 竞品/销量标题改为原版英文（Excel 同 ASIN 英文行 / 八爪鱼补采 Title）；
 3) 关键词布局只保留 TOP20（按搜索量降序，数据层裁剪 + 渲染标注）。
@@ -9,7 +9,7 @@ import io, os, re, json, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
-HTML = os.path.join(ROOT, 'overseas-selection-v15.html')
+HTML = os.path.join(ROOT, 'overseas-selection-v16.html')
 sys.path.insert(0, BASE)
 from xlsx_read import read
 

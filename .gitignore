@@ -16,6 +16,9 @@ _v15_script.js
 data/inspect_output.txt
 data/rebuild_output.txt
 
+# 本地检阅清单（仅给用户查看，不进仓库）
+GitHub仓库文件检阅清单.md
+
 # 系统文件
 .DS_Store
 Thumbs.db

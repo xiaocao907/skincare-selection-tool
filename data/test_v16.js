@@ -64,7 +64,7 @@ ok('排序下拉无毛利率项', !/按我的供货毛利率/.test(html));
 ok('卖家份额已移除', !/卖家份额|id="sellers"/.test(html));
 ok('关键词带次/月', /次\/月/.test(html));
 ok('9 个 tab', el('tabs').innerHTML.split('data-c=').length - 1 === 9);
-ok('V15 标题与徽标', /跨境护肤品选品决策看板 V15/.test(html) && /V15 选品决策版/.test(html));
+ok('V16 标题与徽标', /跨境护肤品选品决策看板 V16/.test(html) && /V16 选品决策版/.test(html));
 ok('旧手填面板已移除', !/仅手动填写 · 系统不推算/.test(html) && !/id="pfResetRow"/.test(html));
 
 // ---- 公式计算 ----

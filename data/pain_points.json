@@ -1,0 +1,964 @@
+{
+ "depilatory": {
+  "label": "脱毛膏",
+  "totalReviews": 30,
+  "negativeCount": 11,
+  "dropped": [],
+  "themeCounts": {
+   "刺激/灼伤/过敏": 6,
+   "效果不明显/无效": 4,
+   "贴合/使用不便": 1,
+   "其他": 1,
+   "气味难闻": 2
+  },
+  "examples": {
+   "刺激/灼伤/过敏": [
+    {
+     "asin": "B0BG1T2DTZ",
+     "rating": 1,
+     "text": "This product is completely useless. I bought it because I'm almost 7 months pregnant and shaving is becoming too difficult. I tried leaving it on for 2 minutes, for 6 minutes, and then for 10 minutes. It had zero effect besides stinging my skin afterwards. I'm very frustrated.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2IPE8PVZRHLMB",
+     "date": "2026-11-19"
+    },
+    {
+     "asin": "B0BNP6LPGR",
+     "rating": 1,
+     "text": "Despite the product being marketed as made for the face and \"soothing\", it tingled immediately upon contact with my skin and after 10 minutes (as per the directions) it gave me burns on my face so uhhhh don't use this lol",
+     "url": "https://www.amazon.com/gp/customer-reviews/R18WZHY07GEQZJ",
+     "date": "2026-11-04"
+    },
+    {
+     "asin": "B0BSVL8T6B",
+     "rating": 1,
+     "text": "I've used this twice. The first time  it caused a burning sensation. The second time this product absolutely gave me chemical burns. I followed the instructions 100%",
+     "url": "https://www.amazon.com/gp/customer-reviews/R10GC9QLEY3PQ6",
+     "date": "2026-11-17"
+    }
+   ],
+   "效果不明显/无效": [
+    {
+     "asin": "B0BSVL8T6B",
+     "rating": 2,
+     "text": "I have tried this product twice since purchasing it both times it didn’t remove my hair and I still had to go back and shave… the first time I didn’t have a reaction but the second time I did leaving red patches on my legs so definitely not recommended if your skin is sensitive… ",
+     "url": "https://www.amazon.com/gp/customer-reviews/R7V5FZSAG0DIQ",
+     "date": "2026-11-15"
+    },
+    {
+     "asin": "B0BG1T2DTZ",
+     "rating": 1,
+     "text": "This product is completely useless. I bought it because I'm almost 7 months pregnant and shaving is becoming too difficult. I tried leaving it on for 2 minutes, for 6 minutes, and then for 10 minutes. It had zero effect besides stinging my skin afterwards. I'm very frustrated.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2IPE8PVZRHLMB",
+     "date": "2026-11-19"
+    },
+    {
+     "asin": "B0BNP6LPGR",
+     "rating": 1,
+     "text": "Waste of money, I wouldn't buy it again. I put this on my chin and left it on for 4 minutes and it didn't remove any hairs.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1I9997NU46CO0",
+     "date": "2026-11-17"
+    }
+   ],
+   "贴合/使用不便": [
+    {
+     "asin": "B0BG1T2DTZ",
+     "rating": 1,
+     "text": "This product is completely useless. I bought it because I'm almost 7 months pregnant and shaving is becoming too difficult. I tried leaving it on for 2 minutes, for 6 minutes, and then for 10 minutes. It had zero effect besides stinging my skin afterwards. I'm very frustrated.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2IPE8PVZRHLMB",
+     "date": "2026-11-19"
+    }
+   ],
+   "其他": [
+    {
+     "asin": "B0BNP6LPGR",
+     "rating": 2,
+     "text": "I bought this because it's designed for sensitive skin. Be aware that this stuff is strong! I left it on for 5 mins and when I gently removed it my skin felt prickly and slightly numb to touch. I needed to use an ice pack to stop any swelling. Do not recommend for those with sens",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1F2SLK5HRRA30",
+     "date": "2026-11-12"
+    }
+   ],
+   "气味难闻": [
+    {
+     "asin": "B0BSVL8T6B",
+     "rating": 2,
+     "text": "I have tried this product twice since purchasing it both times it didn’t remove my hair and I still had to go back and shave… the first time I didn’t have a reaction but the second time I did leaving red patches on my legs so definitely not recommended if your skin is sensitive… ",
+     "url": "https://www.amazon.com/gp/customer-reviews/R7V5FZSAG0DIQ",
+     "date": "2026-11-15"
+    },
+    {
+     "asin": "B0BSVL8T6B",
+     "rating": 3,
+     "text": "Works amazing but they lied about it not stinking it smells like rotten puss juice",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2F4U4TE0LJN71",
+     "date": "2026-11-16"
+    }
+   ]
+  },
+  "allNegative": [
+   {
+    "asin": "B0BG1T2DTZ",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "Useless Product",
+    "content": "This product is completely useless. I bought it because I'm almost 7 months pregnant and shaving is becoming too difficult. I tried leaving it on for 2 minutes, for 6 minutes, and then for 10 minutes. It had zero effect besides stinging my skin afterwards. I'm very frustrated.",
+    "date": "2026-11-19",
+    "url": "https://www.amazon.com/gp/customer-reviews/R2IPE8PVZRHLMB",
+    "verified": true,
+    "themes": [
+     "刺激/灼伤/过敏",
+     "效果不明显/无效",
+     "贴合/使用不便"
+    ]
+   },
+   {
+    "asin": "B0BG1T2DTZ",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "Not recommend this product..",
+    "content": "It work but not completely clear and after apply the product and my skin got hot and pain .. not recommended this product..",
+    "date": "2026-11-20",
+    "url": "https://www.amazon.com/gp/customer-reviews/R13WCJPKDH49FE",
+    "verified": true,
+    "themes": [
+     "刺激/灼伤/过敏"
+    ]
+   },
+   {
+    "asin": "B0BNP6LPGR",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "it didn't remove any hair",
+    "content": "Waste of money, I wouldn't buy it again. I put this on my chin and left it on for 4 minutes and it didn't remove any hairs.",
+    "date": "2026-11-17",
+    "url": "https://www.amazon.com/gp/customer-reviews/R1I9997NU46CO0",
+    "verified": true,
+    "themes": [
+     "效果不明显/无效"
+    ]
+   },
+   {
+    "asin": "B0BNP6LPGR",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "OUCH",
+    "content": "Despite the product being marketed as made for the face and \"soothing\", it tingled immediately upon contact with my skin and after 10 minutes (as per the directions) it gave me burns on my face so uhhhh don't use this lol",
+    "date": "2026-11-04",
+    "url": "https://www.amazon.com/gp/customer-reviews/R18WZHY07GEQZJ",
+    "verified": true,
+    "themes": [
+     "刺激/灼伤/过敏"
+    ]
+   },
+   {
+    "asin": "B0BNP6LPGR",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "Burns",
+    "content": "Burning for an extended time. I would not recommend ever. Not worth it. I’d prefer to pluck or wax",
+    "date": "2026-11-05",
+    "url": "https://www.amazon.com/gp/customer-reviews/R3CHYJMYIPK9LA",
+    "verified": true,
+    "themes": [
+     "刺激/灼伤/过敏"
+    ]
+   },
+   {
+    "asin": "B0BNP6LPGR",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "Does not work don't waste your money",
+    "content": "Does not work don't waste your money",
+    "date": "2026-11-08",
+    "url": "https://www.amazon.com/gp/customer-reviews/R6K2GFIU9TYL0",
+    "verified": true,
+    "themes": [
+     "效果不明显/无效"
+    ]
+   },
+   {
+    "asin": "B0BNP6LPGR",
+    "brand": "",
+    "prod": "",
+    "rating": 2,
+    "title": "Not recommended for sensitive skin!",
+    "content": "I bought this because it's designed for sensitive skin. Be aware that this stuff is strong! I left it on for 5 mins and when I gently removed it my skin felt prickly and slightly numb to touch. I needed to use an ice pack to stop any swelling. Do not recommend for those with sensitive skin!",
+    "date": "2026-11-12",
+    "url": "https://www.amazon.com/gp/customer-reviews/R1F2SLK5HRRA30",
+    "verified": true,
+    "themes": [
+     "其他"
+    ]
+   },
+   {
+    "asin": "B0BNP6LPGR",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "Burned my skin immediately",
+    "content": "Burned my skin immediately and it was red for a day and now my skin is peeling. Throwing it away. Terrible purchase.",
+    "date": "2026-11-19",
+    "url": "https://www.amazon.com/gp/customer-reviews/RAYYYIV5BAWV0",
+    "verified": true,
+    "themes": [
+     "刺激/灼伤/过敏"
+    ]
+   },
+   {
+    "asin": "B0BSVL8T6B",
+    "brand": "",
+    "prod": "",
+    "rating": 3,
+    "title": "Review",
+    "content": "Works amazing but they lied about it not stinking it smells like rotten puss juice",
+    "date": "2026-11-16",
+    "url": "https://www.amazon.com/gp/customer-reviews/R2F4U4TE0LJN71",
+    "verified": true,
+    "themes": [
+     "气味难闻"
+    ]
+   },
+   {
+    "asin": "B0BSVL8T6B",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "Chemical burns",
+    "content": "I've used this twice. The first time  it caused a burning sensation. The second time this product absolutely gave me chemical burns. I followed the instructions 100%",
+    "date": "2026-11-17",
+    "url": "https://www.amazon.com/gp/customer-reviews/R10GC9QLEY3PQ6",
+    "verified": true,
+    "themes": [
+     "刺激/灼伤/过敏"
+    ]
+   },
+   {
+    "asin": "B0BSVL8T6B",
+    "brand": "",
+    "prod": "",
+    "rating": 2,
+    "title": "Doesn’t remove hair well.",
+    "content": "I have tried this product twice since purchasing it both times it didn’t remove my hair and I still had to go back and shave… the first time I didn’t have a reaction but the second time I did leaving red patches on my legs so definitely not recommended if your skin is sensitive… the two positives is it didn’t stink to bad it had a slight odor but not to bad and it does leave the skin soft. Although not worth it if I’m still hairy after, and my hair isn’t that thick.",
+    "date": "2026-11-15",
+    "url": "https://www.amazon.com/gp/customer-reviews/R7V5FZSAG0DIQ",
+    "verified": true,
+    "themes": [
+     "气味难闻",
+     "效果不明显/无效"
+    ]
+   }
+  ]
+ },
+ "bodylotion": {
+  "label": "身体乳",
+  "totalReviews": 31,
+  "negativeCount": 7,
+  "dropped": [
+   {
+    "reason": "跨品类错配",
+    "text": "It's a really nice case. I dont actually use cases on any ph"
+   },
+   {
+    "reason": "内容过短",
+    "text": "👍🏿"
+   }
+  ],
+  "themeCounts": {
+   "贴合/使用不便": 2,
+   "包装/分量不足": 3,
+   "效果不明显/无效": 1,
+   "气味难闻": 3,
+   "刺激/灼伤/过敏": 1,
+   "其他": 1
+  },
+  "examples": {
+   "贴合/使用不便": [
+    {
+     "asin": "B07BRDVQ4B",
+     "rating": 3,
+     "text": "I would give the lotion 5 stars, but the product has a plunger problem.  I have been buying/using this Amlactin for many years and have had trouble with about half the plungers on the bottle.  Each time I have to figure out how to get around not being able to just use the lotion.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3GQ3TR3FQ7RL4",
+     "date": "2026-11-19"
+    },
+    {
+     "asin": "B07BRDVQ4B",
+     "rating": 1,
+     "text": "I am a long time user of Amlactin The pumper on this does not work. I received it  over a month ago and just started to use after my last bottle was used up. It is passed the return date to exchange",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1NNVICC4XTK4W",
+     "date": "2026-11-19"
+    }
+   ],
+   "包装/分量不足": [
+    {
+     "asin": "B07BRDVQ4B",
+     "rating": 3,
+     "text": "I would give the lotion 5 stars, but the product has a plunger problem.  I have been buying/using this Amlactin for many years and have had trouble with about half the plungers on the bottle.  Each time I have to figure out how to get around not being able to just use the lotion.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3GQ3TR3FQ7RL4",
+     "date": "2026-11-19"
+    },
+    {
+     "asin": "B07BRDVQ4B",
+     "rating": 1,
+     "text": "I am a long time user of Amlactin The pumper on this does not work. I received it  over a month ago and just started to use after my last bottle was used up. It is passed the return date to exchange",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1NNVICC4XTK4W",
+     "date": "2026-11-19"
+    },
+    {
+     "asin": "B07BRDVQ4B",
+     "rating": 1,
+     "text": "The bottle I received was only 2/3 full and the pump did not work.  I believe it was a dishonest return that no-one checked.  I decided to keep it so that no one else would get stuck with it.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2C5S8DR59DY6X",
+     "date": "2026-11-19"
+    }
+   ],
+   "效果不明显/无效": [
+    {
+     "asin": "B07BRDVQ4B",
+     "rating": 1,
+     "text": "I am a long time user of Amlactin The pumper on this does not work. I received it  over a month ago and just started to use after my last bottle was used up. It is passed the return date to exchange",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1NNVICC4XTK4W",
+     "date": "2026-11-19"
+    }
+   ],
+   "气味难闻": [
+    {
+     "asin": "B07BRDVQ4B",
+     "rating": 1,
+     "text": "This smells so bad I cannot even use it. I've tried several times to use it, but just cannot get past the smell. It is an awful, overpowering ammonia smell. Like male cat pee litter box. But worse. I put this under my sink after trying to use it a few times when I first got it a ",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1NXZFQOWTXAP4",
+     "date": "2026-11-10"
+    },
+    {
+     "asin": "B07BRDVQ4B",
+     "rating": 2,
+     "text": "I’ve only used twice. The formula is a bit thick, but it doesn’t bother me as I have dry skin. I applied at night before bed and my skin was soft in the morning. However, I can’t take the ammonia/cat pee smell. It lasts way longer than a few minutes. I have to go back to glycolic",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2EZ1UVDF0UY4E",
+     "date": "2026-11-19"
+    },
+    {
+     "asin": "B00DG8EZKO",
+     "rating": 1,
+     "text": "I wish I could like this product since my hands are so dry and it does feel nice on the skin and make them soft but it is so heavily perfumed that it gives me a headache and makes me nauseous. Not sure why they made it smell like this but had to return so buyer beware.",
+     "url": "https://www.amazon.com/gp/customer-reviews/RCKW9V006B9LF",
+     "date": "2026-11-20"
+    }
+   ],
+   "刺激/灼伤/过敏": [
+    {
+     "asin": "B07BRDVQ4B",
+     "rating": 1,
+     "text": "This smells so bad I cannot even use it. I've tried several times to use it, but just cannot get past the smell. It is an awful, overpowering ammonia smell. Like male cat pee litter box. But worse. I put this under my sink after trying to use it a few times when I first got it a ",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1NXZFQOWTXAP4",
+     "date": "2026-11-10"
+    }
+   ],
+   "其他": [
+    {
+     "asin": "B00DG8EZKO",
+     "rating": 1,
+     "text": "Amazon brand lotion works way better.  This stuff is like water.  Lasts 72 minutes not hours.",
+     "url": "https://www.amazon.com/gp/customer-reviews/RRG267T7JHGB7",
+     "date": "2026-11-17"
+    }
+   ]
+  },
+  "allNegative": [
+   {
+    "asin": "B07BRDVQ4B",
+    "brand": "Amlactin",
+    "prod": "Amlactin Daily Nourish Body Lotion, 12% Lactic Acid, 14.1 oz",
+    "rating": 3,
+    "title": "GREAT LOTION - POOR PLUNGER TO GET THE LOTION",
+    "content": "I would give the lotion 5 stars, but the product has a plunger problem.  I have been buying/using this Amlactin for many years and have had trouble with about half the plungers on the bottle.  Each time I have to figure out how to get around not being able to just use the lotion.  Amlactin PLEASE FIX YOUR PLUNGERS.",
+    "date": "2026-11-19",
+    "url": "https://www.amazon.com/gp/customer-reviews/R3GQ3TR3FQ7RL4",
+    "verified": true,
+    "themes": [
+     "贴合/使用不便",
+     "包装/分量不足"
+    ]
+   },
+   {
+    "asin": "B07BRDVQ4B",
+    "brand": "Amlactin",
+    "prod": "Amlactin Daily Nourish Body Lotion, 12% Lactic Acid, 14.1 oz",
+    "rating": 1,
+    "title": "Pumper doesn’t work. Can I get a replacement",
+    "content": "I am a long time user of Amlactin The pumper on this does not work. I received it  over a month ago and just started to use after my last bottle was used up. It is passed the return date to exchange",
+    "date": "2026-11-19",
+    "url": "https://www.amazon.com/gp/customer-reviews/R1NNVICC4XTK4W",
+    "verified": true,
+    "themes": [
+     "效果不明显/无效",
+     "贴合/使用不便",
+     "包装/分量不足"
+    ]
+   },
+   {
+    "asin": "B07BRDVQ4B",
+    "brand": "Amlactin",
+    "prod": "Amlactin Daily Nourish Body Lotion, 12% Lactic Acid, 14.1 oz",
+    "rating": 1,
+    "title": "The bottle I received was only 2/3 full and the pump did not work",
+    "content": "The bottle I received was only 2/3 full and the pump did not work.  I believe it was a dishonest return that no-one checked.  I decided to keep it so that no one else would get stuck with it.",
+    "date": "2026-11-19",
+    "url": "https://www.amazon.com/gp/customer-reviews/R2C5S8DR59DY6X",
+    "verified": true,
+    "themes": [
+     "包装/分量不足"
+    ]
+   },
+   {
+    "asin": "B07BRDVQ4B",
+    "brand": "Amlactin",
+    "prod": "Amlactin Daily Nourish Body Lotion, 12% Lactic Acid, 14.1 oz",
+    "rating": 2,
+    "title": "Can’t take the ammonia smell",
+    "content": "I’ve only used twice. The formula is a bit thick, but it doesn’t bother me as I have dry skin. I applied at night before bed and my skin was soft in the morning. However, I can’t take the ammonia/cat pee smell. It lasts way longer than a few minutes. I have to go back to glycolic acid-based lotion.",
+    "date": "2026-11-19",
+    "url": "https://www.amazon.com/gp/customer-reviews/R2EZ1UVDF0UY4E",
+    "verified": true,
+    "themes": [
+     "气味难闻"
+    ]
+   },
+   {
+    "asin": "B07BRDVQ4B",
+    "brand": "Amlactin",
+    "prod": "Amlactin Daily Nourish Body Lotion, 12% Lactic Acid, 14.1 oz",
+    "rating": 1,
+    "title": "Can't even use it-horrendous smell!",
+    "content": "This smells so bad I cannot even use it. I've tried several times to use it, but just cannot get past the smell. It is an awful, overpowering ammonia smell. Like male cat pee litter box. But worse. I put this under my sink after trying to use it a few times when I first got it a couple of months ago and just got it back out and tried again but nope, just can't do it. It is heavy lotion but absorbs well. It stays sticky for a little while and as that improves the smell does very slightly fade, but not enough to tolerate it. It also makes me itch at my inner elbows. I was hoping to use this for crepey skin on my upper arms and forearms. This is supposed to be the improved formula. I'm scared to know what the original was like!!",
+    "date": "2026-11-10",
+    "url": "https://www.amazon.com/gp/customer-reviews/R1NXZFQOWTXAP4",
+    "verified": true,
+    "themes": [
+     "刺激/灼伤/过敏",
+     "气味难闻"
+    ]
+   },
+   {
+    "asin": "B00DG8EZKO",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "It Reaks ! You’ve been warned",
+    "content": "I wish I could like this product since my hands are so dry and it does feel nice on the skin and make them soft but it is so heavily perfumed that it gives me a headache and makes me nauseous. Not sure why they made it smell like this but had to return so buyer beware.",
+    "date": "2026-11-20",
+    "url": "https://www.amazon.com/gp/customer-reviews/RCKW9V006B9LF",
+    "verified": true,
+    "themes": [
+     "气味难闻"
+    ]
+   },
+   {
+    "asin": "B00DG8EZKO",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "Junk",
+    "content": "Amazon brand lotion works way better.  This stuff is like water.  Lasts 72 minutes not hours.",
+    "date": "2026-11-17",
+    "url": "https://www.amazon.com/gp/customer-reviews/RRG267T7JHGB7",
+    "verified": true,
+    "themes": [
+     "其他"
+    ]
+   }
+  ]
+ },
+ "sleepmask": {
+  "label": "睡眠面膜",
+  "totalReviews": 60,
+  "negativeCount": 7,
+  "dropped": [
+   {
+    "reason": "内容过短",
+    "text": "Burned"
+   }
+  ],
+  "themeCounts": {
+   "其他": 2,
+   "贴合/使用不便": 1,
+   "效果不明显/无效": 1,
+   "气味难闻": 2,
+   "刺激/灼伤/过敏": 1
+  },
+  "examples": {
+   "其他": [
+    {
+     "asin": "B0B2RM68G2",
+     "rating": 1,
+     "text": "Wouldn't stay on my face and didnt feel or see a difference sadly",
+     "url": "https://www.amazon.com/gp/customer-reviews/RW3EA8JKW5NBM",
+     "date": "2026-11-20"
+    },
+    {
+     "asin": "B0GYX9GFWH",
+     "rating": 2,
+     "text": "No great shakes",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3JKE4OONAB13A",
+     "date": "2026-11-18"
+    }
+   ],
+   "贴合/使用不便": [
+    {
+     "asin": "B0B2RM68G2",
+     "rating": 1,
+     "text": "I am extremely disappointed.  It came out of the package torn in pieces and will not adhere to my face and just folds away.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R349MYIX7OPBMN",
+     "date": "2026-11-21"
+    }
+   ],
+   "效果不明显/无效": [
+    {
+     "asin": "B0BRMYHMS5",
+     "rating": 3,
+     "text": "I'm big on face masks and keeping my skin hydrated, and I absolutely love those collagen masks that you leave on for hours until they turn clear. Unfortunately, this one just didn't impress me. I do think it adds a little extra hydration when applied over your skincare at night, ",
+     "url": "https://www.amazon.com/gp/customer-reviews/R11H1XXVHIADJM",
+     "date": "2026-11-13"
+    }
+   ],
+   "气味难闻": [
+    {
+     "asin": "B0GYX9GFWH",
+     "rating": 1,
+     "text": "The fragrance is unbearable. I am not even sensitive to fragrance and could not stand this on my face for more that two minutes. I got such a bad headache. I am using the rest as very expensive foot masks.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R21IZTRGVCZY7F",
+     "date": "2026-11-11"
+    },
+    {
+     "asin": "B0GYX9GFWH",
+     "rating": 2,
+     "text": "i like medicube products but prefer products without fragrance. especially for overnight masks.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1WEXG5G11YQEX",
+     "date": "2026-11-19"
+    }
+   ],
+   "刺激/灼伤/过敏": [
+    {
+     "asin": "B0GYX9GFWH",
+     "rating": 1,
+     "text": "this face masks while comfortable, gave my skin a notable allergic reaction. Making my entire face read after using it.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1YJX3EJLNNTP3",
+     "date": "2026-11-08"
+    }
+   ]
+  },
+  "allNegative": [
+   {
+    "asin": "B0B2RM68G2",
+    "brand": "BIODANCE",
+    "prod": "BIODANCE Bio-Collagen Real Deep Mask for Hydrating & Plumping (4ea)",
+    "rating": 1,
+    "title": "Wouldn't stay on my face and didnt feel or see a difference",
+    "content": "Wouldn't stay on my face and didnt feel or see a difference sadly",
+    "date": "2026-11-20",
+    "url": "https://www.amazon.com/gp/customer-reviews/RW3EA8JKW5NBM",
+    "verified": true,
+    "themes": [
+     "其他"
+    ]
+   },
+   {
+    "asin": "B0B2RM68G2",
+    "brand": "BIODANCE",
+    "prod": "BIODANCE Bio-Collagen Real Deep Mask for Hydrating & Plumping (4ea)",
+    "rating": 1,
+    "title": "pieces and will not stay on my face and just peels away",
+    "content": "I am extremely disappointed.  It came out of the package torn in pieces and will not adhere to my face and just folds away.",
+    "date": "2026-11-21",
+    "url": "https://www.amazon.com/gp/customer-reviews/R349MYIX7OPBMN",
+    "verified": true,
+    "themes": [
+     "贴合/使用不便"
+    ]
+   },
+   {
+    "asin": "B0BRMYHMS5",
+    "brand": "medicube",
+    "prod": "medicube Wrapping Mask Collagen - Overnight Peel Off Facial Mask",
+    "rating": 3,
+    "title": "it adds a little extra hydration but didn't notice enough of a difference",
+    "content": "I'm big on face masks and keeping my skin hydrated, and I absolutely love those collagen masks that you leave on for hours until they turn clear. Unfortunately, this one just didn't impress me. I do think it adds a little extra hydration when applied over your skincare at night, but the difference was pretty minimal for me. If you're just looking for a small boost of hydration, it might be worth trying, but I personally didn't notice enough of a difference to justify repurchasing. It's not a bad mask, just a little underwhelming compared to others I've tried.",
+    "date": "2026-11-13",
+    "url": "https://www.amazon.com/gp/customer-reviews/R11H1XXVHIADJM",
+    "verified": true,
+    "themes": [
+     "效果不明显/无效"
+    ]
+   },
+   {
+    "asin": "B0GYX9GFWH",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "The fragrance is unbearable but could not stand this on my face",
+    "content": "The fragrance is unbearable. I am not even sensitive to fragrance and could not stand this on my face for more that two minutes. I got such a bad headache. I am using the rest as very expensive foot masks.",
+    "date": "2026-11-11",
+    "url": "https://www.amazon.com/gp/customer-reviews/R21IZTRGVCZY7F",
+    "verified": true,
+    "themes": [
+     "气味难闻"
+    ]
+   },
+   {
+    "asin": "B0GYX9GFWH",
+    "brand": "",
+    "prod": "",
+    "rating": 2,
+    "title": "fragrance",
+    "content": "i like medicube products but prefer products without fragrance. especially for overnight masks.",
+    "date": "2026-11-19",
+    "url": "https://www.amazon.com/gp/customer-reviews/R1WEXG5G11YQEX",
+    "verified": true,
+    "themes": [
+     "气味难闻"
+    ]
+   },
+   {
+    "asin": "B0GYX9GFWH",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "this face masks but gave my skin a notable allergic reaction",
+    "content": "this face masks while comfortable, gave my skin a notable allergic reaction. Making my entire face read after using it.",
+    "date": "2026-11-08",
+    "url": "https://www.amazon.com/gp/customer-reviews/R1YJX3EJLNNTP3",
+    "verified": true,
+    "themes": [
+     "刺激/灼伤/过敏"
+    ]
+   },
+   {
+    "asin": "B0GYX9GFWH",
+    "brand": "",
+    "prod": "",
+    "rating": 2,
+    "title": "Poor",
+    "content": "No great shakes",
+    "date": "2026-11-18",
+    "url": "https://www.amazon.com/gp/customer-reviews/R3JKE4OONAB13A",
+    "verified": true,
+    "themes": [
+     "其他"
+    ]
+   }
+  ]
+ },
+ "neck": {
+  "label": "颈部护理",
+  "totalReviews": 40,
+  "negativeCount": 14,
+  "dropped": [
+   {
+    "reason": "跨品类错配",
+    "text": "This is a perfect stocking stuffer gift idea for all the spe"
+   },
+   {
+    "reason": "内容过短",
+    "text": "Goid"
+   }
+  ],
+  "themeCounts": {
+   "其他": 6,
+   "包装/分量不足": 1,
+   "刺激/灼伤/过敏": 4,
+   "效果不明显/无效": 4,
+   "气味难闻": 1
+  },
+  "examples": {
+   "其他": [
+    {
+     "asin": "B0GVQ6NYR3",
+     "rating": 3,
+     "text": "Not sure if it works.  I’ve been using this cream consistently in my Neck for several weeks.  AM and PM  Not greasy.  Has a smooth texture.  And absorbs well.  But other than maybe making my neck softer there has been no change in my tech wrinkles.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1ZOKE9HOV5SBS",
+     "date": "2026-11-17"
+    },
+    {
+     "asin": "B0CGB215HR",
+     "rating": 2,
+     "text": "I only use it for one mth not seeing to much difference yet",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3U0ESOLGJ6XX0",
+     "date": "2026-11-18"
+    },
+    {
+     "asin": "B01B5D3VOC",
+     "rating": 3,
+     "text": "Better than a lot of products but doesn’t do a lot for me.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R1QP4A22MORPBI",
+     "date": "2026-11-09"
+    }
+   ],
+   "包装/分量不足": [
+    {
+     "asin": "B0GVQ6NYR3",
+     "rating": 3,
+     "text": "It makes my skin very soft but there is not very much in the tube and it kinda hurts my jawline, it's skinny.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3W2M93N9JVPEB",
+     "date": "2026-11-20"
+    }
+   ],
+   "刺激/灼伤/过敏": [
+    {
+     "asin": "B0CGB215HR",
+     "rating": 2,
+     "text": "I bought this and started using this in July 2026. It absolutely does not work for me after 4 months of consistent use. No noticeable difference at all. I gave 2 stars because it does moisturize. I will continue to use it for the moisturizing effect and I'm not wasting $40.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3NZQ766YFMQR6",
+     "date": "2026-11-13"
+    },
+    {
+     "asin": "B01B5D3VOC",
+     "rating": 1,
+     "text": "This is the second time I bought this from Amazon. The first time it worked great, I would say I saw slight improvements. But this time I kept getting rashes. I put on medicated ointment, and it took a week before it would go away. Did I get a contaminated item?",
+     "url": "https://www.amazon.com/gp/customer-reviews/R31JJD0MZC27QH",
+     "date": "2026-11-03"
+    },
+    {
+     "asin": "B01B5D3VOC",
+     "rating": 1,
+     "text": "Horrible rash on my neck- had to go to the doctor and get a prescription. Contacted the seller and they unhelpfully suggested I go to the doctor- no refund. I am supposed to go to my niece’s wedding this weekend and I am itchy, miserable, and look like this.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R2QVW87O6I9BQK",
+     "date": "2026-10-21"
+    }
+   ],
+   "效果不明显/无效": [
+    {
+     "asin": "B0CGB215HR",
+     "rating": 2,
+     "text": "I bought this and started using this in July 2026. It absolutely does not work for me after 4 months of consistent use. No noticeable difference at all. I gave 2 stars because it does moisturize. I will continue to use it for the moisturizing effect and I'm not wasting $40.",
+     "url": "https://www.amazon.com/gp/customer-reviews/R3NZQ766YFMQR6",
+     "date": "2026-11-13"
+    },
+    {
+     "asin": "B0CGB215HR",
+     "rating": 3,
+     "text": "Didn't see any changes on my neck appearance and the smell is terrible!",
+     "url": "https://www.amazon.com/gp/customer-reviews/R180679GTAVHGF",
+     "date": "2026-11-17"
+    },
+    {
+     "asin": "B0CGB215HR",
+     "rating": 1,
+     "text": "Does not live up to the advertising claims",
+     "url": "https://www.amazon.com/gp/customer-reviews/RH11DVOJWVSY5",
+     "date": "2026-11-17"
+    }
+   ],
+   "气味难闻": [
+    {
+     "asin": "B0CGB215HR",
+     "rating": 3,
+     "text": "Didn't see any changes on my neck appearance and the smell is terrible!",
+     "url": "https://www.amazon.com/gp/customer-reviews/R180679GTAVHGF",
+     "date": "2026-11-17"
+    }
+   ]
+  },
+  "allNegative": [
+   {
+    "asin": "B0GVQ6NYR3",
+    "brand": "medicube",
+    "prod": "medicube PDRN Collagen Gua Sha Neck Wrinkle Cream - Firming, Contour Care",
+    "rating": 3,
+    "title": "Not sure if it works yet",
+    "content": "Not sure if it works.  I’ve been using this cream consistently in my Neck for several weeks.  AM and PM  Not greasy.  Has a smooth texture.  And absorbs well.  But other than maybe making my neck softer there has been no change in my tech wrinkles.",
+    "date": "2026-11-17",
+    "url": "https://www.amazon.com/gp/customer-reviews/R1ZOKE9HOV5SBS",
+    "verified": true,
+    "themes": [
+     "其他"
+    ]
+   },
+   {
+    "asin": "B0GVQ6NYR3",
+    "brand": "medicube",
+    "prod": "medicube PDRN Collagen Gua Sha Neck Wrinkle Cream - Firming, Contour Care",
+    "rating": 3,
+    "title": "Mixed feelings",
+    "content": "It makes my skin very soft but there is not very much in the tube and it kinda hurts my jawline, it's skinny.",
+    "date": "2026-11-20",
+    "url": "https://www.amazon.com/gp/customer-reviews/R3W2M93N9JVPEB",
+    "verified": true,
+    "themes": [
+     "包装/分量不足"
+    ]
+   },
+   {
+    "asin": "B01B5D3VOC",
+    "brand": "",
+    "prod": "",
+    "rating": 3,
+    "title": "Not the bomb",
+    "content": "Nothing to write home about",
+    "date": "2026-10-19",
+    "url": "https://www.amazon.com/gp/customer-reviews/R3OSBCNIJZ5X6W",
+    "verified": true,
+    "themes": [
+     "其他"
+    ]
+   },
+   {
+    "asin": "B01B5D3VOC",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "Overrated",
+    "content": "Overrated Causes skin breakouts Thought it may be a fluke so tried again Same results",
+    "date": "2026-10-29",
+    "url": "https://www.amazon.com/gp/customer-reviews/R2FWUTEUPM50FT",
+    "verified": false,
+    "themes": [
+     "其他"
+    ]
+   },
+   {
+    "asin": "B01B5D3VOC",
+    "brand": "",
+    "prod": "",
+    "rating": 3,
+    "title": "Better than a lot but doesn’t do a lot for me",
+    "content": "Better than a lot of products but doesn’t do a lot for me.",
+    "date": "2026-11-09",
+    "url": "https://www.amazon.com/gp/customer-reviews/R1QP4A22MORPBI",
+    "verified": true,
+    "themes": [
+     "其他"
+    ]
+   },
+   {
+    "asin": "B01B5D3VOC",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "Terrible rash! Seller did NOTHING.",
+    "content": "Horrible rash on my neck- had to go to the doctor and get a prescription. Contacted the seller and they unhelpfully suggested I go to the doctor- no refund. I am supposed to go to my niece’s wedding this weekend and I am itchy, miserable, and look like this.",
+    "date": "2026-10-21",
+    "url": "https://www.amazon.com/gp/customer-reviews/R2QVW87O6I9BQK",
+    "verified": true,
+    "themes": [
+     "刺激/灼伤/过敏"
+    ]
+   },
+   {
+    "asin": "B01B5D3VOC",
+    "brand": "",
+    "prod": "",
+    "rating": 1,
+    "title": "Non-stop skin irritation",
+    "content": "This is the second time I bought this from Amazon. The first time it worked great, I would say I saw slight improvements. But this time I kept getting rashes. I put on medicated ointment, and it took a week before it would go away. Did I get a contaminated item?",
+    "date": "2026-11-03",
+    "url": "https://www.amazon.com/gp/customer-reviews/R31JJD0MZC27QH",
+    "verified": true,
+    "themes": [
+     "刺激/灼伤/过敏"
+    ]
+   },
+   {
+    "asin": "B0CGB215HR",
+    "brand": "goPure",
+    "prod": "goPure Tighten & Lift Neck & Chest Moisturizer Cream for Visibly Firming, Tightening and Lifting the Look of Wrinkles & Crepey Skin, 1.7oz",
+    "rating": 2,
+    "title": "Doesn't work for me",
+    "content": "I bought this and started using this in July 2026. It absolutely does not work for me after 4 months of consistent use. No noticeable difference at all. I gave 2 stars because it does moisturize. I will continue to use it for the moisturizing effect and I'm not wasting $40.",
+    "date": "2026-11-13",
+    "url": "https://www.amazon.com/gp/customer-reviews/R3NZQ766YFMQR6",
+    "verified": true,
+    "themes": [
+     "刺激/灼伤/过敏",
+     "效果不明显/无效"
+    ]
+   },
+   {
+    "asin": "B0CGB215HR",
+    "brand": "goPure",
+    "prod": "goPure Tighten & Lift Neck & Chest Moisturizer Cream for Visibly Firming, Tightening and Lifting the Look of Wrinkles & Crepey Skin, 1.7oz",
+    "rating": 1,
+    "title": "Does not work.",
+    "content": "Does not live up to the advertising claims",
+    "date": "2026-11-17",
+    "url": "https://www.amazon.com/gp/customer-reviews/RH11DVOJWVSY5",
+    "verified": true,
+    "themes": [
+     "效果不明显/无效"
+    ]
+   },
+   {
+    "asin": "B0CGB215HR",
+    "brand": "goPure",
+    "prod": "goPure Tighten & Lift Neck & Chest Moisturizer Cream for Visibly Firming, Tightening and Lifting the Look of Wrinkles & Crepey Skin, 1.7oz",
+    "rating": 3,
+    "title": "Didn't see any changes on my neck appearance and the smell is terrible",
+    "content": "Didn't see any changes on my neck appearance and the smell is terrible!",
+    "date": "2026-11-17",
+    "url": "https://www.amazon.com/gp/customer-reviews/R180679GTAVHGF",
+    "verified": true,
+    "themes": [
+     "气味难闻",
+     "效果不明显/无效"
+    ]
+   },
+   {
+    "asin": "B0CGB215HR",
+    "brand": "goPure",
+    "prod": "goPure Tighten & Lift Neck & Chest Moisturizer Cream for Visibly Firming, Tightening and Lifting the Look of Wrinkles & Crepey Skin, 1.7oz",
+    "rating": 1,
+    "title": "Doesn’t work",
+    "content": "Didn’t work at all. No difference",
+    "date": "2026-11-18",
+    "url": "https://www.amazon.com/gp/customer-reviews/RR1JJY8ZITWUO",
+    "verified": true,
+    "themes": [
+     "效果不明显/无效"
+    ]
+   },
+   {
+    "asin": "B0CGB215HR",
+    "brand": "goPure",
+    "prod": "goPure Tighten & Lift Neck & Chest Moisturizer Cream for Visibly Firming, Tightening and Lifting the Look of Wrinkles & Crepey Skin, 1.7oz",
+    "rating": 2,
+    "title": "Not satisfied",
+    "content": "Haven't seen any difference since I've been using it ☹️",
+    "date": "2026-11-16",
+    "url": "https://www.amazon.com/gp/customer-reviews/RYFWRDWJYSWSZ",
+    "verified": true,
+    "themes": [
+     "其他"
+    ]
+   },
+   {
+    "asin": "B0CGB215HR",
+    "brand": "goPure",
+    "prod": "goPure Tighten & Lift Neck & Chest Moisturizer Cream for Visibly Firming, Tightening and Lifting the Look of Wrinkles & Crepey Skin, 1.7oz",
+    "rating": 2,
+    "title": "Go pure neck cream",
+    "content": "I only use it for one mth not seeing to much difference yet",
+    "date": "2026-11-18",
+    "url": "https://www.amazon.com/gp/customer-reviews/R3U0ESOLGJ6XX0",
+    "verified": true,
+    "themes": [
+     "其他"
+    ]
+   },
+   {
+    "asin": "B0CGB215HR",
+    "brand": "goPure",
+    "prod": "goPure Tighten & Lift Neck & Chest Moisturizer Cream for Visibly Firming, Tightening and Lifting the Look of Wrinkles & Crepey Skin, 1.7oz",
+    "rating": 3,
+    "title": "Not for me, made my neck itch",
+    "content": "Not for me, made my neck itch",
+    "date": "2026-11-21",
+    "url": "https://www.amazon.com/gp/customer-reviews/R5OX0DATUVWL5",
+    "verified": true,
+    "themes": [
+     "刺激/灼伤/过敏"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+
+// ==== 账号管理头像模块 ====
+function acctValidPwd(p){return typeof p==='string'&&p.length>=6;}
+function acctNormalizePhone(p){let t=String(p||'').replace(/\D/g,'');if(t.startsWith('0086'))t=t.slice(4);else if(t.startsWith('86')&&t.length===13)t=t.slice(2);return /^1\d{10}$/.test(t)?('+86 '+t):null;}
+function acctCurrentPhone(){
+  try{
+    const s=(typeof session!=='undefined'&&session)||null;
+    if(s){const u=s.user||s;const ph=u.phone||u.phone_number||u.user_metadata?.phone||'';if(ph)return String(ph).replace(/^\+?86\s*/,'').replace(/\D/g,'');}
+  }catch(_){}
+  try{const p=document.getElementById('authPhone');if(p&&p.value)return p.value.replace(/\D/g,'');}catch(_){}
+  return '';
+}
+function acctMsg(id,t,ok){const e=document.getElementById(id);if(e){e.textContent=t||'';e.className='msg'+(ok?' ok':'');}}
+function acctDlg(id,open){const e=document.getElementById(id);if(e)e.classList.toggle('open',!!open);}
+function acctToggleMenu(force){
+  const m=document.getElementById('acctMenu');if(!m)return;
+  const willOpen=force===undefined?!m.classList.contains('open'):!!force;
+  m.classList.toggle('open',willOpen);
+  if(willOpen){const ph=acctCurrentPhone();const v=document.getElementById('acctPhoneVal');if(v)v.textContent=ph||'已登录账号';}
+}
+
+function initAccountMenu(){
+  const wrap=document.getElementById('acctWrap');if(!wrap)return;
+  const btn=document.getElementById('acctBtn');
+  if(btn)btn.onclick=(e)=>{e.stopPropagation();acctToggleMenu();};
+  document.addEventListener('click',(e)=>{const m=document.getElementById('acctMenu'),w=document.getElementById('acctWrap');if(m&&w&&!w.contains(e.target))m.classList.remove('open');});
+
+  const fpCancel=document.getElementById('fpCancel');if(fpCancel)fpCancel.onclick=()=>{acctDlg('acctDlgForgot',false);acctMsg('fpMsg','');};
+
+  const fpSend=document.getElementById('fpSend');
+  if(fpSend)fpSend.onclick=async()=>{
+    const raw=document.getElementById('fpPhone').value.trim();
+    if(!/^1\d{10}$/.test(raw)){acctMsg('fpMsg','请输入正确的 11 位手机号');return;}
+    const norm=acctNormalizePhone(raw);if(!norm){acctMsg('fpMsg','手机号格式错误');return;}
+    fpSend.disabled=true;acctMsg('fpMsg','验证码发送中…');
+    try{
+      // 底层 verification 接口：手机号 PASSWORD_RESET，已验证 is_user 可用
+      const r=await cloud.auth.request('/v1/verification',{method:'POST',body:{phone_number:norm,usage:'PASSWORD_RESET',target:'USER'}});
+      if(r&&r.error){acctMsg('fpMsg','发送失败：'+(r.error.message||'请稍后重试'));fpSend.disabled=false;return;}
+      window.__fpVerifyId=(r.data&&r.data.verification_id)||'';
+      if(!window.__fpVerifyId){acctMsg('fpMsg','发送失败：未获取到验证码');fpSend.disabled=false;return;}
+      acctMsg('fpMsg','验证码已发送，请查收短信',true);
+      let n=60;const t=setInterval(()=>{fpSend.textContent=n+'s 后重发';if(--n<=0){clearInterval(t);fpSend.disabled=false;fpSend.textContent='重新获取';}},1000);
+    }catch(err){acctMsg('fpMsg','发送失败：'+(err.message||'网络错误'));fpSend.disabled=false;}
+  };
+
+  const fpSubmit=document.getElementById('fpSubmit');
+  if(fpSubmit)fpSubmit.onclick=async()=>{
+    const raw=document.getElementById('fpPhone').value.trim();
+    const code=(document.getElementById('fpCode').value||'').trim();
+    const newP=document.getElementById('fpNew').value;
+    if(!/^1\d{10}$/.test(raw)){acctMsg('fpMsg','请输入正确的 11 位手机号');return;}
+    if(!/^\d{6}$/.test(code)){acctMsg('fpMsg','请输入 6 位验证码');return;}
+    if(!acctValidPwd(newP)){acctMsg('fpMsg','新密码至少 6 位');return;}
+    if(!window.__fpVerifyId){acctMsg('fpMsg','请先获取验证码');return;}
+    const norm=acctNormalizePhone(raw);if(!norm){acctMsg('fpMsg','手机号格式错误');return;}
+    fpSubmit.disabled=true;acctMsg('fpMsg','正在重置…');
+    try{
+      // 1) 校验验证码，拿 verification_token
+      const v=await cloud.auth.request('/v1/verification/verify',{method:'POST',body:{verification_id:window.__fpVerifyId,verification_code:code}});
+      if(v&&v.error){acctMsg('fpMsg','验证码错误或已过期');fpSubmit.disabled=false;return;}
+      const vtoken=(v.data&&v.data.verification_token)||'';
+      if(!vtoken){acctMsg('fpMsg','验证失败，请重新获取验证码');fpSubmit.disabled=false;return;}
+      // 2) 重置密码
+      const rp=await cloud.auth.request('/v1/reset',{method:'POST',body:{phone_number:norm,new_password:newP,verification_token:vtoken}});
+      if(rp&&rp.error){acctMsg('fpMsg','重置失败：'+(rp.error.message||'请重新获取验证码'));fpSubmit.disabled=false;return;}
+      acctMsg('fpMsg','密码重置成功，请用新密码登录',true);
+      document.getElementById('fpCode').value='';document.getElementById('fpNew').value='';window.__fpVerifyId='';
+      setTimeout(()=>{acctDlg('acctDlgForgot',false);acctMsg('fpMsg','');if(typeof logout==='function')logout();},1500);
+    }catch(err){acctMsg('fpMsg','重置失败：'+(err.message||'网络错误'));}
+    fpSubmit.disabled=false;
+  };
+
+  const foPwd=document.getElementById('acctForgotPwd');if(foPwd)foPwd.onclick=()=>{acctToggleMenu(false);acctMsg('fpMsg','');const ph=acctCurrentPhone();const el=document.getElementById('fpPhone');if(el&&ph)el.value=ph;acctDlg('acctDlgForgot',true);};
+  const lo=document.getElementById('acctLogout');if(lo)lo.onclick=()=>{acctToggleMenu(false);if(typeof logout==='function')logout();else if(typeof doLogout==='function')doLogout();};
+
+  wrap.style.display='';
+}

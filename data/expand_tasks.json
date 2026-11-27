@@ -1,0 +1,32 @@
+{
+ "score": {
+  "waxstrip": "9e032125-685a-4aa5-89fd-58269c39c6e9",
+  "porestrip": "73b0fade-de21-4f9a-873c-916cbc17c7d5",
+  "bodylotion": "c56bc356-9422-4bd1-b0bf-5ebfa22fa112",
+  "cleanser": "004a801e-67d2-46f6-9acd-0a4bf2d90b28",
+  "toner": "40ce3ff0-a17c-46b3-a1fb-73c2c8f12a78",
+  "lipmask": "4145c1f1-f2d4-4833-a82c-b3108008856b",
+  "serum_a": "7721921c-67ee-4e42-8a4a-b6196e0adf2d",
+  "serum_b": "96112db9-9b11-4371-9562-3edbfaa4dd9a"
+ },
+ "review": {
+  "waxstrip": "0769f753-99ae-424a-b0f8-119620c9e472",
+  "cleanser": "cbb04873-67bd-4295-b421-4f2c3fcc2f9d",
+  "bodylotion": "16c8ae5b-b689-42a4-8e9b-08a6ccea18ba",
+  "depilatory": "1f9a1c2d-8b14-4df8-a1cb-433514c4c853",
+  "serum": "4c0548af-af18-40bb-b306-1b37e193ac2c",
+  "porestrip": "0594540a-fb97-4dde-87b2-641bb506a934",
+  "toner": "128ea13e-558a-44a8-9930-71ea93355f97",
+  "lipmask": "78dc8b55-9aea-4511-bdb3-c5567e4f388c"
+ },
+ "review3389": {
+  "lipmask_test": "9cb3c79c-d933-489d-80a1-8502cfc2aa65",
+  "waxstrip": "53785a14-48a2-4086-b439-f8e999254eb0",
+  "cleanser": "269d49a4-549d-4091-9c5e-933e14e151b1",
+  "bodylotion": "d6ab2194-f21f-489a-ae7b-e1cfcb7773b6",
+  "depilatory": "bb48c73f-2838-43ee-a1a9-372dfda65a45",
+  "serum": "6aa882db-c7cc-4992-88fc-6ada2271c423",
+  "porestrip": "dadec634-9827-4a6b-b299-a093a59be5fc",
+  "toner": "303f3c5f-1e81-4e95-b85e-51237a890912"
+ }
+}

@@ -1,0 +1,180 @@
+
+// ===== 品类数据导入（全局生效）=====
+let IMP=null; // {candidates, histMap, kwGrid, kwSrc, mode, catKey, catLabel}
+let CORE=null, XLSXLIB=null, CURDATA=null, CURKEY=null, CORDERS=null, CLABEL=null;
+
+function imsg(t,ok){const e=$('impMsg');if(e){e.textContent=t||'';e.className=ok?'hintline':'hintline';e.style.color=ok?'#86efac':'#fca5a5';}}
+function coreReady(){return !!(window.ImportCore && window.XLSX);}
+
+async function ensureLibs(){
+  if(window.ImportCore&&window.XLSX)return true;
+  $('impCoreStatus').textContent='正在加载解析组件…';
+  if(!window.XLSX){
+    await new Promise((res,rej)=>{
+      const s=document.createElement('script');
+      s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+      s.onload=()=>window.XLSX?res():rej(new Error('SheetJS 加载失败'));
+      s.onerror=()=>rej(new Error('SheetJS CDN 加载失败'));
+      document.head.appendChild(s);
+    });
+  }
+  $('impCoreStatus').textContent='解析组件就绪';
+  return true;
+}
+function b64ToBytes(b64){const bin=atob(b64);const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
+function bytesToB64(bytes){let s='';for(let i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s);}
+async function getKey(){
+  if(CURKEY)return CURKEY;
+  const {data:sec,error:e}=await cloud.database.from('app_data').select('payload').eq('key','secret').single();
+  if(e||!sec)throw new Error('无法读取密钥');
+  CURKEY=sec.payload.k;return CURKEY;
+}
+async function decryptBlob(keyHex,b64){
+  const kb=new Uint8Array(keyHex.match(/../g).map(x=>parseInt(x,16)));
+  const ck=await crypto.subtle.importKey('raw',kb,{name:'AES-GCM'},false,['decrypt']);
+  const blob=b64ToBytes(b64);
+  const iv=blob.slice(0,12),tag=blob.slice(12,28),enc=blob.slice(28);
+  const combined=new Uint8Array(enc.length+tag.length);combined.set(enc,0);combined.set(tag,enc.length);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv,tagLength:128},ck,combined);
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+async function encryptPayload(keyHex,payload){
+  const kb=new Uint8Array(keyHex.match(/../g).map(x=>parseInt(x,16)));
+  const ck=await crypto.subtle.importKey('raw',kb,{name:'AES-GCM'},false,['encrypt']);
+  const plain=new TextEncoder().encode(JSON.stringify(payload));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const enc=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,tagLength:128},ck,plain));
+  // WebCrypto 输出 ciphertext||tag；目标布局 nonce(12)+tag(16)+ciphertext
+  const tag=enc.slice(enc.length-16), cipher=enc.slice(0,enc.length-16);
+  const blob=new Uint8Array(12+16+cipher.length);
+  blob.set(iv,0);blob.set(tag,12);blob.set(cipher,28);
+  return bytesToB64(blob);
+}
+async function loadCurrentDataset(){
+  const key=await getKey();
+  const {data:ds,error:e}=await cloud.database.from('app_data').select('payload').eq('key','dataset').single();
+  let payload;
+  if(!e&&ds&&ds.payload&&ds.payload.blob){
+    try{payload=await decryptBlob(key,ds.payload.blob);}catch(_){}
+  }
+  if(!payload){
+    // 云端无数据：用看板页同名密文不可得，提示先打开一次看板；这里尝试读取内嵌页源码不可行，给出明确提示
+    payload=null;
+  }
+  if(payload){CURDATA=payload.DATA;CORDERS=payload.ORDER;CLABEL=payload.LABEL;}
+  const ver=(!e&&ds&&ds.payload)?(ds.payload.version||0):0;
+  const upd=(!e&&ds&&ds.payload)?(ds.payload.updated_at||''):'';
+  $('dsInfo').textContent=payload?('v'+ver+(upd?' · '+upd:'')+' · '+CORDERS.length+' 个品类 · '+CORDERS.reduce((s,k)=>s+((CURDATA[k]&&CURDATA[k].items)||[]).length,0)+' 款商品'):'云端暂无数据集（请先在看板登录一次以初始化）';
+  return !!payload;
+}
+function readGrid(file){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=()=>{try{const wb=window.XLSX.read(new Uint8Array(r.result),{type:'array'});res(wb);}catch(e){rej(e);}};
+    r.onerror=()=>rej(new Error('读取失败'));
+    r.readAsArrayBuffer(file);
+  });
+}
+function pickSheet(wb,names){
+  for(const n of names){if(wb.SheetNames.includes(n))return wb.Sheets[n];}
+  // 默认第一个非 Note sheet
+  const cand=wb.SheetNames.filter(n=>!/note/i.test(n));
+  return wb.Sheets[cand[0]||wb.SheetNames[0]];
+}
+function updateModeUI(){
+  const mode=$('impMode').value;
+  const isNew=mode==='new';
+  $('impCatKey').disabled=!isNew;
+  $('impCatLabel').disabled=!isNew;
+  $('impCatPick').style.display=isNew?'none':'';
+  if(!isNew&&CORDERS){
+    $('impCatPick').innerHTML=CORDERS.map(k=>'<option value="'+k+'">'+(CLABEL[k]||k)+'</option>').join('');
+  }
+  imsg('');
+}
+async function parseAndPreview(){
+  if(!coreReady()){try{await ensureLibs();}catch(e){imsg(e.message);return;}}
+  const fMain=$('fMain').files[0],fHist=$('fHist').files[0],fKw=$('fKw').files[0];
+  if(!fMain){imsg('请先选择综合表');return;}
+  if(!fKw){imsg('请先选择关键词表');return;}
+  imsg('解析中…');
+  try{
+    const C=window.ImportCore;
+    const wbMain=await readGrid(fMain);
+    const usGrid=window.XLSX.utils.sheet_to_json(pickSheet(wbMain,['US','us','产品']),{header:1,defval:null});
+    let histMap={};
+    if(fHist){
+      const wbH=await readGrid(fHist);
+      const hGrid=window.XLSX.utils.sheet_to_json(pickSheet(wbH,['产品历史月销量']),{header:1,defval:null});
+      histMap=C.parseHistory(hGrid);
+    }
+    const wbK=await readGrid(fKw);
+    const kwGrid=window.XLSX.utils.sheet_to_json(pickSheet(wbK,[]),{header:1,defval:null});
+    const cands=C.parseCandidates(usGrid,histMap);
+    if(!cands.length){imsg('综合表未解析到商品，请确认 sheet 与列名');return;}
+    const mode=$('impMode').value;
+    let catKey,catLabel;
+    if(mode==='new'){
+      catKey=($('impCatKey').value||'').trim().replace(/[^a-zA-Z0-9_-]/g,'');
+      catLabel=($('impCatLabel').value||'').trim();
+      if(!catKey||!catLabel){imsg('新增品类需填写英文标识与中文名');return;}
+      if(CORDERS&&CORDERS.includes(catKey)){imsg('该英文标识已存在，请改用“更新现有品类”');return;}
+    }else{
+      catKey=$('impCatPick').value;catLabel=CLABEL[catKey]||catKey;
+    }
+    IMP={candidates:cands,kwGrid,kwSrc:($('impCatLabel').value||catLabel||'').trim(),mode,catKey,catLabel,histMap};
+    renderPreview(cands);
+    imsg('解析完成，请逐行勾选要保留的商品',true);
+  }catch(e){imsg('解析失败：'+(e.message||'未知错误'));}
+}
+function renderPreview(cands){
+  const head='<tr><th class="ck">保留</th><th>ASIN</th><th>品牌</th><th>标题</th><th>月销量</th><th>价格</th><th>趋势</th><th>历史月</th></tr>';
+  const rows=cands.map((x,i)=>{
+    const keep=(x.sales!==null&&x.sales>0&&x.title)?'checked':'';
+    const t=(x.trend&&x.trend.tag)||'—';
+    const pts=(x.trend&&x.trend.pts||[]).length;
+    return '<tr><td class="ck"><input type="checkbox" class="rowck" data-i="'+i+'" '+keep+'></td>'+
+      '<td class="mono">'+x.asin+'</td><td>'+esc(x.brand)+'</td><td title="'+esc(x.title)+'">'+esc(x.title.slice(0,70))+'</td>'+
+      '<td>'+(x.sales===null?'—':x.sales)+'</td><td>'+(x.price===null?'—':x.price)+'</td><td>'+t+'</td><td>'+pts+'</td></tr>';
+  }).join('');
+  $('impPreview').innerHTML='<table>'+head+'<tbody>'+rows+'</tbody></table>';
+  $('impPreview').style.display='';
+  $('impSave').disabled=false;
+  $('impStat').textContent='候选 '+cands.length+' 行';
+  $('impPreview').querySelectorAll('.rowck').forEach(cb=>cb.onchange=updatePrevStat);
+  updatePrevStat();
+}
+function updatePrevStat(){
+  const all=$('impPreview').querySelectorAll('.rowck').length;
+  const on=$('impPreview').querySelectorAll('.rowck:checked').length;
+  $('impStat').textContent='勾选保留 '+on+' / '+all+' 行';
+}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function setAll(v){$('impPreview').querySelectorAll('.rowck').forEach(cb=>cb.checked=v);updatePrevStat();}
+async function saveImport(){
+  if(!IMP){imsg('请先解析并预览');return;}
+  const checked=[...$('impPreview').querySelectorAll('.rowck:checked')].map(cb=>IMP.candidates[+cb.dataset.i]);
+  if(!checked.length){imsg('请至少勾选一行');return;}
+  if(!CURDATA){imsg('无法读取当前数据集，请先在看板登录一次');return;}
+  $('impSave').disabled=true;imsg('正在加密写入云端…');
+  try{
+    const C=window.ImportCore;
+    const key=await getKey();
+    const block=C.buildCategory({label:IMP.catLabel,items:checked,kwGrid:IMP.kwGrid,kwSrc:IMP.kwSrc,kwLimit:20});
+    const DATA=Object.assign({},CURDATA);const ORDER=(CORDERS||[]).slice();const LABEL=Object.assign({},CLABEL);
+    if(IMP.mode==='new'){
+      DATA[IMP.catKey]=block;ORDER.push(IMP.catKey);LABEL[IMP.catKey]=IMP.catLabel;
+    }else{
+      DATA[IMP.catKey]=block;
+    }
+    const payload={DATA,ORDER,LABEL};
+    const blob=await encryptPayload(key,payload);
+    const version=Date.now();
+    const r=await cloud.database.rpc('admin_save_dataset',{p_blob:blob,p_version:version});
+    if(r.error)throw new Error(r.error.message);
+    CURDATA=DATA;CORDERS=ORDER;CLABEL=LABEL;
+    imsg('已写入云端：'+(IMP.mode==='new'?'新增':'更新')+'「'+IMP.catLabel+'」'+checked.length+' 款商品。所有用户下次登录即见。',true);
+    await loadCurrentDataset();
+  }catch(e){imsg('写入失败：'+(e.message||'未知错误'));}
+  $('impSave').disabled=false;
+}

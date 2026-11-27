@@ -1,0 +1,21 @@
+# 项目内部数据（含会话记忆、应用卡片配置，不属于源码交付）
+.workbuddy/
+*.genie
+
+# 旧版打包文件（publish/ 目录已有最新源码）
+*.zip
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 临时调试与中间输出
+_dbg.js
+_dump_data.js
+_v15_script.js
+data/inspect_output.txt
+data/rebuild_output.txt
+
+# 系统文件
+.DS_Store
+Thumbs.db

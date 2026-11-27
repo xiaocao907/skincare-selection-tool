@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海外护肤品选品 · 真实性复核版 v5</title>
+<style>
+:root{--bg:#0d1117;--panel:#151b24;--panel2:#1b2330;--line:#2a3441;--line2:#374454;--txt:#e6edf3;--muted:#9aa7b6;--dim:#6e7d8d;--cyan:#4fd1c5;--blue:#6ea8fe;--green:#5ed19a;--amber:#f0b35b;--red:#f0766e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.app{max-width:1400px;margin:0 auto;padding:0 26px 70px}
+header{padding:28px 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#4fd1c5,#6ea8fe);display:flex;align-items:center;justify-content:center;color:#08131a;font-weight:500;font-size:17px}
+h1{font-size:19px;font-weight:500;letter-spacing:.3px}
+.sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.hdr-right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font-size:11.5px;color:var(--muted);border:1px solid var(--line2);border-radius:20px;padding:4px 11px;white-space:nowrap}
+.pill b{color:var(--cyan);font-weight:500}
+.hero{background:linear-gradient(90deg,rgba(79,209,197,.12),rgba(110,168,254,.06));border:1px solid rgba(79,209,197,.3);border-radius:12px;padding:16px 20px;margin:18px 0 14px}
+.hero h2{font-size:15px;font-weight:500;color:var(--cyan);margin-bottom:6px}
+.hero p{font-size:12.5px;color:var(--muted);line-height:1.8}
+.hero b{color:var(--txt);font-weight:500}
+.notice{background:rgba(240,179,91,.07);border:1px solid rgba(240,179,91,.3);border-radius:10px;padding:11px 15px;margin:14px 0;font-size:12px;color:var(--muted);line-height:1.75}
+.notice b{color:var(--amber);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0 20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.stat .k{font-size:11px;color:var(--dim)}
+.stat .v{font-size:22px;font-weight:500;color:var(--cyan);font-variant-numeric:tabular-nums;margin:3px 0}
+.stat .v small{font-size:11px;color:var(--muted)}
+.stat .d{font-size:10.5px;color:var(--dim)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h2{font-size:15px;font-weight:500;margin-bottom:3px}
+.card .cap{color:var(--muted);font-size:12px;margin-bottom:14px;line-height:1.7}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1;min-width:200px;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;color:var(--txt);padding:8px 12px;font-size:12.5px;outline:none}
+.search:focus{border-color:var(--cyan)}
+.search::placeholder{color:var(--dim)}
+.btn{background:var(--panel2);border:1px solid var(--line2);color:var(--muted);border-radius:8px;padding:8px 13px;font-size:12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.cnt{font-size:11.5px;color:var(--dim);white-space:nowrap}
+.ctabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.ctab{background:none;border:none;color:var(--muted);padding:9px 14px;font-size:12.5px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.ctab.on{color:var(--cyan);border-bottom-color:var(--cyan)}
+.ctab-n{font-size:9.5px;color:var(--dim);margin-left:5px;background:var(--panel2);padding:1px 5px;border-radius:8px}
+.catnote{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:0 9px 9px 0;padding:12px 15px;margin-bottom:14px;font-size:12.5px;color:var(--muted);line-height:1.75}
+.catnote b{color:var(--txt);font-weight:500}
+.catnote p{margin:5px 0}
+.catnote .hint{font-size:10.5px;color:var(--blue)}
+.catnote .excl{font-size:10.5px;color:var(--amber);margin-top:7px;padding-top:7px;border-top:1px dashed var(--line2)}
+.verdict{display:inline-block;font-size:10px;padding:2px 8px;border-radius:4px;margin-left:6px;font-weight:500}
+.v-red{background:rgba(240,118,110,.15);color:var(--red);border:1px solid rgba(240,118,110,.35)}
+.v-hot{background:rgba(94,209,154,.15);color:var(--green);border:1px solid rgba(94,209,154,.35)}
+.v-watch{background:rgba(110,168,254,.15);color:var(--blue);border:1px solid rgba(110,168,254,.35)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--muted);font-weight:400;padding:9px 8px;border-bottom:1px solid var(--line2);white-space:nowrap;font-size:11px;cursor:pointer;user-select:none}
+th:hover{color:var(--cyan)}
+th.sorted{color:var(--cyan)}
+th .arrow{font-size:9px;margin-left:3px}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:hover{background:var(--panel2)}
+.rank{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:5px;background:var(--panel2);color:var(--dim);font-size:10px;margin-right:8px}
+.pname{color:var(--txt);line-height:1.4}
+.pbrand{font-size:10px;color:var(--dim);margin-top:2px;padding-left:28px}
+.buyv{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;color:#f0766e}
+.buylabel{font-size:9.5px;color:var(--dim)}
+.price{font-variant-numeric:tabular-nums;color:var(--green);font-weight:500}
+.rate{font-variant-numeric:tabular-nums;color:var(--amber)}
+.rev{font-variant-numeric:tabular-nums;color:var(--muted)}
+a.plink{color:var(--blue);text-decoration:none;font-size:10.5px}
+a.plink:hover{text-decoration:underline}
+.gtag{font-size:9px;padding:1px 5px;border-radius:3px;font-weight:500;background:rgba(94,209,154,.15);color:var(--green);border:1px solid rgba(94,209,154,.35);white-space:nowrap}
+.gtag.b{background:rgba(110,168,254,.15);color:var(--blue);border-color:rgba(110,168,254,.35)}
+.empty{text-align:center;color:var(--dim);padding:24px;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.box h4{font-size:12px;color:var(--cyan);font-weight:500;margin-bottom:8px}
+.box ul{list-style:none;font-size:12px;color:var(--muted);line-height:1.9}
+.box li{padding-left:14px;position:relative}
+.box li:before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--cyan)}
+.box.warnbox h4{color:var(--red)}
+.box.warnbox li:before{background:var(--red)}
+.method p{font-size:12.5px;color:var(--muted);line-height:1.85;margin-bottom:10px}
+.method b{color:var(--txt);font-weight:500}
+.method h4{font-size:12.5px;color:var(--cyan);font-weight:500;margin:16px 0 6px}
+.disc{border-left:3px solid var(--amber);background:rgba(240,179,91,.06);padding:12px 15px;border-radius:0 8px 8px 0;font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px}
+@media(max-width:1000px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">
+    <div class="logo">选</div>
+    <div><h1>海外护肤品选品 · 真实性复核版</h1><div class="sub">护肤品工厂 · 1688 跨境流量专区 · 数据经严格同剂型过滤 + 真实性筛查</div></div>
+    <div class="hdr-right"><span class="pill">采集 <b>2026-11-23 14:48–14:52</b></span><span class="pill">Amazon 头部竞品 <b>49</b></span><span class="pill">鼻贴 <b>4</b></span></div>
+  </div>
+</header>
+
+<div class="hero">
+  <h2>这一版做了什么 · 数据真实性复核</h2>
+  <p>针对审计发现的问题逐项修复：① <b>品类过滤改为严格同剂型</b>——脱毛膏只留膏体/凝胶，剔除喷雾（工厂无气雾剂产线）；身体乳剔除面霜、睡眠面膜剔除眼罩/唇膜、颈部剔除多用途 balm。② <b>错误数字全部剔除</b>——旧版把 Anua 面部精华（40K+）误写成"美白身体乳 4K"，该商品已彻底移除。③ <b>同款去重</b>——同产品不同规格只留高销量款。④ <b>每个数字都可点开核对</b>，并新增搜索、排序、导出 CSV。</p>
+</div>
+
+<div class="notice">
+  <b>数据边界（务必先看）：</b>Amazon 品类的「月购信号」是平台页面公开展示的<b>区间值</b>（如 30K+ = 过去一个月 3 万件以上），不是后台精确销量，也不能当成精确数字；价格、评分、评论数是采集时点（14:48–14:52）的值，属于动态数据，点开页面可能与当前略有差异。鼻贴来自 Walmart（无月销字段），以评论数衡量。<b>本看板是决策辅助，不是销量预测。</b>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="k">Amazon 采集商品</div><div class="v">1207 <small>条</small></div><div class="d">4 主推品类 · 美国站</div></div>
+  <div class="stat"><div class="k">带月购信号</div><div class="v">994 <small>条</small></div><div class="d">占 82% · 平台公开区间值</div></div>
+  <div class="stat"><div class="k">复核后入表竞品</div><div class="v">49 <small>+4 鼻贴</small></div><div class="d">严格同剂型 · 逐条字段核对零差异</div></div>
+  <div class="stat"><div class="k">最高单品月销</div><div class="v">100K+ <small>件</small></div><div class="d">睡眠面膜 · BIODANCE（红海证据）</div></div>
+</div>
+
+<div class="card">
+  <h2>头部竞品清单 · 可搜索 / 排序 / 导出</h2>
+  <div class="cap">点击表头按「月销 / 价格 / 评分 / 评论数」排序；搜索框按商品名、品牌或 ASIN 实时过滤；导出 CSV 保存当前筛选与排序结果。「月购信号」列为区间值，鼻贴品类该列显示为「—」（Walmart 无此字段）。</div>
+  <div class="toolbar">
+    <input class="search" id="search" type="search" placeholder="搜索商品名 / 品牌 / ASIN…">
+    <button class="btn" id="reset">重置排序</button>
+    <button class="btn" id="export">导出当前 CSV</button>
+    <span class="cnt" id="cnt"></span>
+  </div>
+  <div class="ctabs" id="ctabs"></div>
+  <div id="panes"></div>
+</div>
+
+<div class="card method">
+  <h2>数据说明与复核记录</h2>
+  <div class="two">
+    <div class="box">
+      <h4>证据分级</h4>
+      <ul>
+        <li><span class="gtag">A 级</span> Amazon / Walmart 公开商品页直读：价格、评分、评论数，字段已与原始数据逐条比对，零差异</li>
+        <li><span class="gtag">A 级</span> 月购信号为平台展示区间值，非后台精确销量，不可当精确数字</li>
+        <li>所有商品链接的 ASIN 与显示值 100% 匹配；已抽样外部核对 BIODANCE、medicube 商品名与月销信号</li>
+      </ul>
+    </div>
+    <div class="box warnbox">
+      <h4>本次剔除的含糊 / 错误数据</h4>
+      <ul id="exclList"></ul>
+    </div>
+  </div>
+  <h4>已知局限</h4>
+  <p>① 仅 Amazon 美国站有月销区间信号，欧洲/东南亚无可核单品销量数据，本版不纳入排名；② 全部为算法展示或平台公开展示值，非卖家后台真实成交；③ 价格为采集时点快照，促销价会波动；④ 鼻贴为 Walmart A 级评论数据（旧版已核实），无月销字段。</p>
+  <div class="disc">使用建议：把本表 Top 3–5 拿去打样或试探询盘，再用你的 1688 后台真实询盘数据回填验证。若能提供卖家精灵/知虾导出或 1688 询盘数据，可把「区间月销」升级为「真实销量 + 搜索量 + 增速」并补利润测算。</div>
+</div>
+
+</div>
+<script>
+const DATA = {"depilatory":[{"name":"Veet Professional 2 Min Hair Removal Cream, Full Body & Bikini, 13.5 FL OZ","brand":"Veet Professional 2 Min ","asin":"B0BG1T2DTZ","price":"$11.99","priceN":11.99,"stars":"4.3","starN":4.3,"reviews":"10.4K","revN":10.4,"buy":"30K+","buyN":30000,"url":"https://www.amazon.com/dp/B0BG1T2DTZ","source":"Amazon","grade":"A","time":"2026-11-23 14:48:29","note":""},{"name":"NAIR Prep & Smooth Face Hair Removal Cream, Sensitive Skin, 1.76 Oz","brand":"NAIR Prep & Smooth Face ","asin":"B0BNP6LPGR","price":"$9.74","priceN":9.74,"stars":"4.0","starN":4,"reviews":"5.1K","revN":5.1,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B0BNP6LPGR","source":"Amazon","grade":"A","time":"2026-11-23 14:48:29","note":""},{"name":"Flamingo Women's Body Hair Removal Cream - 6.76 fl oz (2 Pack)","brand":"Flamingo Women's Body Ha","asin":"B0BSVL8T6B","price":"$18.98","priceN":18.98,"stars":"4.1","starN":4.1,"reviews":"1.7K","revN":1.7,"buy":"6K+","buyN":6000,"url":"https://www.amazon.com/dp/B0BSVL8T6B","source":"Amazon","grade":"A","time":"2026-11-23 14:48:29","note":""},{"name":"Veet Hair Removal Cream For Men, 5 Min Sensitive Skin, Hair Removal Gel For Body, Chest & Back, Dermatologically Tested, 13.5 FL OZ w/ Spatula","brand":"Veet Hair Removal Cream ","asin":"B09321LDK8","price":"$9.99","priceN":9.99,"stars":"4.2","starN":4.2,"reviews":"8.9K","revN":8.9,"buy":"6K+","buyN":6000,"url":"https://www.amazon.com/dp/B09321LDK8","source":"Amazon","grade":"A","time":"2026-11-23 14:48:29","note":""},{"name":"Nair Sensitive Formula Glide On Hair Removal Cream, 3.3 Oz","brand":"Nair Sensitive Formula G","asin":"B07SDR3YZ9","price":"$6.87","priceN":6.87,"stars":"4.1","starN":4.1,"reviews":"4.5K","revN":4.5,"buy":"4K+","buyN":4000,"url":"https://www.amazon.com/dp/B07SDR3YZ9","source":"Amazon","grade":"A","time":"2026-11-23 14:48:29","note":""},{"name":"NAIR Prep & Smooth Face Exfoliating Hair Removal Cream for Women, 1.76 Oz","brand":"NAIR Prep & Smooth Face ","asin":"B0BNP3HKVJ","price":"$9.97","priceN":9.97,"stars":"4.0","starN":4,"reviews":"2.7K","revN":2.7,"buy":"2K+","buyN":2000,"url":"https://www.amazon.com/dp/B0BNP3HKVJ","source":"Amazon","grade":"A","time":"2026-11-23 14:48:29","note":""},{"name":"Gentle Body Hair Removal Cream-Pain free Hairs Removal Cream for Sensitive Skin with a Neutral Formula for Hair Removal and Skincare 2-in-1,Durable and Smooth for Men and Women","brand":"Gentle Body Hair Removal","asin":"B0F5QB9764","price":"$9.99","priceN":9.99,"stars":"3.2","starN":3.2,"reviews":"256","revN":256,"buy":"1K+","buyN":1000,"url":"https://www.amazon.com/dp/B0F5QB9764","source":"Amazon","grade":"A","time":"2026-11-23 14:48:29","note":""},{"name":"Flamingo Women's Facial Hair Removal Cream - 1.35 fl oz (2 Pack)","brand":"Flamingo Women's Facial ","asin":"B0BSVM27R6","price":"$17.54","priceN":17.54,"stars":"3.4","starN":3.4,"reviews":"2K","revN":2,"buy":"1K+","buyN":1000,"url":"https://www.amazon.com/dp/B0BSVM27R6","source":"Amazon","grade":"A","time":"2026-11-23 14:48:29","note":""},{"name":"Hair Removal Cream for Women Body  Bikini Facial Legs Arms 4.2oz","brand":"Hair Removal Cream for W","asin":"B0H8ZQZV3B","price":"$14.98","priceN":14.98,"stars":"4.4","starN":4.4,"reviews":"532","revN":532,"buy":"700+","buyN":700,"url":"https://www.amazon.com/dp/B0H8ZQZV3B","source":"Amazon","grade":"A","time":"2026-11-23 14:48:29","note":""},{"name":"PHOFAY Hair Removal Cream for Men&Women Sensitive Skin–Fast-Acting Gentle","brand":"PHOFAY Hair Removal Crea","asin":"B0FJXZ66GG","price":"$12.87","priceN":12.87,"stars":"3.3","starN":3.3,"reviews":"455","revN":455,"buy":"600+","buyN":600,"url":"https://www.amazon.com/dp/B0FJXZ66GG","source":"Amazon","grade":"A","time":"2026-11-23 14:48:29","note":""},{"name":"Plot Twist Body & Bikini Line Hair Removal Cream for Sensitive Skin","brand":"Plot Twist Body & Bikini","asin":"B0HGQ3459P","price":"$17.99","priceN":17.99,"stars":"4.4","starN":4.4,"reviews":"23","revN":23,"buy":"600+","buyN":600,"url":"https://www.amazon.com/dp/B0HGQ3459P","source":"Amazon","grade":"A","time":"2026-11-23 14:48:29","note":""},{"name":"Gigi Hair Removal Cream, for the Face, and Calming Balm Set","brand":"Gigi Hair Removal Cream","asin":"B000U5W2FG","price":"$6.53","priceN":6.53,"stars":"4.0","starN":4,"reviews":"1.1K","revN":1.1,"buy":"600+","buyN":600,"url":"https://www.amazon.com/dp/B000U5W2FG","source":"Amazon","grade":"A","time":"2026-11-23 14:48:29","note":""}],"bodylotion":[{"name":"La Roche-Posay Lipikar AP+MAX Triple Repair Moisturizing Body Cream","brand":"La Roche-Posay Lipikar A","asin":"B003QXZWYW","price":"$21.99","priceN":21.99,"stars":"4.6","starN":4.6,"reviews":"43.1K","revN":43.1,"buy":"50K+","buyN":50000,"url":"https://www.amazon.com/dp/B003QXZWYW","source":"Amazon","grade":"A","time":"2026-11-23 14:50:32","note":""},{"name":"Amlactin Daily Nourish Body Lotion, 12% Lactic Acid, 14.1 oz","brand":"Amlactin Daily Nourish B","asin":"B07BRDVQ4B","price":"$13.99","priceN":13.99,"stars":"4.4","starN":4.4,"reviews":"38.3K","revN":38.3,"buy":"50K+","buyN":50000,"url":"https://www.amazon.com/dp/B07BRDVQ4B","source":"Amazon","grade":"A","time":"2026-11-23 14:50:32","note":""},{"name":"NIVEA Intense Healing Body Lotion, 72-Hour Moisturizing Lotion,16.9 FL OZ","brand":"NIVEA Intense Healing Bo","asin":"B00DG8EZKO","price":"$6.79","priceN":6.79,"stars":"4.7","starN":4.7,"reviews":"31K","revN":31,"buy":"40K+","buyN":40000,"url":"https://www.amazon.com/dp/B00DG8EZKO","source":"Amazon","grade":"A","time":"2026-11-23 14:50:32","note":""},{"name":"Cetaphil Moisturizing Face & Body Lotion, Sensitive Skin, 20oz","brand":"Cetaphil Moisturizing Fa","asin":"B099N2SLT9","price":"$15.03","priceN":15.03,"stars":"4.8","starN":4.8,"reviews":"18.7K","revN":18.7,"buy":"30K+","buyN":30000,"url":"https://www.amazon.com/dp/B099N2SLT9","source":"Amazon","grade":"A","time":"2026-11-23 14:50:32","note":""},{"name":"Amlactin Intensive Healing Body Lotion, 15% Lactic Acid, 14.1 oz","brand":"Amlactin Intensive Heali","asin":"B07H3YJD3R","price":"$19.97","priceN":19.97,"stars":"4.5","starN":4.5,"reviews":"20.7K","revN":20.7,"buy":"20K+","buyN":20000,"url":"https://www.amazon.com/dp/B07H3YJD3R","source":"Amazon","grade":"A","time":"2026-11-23 14:50:32","note":""},{"name":"Olay Super Serum Hand & Body Lotion, Luminous & Resilient Skin, 17 fl oz","brand":"Olay Super Serum Hand & ","asin":"B0H2FR3KH1","price":"$14.97","priceN":14.97,"stars":"4.6","starN":4.6,"reviews":"16.6K","revN":16.6,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B0H2FR3KH1","source":"Amazon","grade":"A","time":"2026-11-23 14:50:32","note":""},{"name":"Naturium Bio-Lipid Restoring Body Lotion, Omega Fatty Acids, 14 fl oz","brand":"Naturium Bio-Lipid Resto","asin":"B09YT7WTFS","price":"$14.88","priceN":14.88,"stars":"4.5","starN":4.5,"reviews":"3.2K","revN":3.2,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B09YT7WTFS","source":"Amazon","grade":"A","time":"2026-11-23 14:50:32","note":""},{"name":"CeraVe Salicylic Acid Lotion, Body Lotion for Rough & Bumpy Skin, 8oz","brand":"CeraVe Salicylic Acid Lo","asin":"B0071XPQQ2","price":"$14.99","priceN":14.99,"stars":"4.6","starN":4.6,"reviews":"25.3K","revN":25.3,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B0071XPQQ2","source":"Amazon","grade":"A","time":"2026-11-23 14:50:32","note":""},{"name":"Vanicream Enhanced Moisturizer, Daily Body Lotion for Dry Skin, 12 Fl Oz","brand":"Vanicream Enhanced Moist","asin":"B0GFP8SRX6","price":"$12.59","priceN":12.59,"stars":"4.6","starN":4.6,"reviews":"840","revN":840,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B0GFP8SRX6","source":"Amazon","grade":"A","time":"2026-11-23 14:50:32","note":""},{"name":"Naturium The Glow Getter Multi-Oil Body Butter with Squalane, 7.7 fl oz","brand":"Naturium The Glow Getter","asin":"B0CXF7PXCF","price":"$19.88","priceN":19.88,"stars":"4.5","starN":4.5,"reviews":"3.2K","revN":3.2,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B0CXF7PXCF","source":"Amazon","grade":"A","time":"2026-11-23 14:50:32","note":""},{"name":"Curel Ultra Healing Body Lotion, Moisturizer, Fragrance-Free, 20 fl oz","brand":"Curel Ultra Healing Body","asin":"B000NKL3D0","price":"$12.77","priceN":12.77,"stars":"4.8","starN":4.8,"reviews":"13.5K","revN":13.5,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B000NKL3D0","source":"Amazon","grade":"A","time":"2026-11-23 14:50:32","note":""},{"name":"Lubriderm Advanced Therapy Hand & Body Lotion, Fragrance Free, 32 fl. oz","brand":"Lubriderm Advanced Thera","asin":"B08G9K79FC","price":"$12.97","priceN":12.97,"stars":"4.8","starN":4.8,"reviews":"15.9K","revN":15.9,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B08G9K79FC","source":"Amazon","grade":"A","time":"2026-11-23 14:50:32","note":""},{"name":"Dove Body Cream Serum Niacinamide + Even Tone for Dark Spots, 8 oz","brand":"Dove Body Cream Serum Ni","asin":"B0D9BSB3GR","price":"$10.55","priceN":10.55,"stars":"4.6","starN":4.6,"reviews":"3.1K","revN":3.1,"buy":"8K+","buyN":8000,"url":"https://www.amazon.com/dp/B0D9BSB3GR","source":"Amazon","grade":"A","time":"2026-11-23 14:50:32","note":""}],"sleepmask":[{"name":"BIODANCE Bio-Collagen Real Deep Mask for Hydrating & Plumping (4ea)","brand":"BIODANCE Bio-Collagen Re","asin":"B0B2RM68G2","price":"$13.99","priceN":13.99,"stars":"4.5","starN":4.5,"reviews":"52.9K","revN":52.9,"buy":"100K+","buyN":100000,"url":"https://www.amazon.com/dp/B0B2RM68G2","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"medicube Wrapping Mask Collagen - Overnight Peel Off Facial Mask","brand":"medicube Wrapping Mask C","asin":"B0BRMYHMS5","price":"$13.30","priceN":13.3,"stars":"4.5","starN":4.5,"reviews":"26.9K","revN":26.9,"buy":"50K+","buyN":50000,"url":"https://www.amazon.com/dp/B0BRMYHMS5","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"medicube Jelly Gel Mask with Firming NAD EGF","brand":"medicube Jelly Gel Mask ","asin":"B0GYX9GFWH","price":"$13.30","priceN":13.3,"stars":"4.6","starN":4.6,"reviews":"590","revN":590,"buy":"20K+","buyN":20000,"url":"https://www.amazon.com/dp/B0GYX9GFWH","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"Bio-Collagen Facial Mask 8 EA, Hydrating & Soothing Hydrogel Face Mask","brand":"Bio-Collagen Facial Mask","asin":"B0GK1WLZBH","price":"$7.64","priceN":7.64,"stars":"4.6","starN":4.6,"reviews":"394","revN":394,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B0GK1WLZBH","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"medicube Wrapping Mask Kojic Acid Turmeric- Overnight Peel Off Facial Mask","brand":"medicube Wrapping Mask K","asin":"B0FB36X74P","price":"$13.30","priceN":13.3,"stars":"4.5","starN":4.5,"reviews":"3K","revN":3,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B0FB36X74P","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"BIODANCE Hydro Cera-nol Real Deep Mask for Moisturizing & Soothing (4ea)","brand":"BIODANCE Hydro Cera-nol ","asin":"B0CWGSP1WY","price":"$13.99","priceN":13.99,"stars":"4.6","starN":4.6,"reviews":"4.5K","revN":4.5,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B0CWGSP1WY","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"BIODANCE Caviar PDRN Real Deep Mask for Firming & Radiance (4ea)","brand":"BIODANCE Caviar PDRN Rea","asin":"B0GY427BJK","price":"$13.99","priceN":13.99,"stars":"4.6","starN":4.6,"reviews":"1K","revN":1,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B0GY427BJK","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"QUIA Collagen Overnight Wrapping Mask - Wake Up to Plumper, Firmer Skin","brand":"QUIA Collagen Overnight ","asin":"B0DXDGDZ1C","price":"$26.59","priceN":26.59,"stars":"4.2","starN":4.2,"reviews":"2.2K","revN":2.2,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B0DXDGDZ1C","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"EQQUALBERRY NAD+ Peptide Boosting Night Wrapping Mask | Easy Peel Off Overnight Facial Mask for Face, Neck Lifting & Firming | Glowing Glass Skin | Korean Skin Care, 2.53 fl.oz","brand":"EQQUALBERRY NAD+ Peptide","asin":"B0H4L5BDP1","price":"$15.19","priceN":15.19,"stars":"4.3","starN":4.3,"reviews":"259","revN":259,"buy":"9K+","buyN":9000,"url":"https://www.amazon.com/dp/B0H4L5BDP1","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"medicube Wrapping Mask PDRN Caffeine - Overnight Peel Off Facial Mask","brand":"medicube Wrapping Mask P","asin":"B0F8HHJG25","price":"$13.30","priceN":13.3,"stars":"4.6","starN":4.6,"reviews":"3.5K","revN":3.5,"buy":"8K+","buyN":8000,"url":"https://www.amazon.com/dp/B0F8HHJG25","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"BIODANCE Refreshing Sea Kelp Real Deep Mask for Calming & Oil Control (4ea)","brand":"BIODANCE Refreshing Sea ","asin":"B0DR7P1TKL","price":"$13.99","priceN":13.99,"stars":"4.6","starN":4.6,"reviews":"1.9K","revN":1.9,"buy":"7K+","buyN":7000,"url":"https://www.amazon.com/dp/B0DR7P1TKL","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"SUNGBOON EDITOR Deep Collagen Overnight Mask, Hydrating, Wrinkle care, 4ea","brand":"SUNGBOON EDITOR Deep Col","asin":"B0CJFFR574","price":"$13.30","priceN":13.3,"stars":"4.5","starN":4.5,"reviews":"5.8K","revN":5.8,"buy":"5K+","buyN":5000,"url":"https://www.amazon.com/dp/B0CJFFR574","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""}],"neck":[{"name":"medicube PDRN Collagen Gua Sha Neck Wrinkle Cream - Firming, Contour Care","brand":"medicube PDRN Collagen G","asin":"B0GVQ6NYR3","price":"$20.93","priceN":20.93,"stars":"4.5","starN":4.5,"reviews":"1.9K","revN":1.9,"buy":"40K+","buyN":40000,"url":"https://www.amazon.com/dp/B0GVQ6NYR3","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"Gold Bond Age Renew Neck & Chest Firming Age Renew Cream, 2 oz","brand":"Gold Bond Age Renew Neck","asin":"B01B5D3VOC","price":"$11.97","priceN":11.97,"stars":"4.4","starN":4.4,"reviews":"21.2K","revN":21.2,"buy":"20K+","buyN":20000,"url":"https://www.amazon.com/dp/B01B5D3VOC","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"goPure Tighten & Lift Neck & Chest Moisturizer Cream for Visibly Firming, Tightening and Lifting the Look of Wrinkles & Crepey Skin, 1.7oz","brand":"goPure Tighten & Lift Ne","asin":"B0CGB215HR","price":"—","priceN":null,"stars":"4.1","starN":4.1,"reviews":"13K","revN":13,"buy":"10K+","buyN":10000,"url":"https://www.amazon.com/dp/B0CGB215HR","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"Cetaphil Skin Activator Firming Face & Neck Cream, AHA + CICA, 3.4oz","brand":"Cetaphil Skin Activator ","asin":"B0DZLB9G6F","price":"$8.77","priceN":8.77,"stars":"4.5","starN":4.5,"reviews":"3.8K","revN":3.8,"buy":"8K+","buyN":8000,"url":"https://www.amazon.com/dp/B0DZLB9G6F","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"LilyAna Naturals Anti Aging Retinol Face Cream for Women – Wrinkle & Neck Cream for Firming, Retinol Moisturizer for Face with Hyaluronic Acid, Hydrating Night Cream for Fine Lines, Collagen Boost","brand":"LilyAna Naturals Anti Ag","asin":"B01ES349CY","price":"$17.76","priceN":17.76,"stars":"4.4","starN":4.4,"reviews":"41.8K","revN":41.8,"buy":"8K+","buyN":8000,"url":"https://www.amazon.com/dp/B01ES349CY","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"No7 Restore & Renew Multi Action Face & Neck SPF 30 Day Cream - Firming & Hydrating Face Moisturizer with Hyaluronic Acid to Help Reduce the Appearance of Wrinkles - Fragrance-Free (1.69 Fl Oz)","brand":"No7 Restore & Renew Mult","asin":"B09MG54MTV","price":"$19.99","priceN":19.99,"stars":"4.7","starN":4.7,"reviews":"2K","revN":2,"buy":"6K+","buyN":6000,"url":"https://www.amazon.com/dp/B09MG54MTV","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"Eight Saints Firm Intentions Anti Aging Neck Cream For Firming Skin and Reducing Wrinkles, with Protein Peptides, Hyaluronic Acid, and Niacinamide, 2 Ounces","brand":"Eight Saints Firm Intent","asin":"B0F2J966QL","price":"$27.20","priceN":27.2,"stars":"4.5","starN":4.5,"reviews":"2K","revN":2,"buy":"5K+","buyN":5000,"url":"https://www.amazon.com/dp/B0F2J966QL","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"Dr.Melaxin Necksphalt Neck Cream for Wrinkles & Sagging Skin, 1.76 fl oz","brand":"Dr.Melaxin Necksphalt Ne","asin":"B0CNC4FM93","price":"$13.20","priceN":13.2,"stars":"4.3","starN":4.3,"reviews":"833","revN":833,"buy":"5K+","buyN":5000,"url":"https://www.amazon.com/dp/B0CNC4FM93","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"L'Oreal Paris Revitalift Anti-Wrinkle and Firming Face and Neck Moisturizer, Pro Retinol 1.7 oz","brand":"L'Oreal Paris Revitalift","asin":"B000KONYJK","price":"$12.46","priceN":12.46,"stars":"4.6","starN":4.6,"reviews":"19.2K","revN":19.2,"buy":"4K+","buyN":4000,"url":"https://www.amazon.com/dp/B000KONYJK","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"MiamiMD Age-Defying Lifting & Firming Face Cream for Women - Lift & Firm for Anti Aging, Wrinkle Reducer & Hydrating Moisturizer for Smooth, Radiant Skin, Tightening Cream for Face & Neck – 1.7oz","brand":"MiamiMD Age-Defying Lift","asin":"B09KJMVBTL","price":"$55.00","priceN":55,"stars":"3.9","starN":3.9,"reviews":"4.9K","revN":4.9,"buy":"4K+","buyN":4000,"url":"https://www.amazon.com/dp/B09KJMVBTL","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"No7 Restore & Renew Sculpting Night Cream for Face & Neck, 1.69 Oz","brand":"No7 Restore & Renew Scul","asin":"B00KDZCO8I","price":"$24.97","priceN":24.97,"stars":"4.6","starN":4.6,"reviews":"5.9K","revN":5.9,"buy":"3K+","buyN":3000,"url":"https://www.amazon.com/dp/B00KDZCO8I","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""},{"name":"RoC Multi Correxion 5 in 1 Chest Neck Face Moisturizer Cream, SPF 30 1.7 oz","brand":"RoC Multi Correxion 5 in","asin":"B01B0WV6GI","price":"$30.77","priceN":30.77,"stars":"4.5","starN":4.5,"reviews":"7K","revN":7,"buy":"3K+","buyN":3000,"url":"https://www.amazon.com/dp/B01B0WV6GI","source":"Amazon","grade":"A","time":"2026-11-23 14:52:02","note":""}],"porestrip":[{"name":"Deep Cleansing Pore Strips, Original, 8 ct","brand":"Biore","asin":"—","price":"$7.97","priceN":7.97,"stars":"4.4","starN":4.4,"reviews":"3,250","revN":3250,"buy":"—","buyN":0,"url":"https://www.walmart.com/ip/Bior-Deep-Cleansing-Pore-Strips-Original-Blackhead-Remover-Strips-Oil-Free-8-Ct/10818573","source":"Walmart","grade":"A","time":"2026-11-23 (V2采集)","note":"类目标杆；评论数组内最高"},{"name":"Witch Hazel Ultra Deep Cleansing, 6 ct","brand":"Biore","asin":"—","price":"$7.97","priceN":7.97,"stars":"4.3","starN":4.3,"reviews":"1,559","revN":1559,"buy":"—","buyN":0,"url":"https://www.walmart.com/ip/Bior-Witch-Hazel-Ultra-Deep-Cleansing-Blackhead-Remover-Pore-Strips-Nose-Strips-6-ct/10801587","source":"Walmart","grade":"A","time":"2026-11-23 (V2采集)","note":"金缕梅配方；同价不同功效"},{"name":"T-Zone Targeted Pore Strips, 5 Nose + 5 Face + 5 Chin","brand":"Biore","asin":"—","price":"$10.97","priceN":10.97,"stars":"4.2","starN":4.2,"reviews":"440","revN":440,"buy":"—","buyN":0,"url":"https://www.walmart.com/ip/Bior-T-Zone-Targeted-Pore-Strips-Blackhead-Remover-5-Nose-5-Face-5-Chin/498870397","source":"Walmart","grade":"A","time":"2026-11-23 (V2采集)","note":"三部位组合装；评论仅 440，组合装未做透"},{"name":"Charcoal Nose Strips, 80 Count","brand":"Laraspi","asin":"—","price":"$8.99","priceN":8.99,"stars":"4.5","starN":4.5,"reviews":"11","revN":11,"buy":"—","buyN":0,"url":"https://www.walmart.com/ip/Laraspi-Charcoal-Nose-Strips-for-Blackhead-Care-Deep-Cleansing-Pore-Strips-for-Oily-Skin-Nose-Care-Helps-Remove-Excess-Oil-Dirt-80-Count/20185174751","source":"Walmart","grade":"A","time":"2026-11-23 (V2采集)","note":"80 片大包装；4.5 分但评论仅 11，新品占位阶段"}]};
+const META = {"depilatory":{"name":"脱毛膏","en":"Depilatory cream","main":1,"kept":60,"total":305,"verdict":"watch","judge":"头部 Veet（ASIN B0BG1T2DTZ）月销 30K+、10.4K 条评论，需求真实但类目集中。品牌方主力是 Veet / Nair / Flamingo，均为膏体/凝胶；敏感部位、无香型仍是可切缺口。","kw":"hair removal cream sensitive skin","excluded":"已从 12 个候选中剔除 4 个喷雾剂型（PHOFAY Spray，需气雾剂产线，工厂做不了）"},"porestrip":{"name":"去黑头鼻贴 / T 区","en":"Pore strips & T-zone","main":1,"kept":4,"total":null,"verdict":"watch","judge":"Biore 单款 3,250 条评论占绝对头部，硬碰单品鼻贴胜算低；组合装（T 区三部位款仅 440 评论、4.2 分）与大包装白牌（Laraspi 80 片，4.5 分但仅 11 评论）是空位。水胶体/水杨酸复合是评测认可方向。","kw":"（V2 已核实的 Walmart 数据，无月销字段）","excluded":"仅保留价格/评分/评论数齐全的 4 条；Peace Out、Rael 因价格评分全空不进表（仅在方向文字提及）"},"bodylotion":{"name":"美白 / 修护身体乳","en":"Body lotion","main":1,"kept":134,"total":319,"verdict":"watch","judge":"头部 La Roche-Posay（50K+、43.1K 评）与 Amlactin（50K+）领跑，但都是修护/去角质定位，非美白。Dove 烟酰胺淡斑身体乳（8K+、4.6 分、$10.55）验证了美白细分成立且价格亲民——这是更贴合工厂的切入口。","kw":"niacinamide body lotion","excluded":"已剔除 Anua 烟酰胺精华（月销 40K+，但它是 1.01oz 面部精华、不是身体乳，旧版文案把它误当身体乳且写成 4K）与 1 个同款不同规格的重复项"},"sleepmask":{"name":"睡眠 / 过夜面膜","en":"Sleeping & overnight mask","main":1,"kept":83,"total":298,"verdict":"red","judge":"明确的红海，不是蓝海。BIODANCE 单款月销 100K+、52.9K 评论，medicube 50K+，韩国品牌已把\"胶原包裹面膜\"做成大爆品，主力价格集中 $13.30–13.99、竞争白热。旧版据 Walmart 评论数少判成\"早期蓝海\"的结论已被真实月销推翻。","kw":"overnight sleeping mask","excluded":"已剔除遮光/蒸汽眼罩、唇膜、眼贴、面贴膜等非过夜面膜品类（它们曾污染旧版判断）"},"neck":{"name":"颈部护理","en":"Neck care","main":1,"kept":146,"total":285,"verdict":"hot","judge":"正在起量且心智未锁死。medicube PDRN 胶原颈霜月销 40K+ 但仅 1.9K 评论，说明新品靠成分概念能快速起量；Gold Bond 20K+、Cetaphil 8K+ 跟进。专用颈霜价格带 $8.77–55 跨度大，中低价位仍有空间。","kw":"neck cream firming","excluded":"已剔除脸/眼/颈多用途 balm 棒与面部精华（非专用颈霜），只保留颈霜/颈胸霜"}};
+const ORDER = ["depilatory","porestrip","bodylotion","sleepmask","neck"];
+const CATS = ['depilatory','porestrip','bodylotion','sleepmask','neck'];
+let curCat = 'depilatory';
+let sortKey = 'buyN';
+let sortDir = -1;
+let baseOrder = {};
+
+// 构建每类默认顺序（按销量降序）
+for (const c of ORDER) {
+  baseOrder[c] = DATA[c].map((x,i)=>i).sort((a,b)=>DATA[c][b].buyN-DATA[c][a].buyN || DATA[c][b].revN-DATA[c][a].revN);
+}
+
+const tabsEl = document.getElementById('ctabs');
+const panesEl = document.getElementById('panes');
+const searchEl = document.getElementById('search');
+const cntEl = document.getElementById('cnt');
+
+ORDER.forEach((c,i)=>{
+  const m = META[c];
+  const b = document.createElement('button');
+  b.className = 'ctab' + (i===0?' on':'');
+  b.dataset.cat = c;
+  const vc = m.verdict==='red'?'v-red':m.verdict==='hot'?'v-hot':'v-watch';
+  const vt = m.verdict==='red'?'红海':m.verdict==='hot'?'起量':'观察';
+  b.innerHTML = m.name + '<span class="ctab-n">'+DATA[c].length+'</span>';
+  tabsEl.appendChild(b);
+});
+
+function verdictBadge(m){
+  const vc = m.verdict==='red'?'v-red':m.verdict==='hot'?'v-hot':'v-watch';
+  const vt = m.verdict==='red'?'红海':m.verdict==='hot'?'起量':'观察';
+  return '<span class="verdict '+vc+'">'+vt+'</span>';
+}
+
+function renderPanes(){
+  panesEl.innerHTML='';
+  ORDER.forEach(c=>{
+    const m=META[c];
+    const pane=document.createElement('div');
+    pane.className='cpane'+(c===curCat?' on':'');
+    pane.id='pane-'+c;
+    pane.innerHTML =
+      '<div class="catnote">'+
+        '<b>'+m.name+'</b> '+verdictBadge(m)+
+        '<p>'+m.judge+'</p>'+
+        '<p class="hint">'+ (m.total? '采集 '+m.total+' 条 · 同剂型 '+m.kept+' 个 · ':'') +'搜索词：'+m.kw+'</p>'+
+        '<div class="excl">真实性筛查：'+m.excluded+'</div>'+
+      '</div>'+
+      '<div style="overflow-x:auto"><table>'+
+        '<thead><tr>'+
+          '<th style="width:360px" data-k="name">商品</th>'+
+          '<th data-k="buyN">月购信号<span class="arrow"></span></th>'+
+          '<th data-k="priceN">价格<span class="arrow"></span></th>'+
+          '<th data-k="starN">评分<span class="arrow"></span></th>'+
+          '<th data-k="revN">评论数<span class="arrow"></span></th>'+
+          '<th style="width:110px">核对链接</th>'+
+        '</tr></thead><tbody id="tb-'+c+'"></tbody>'+
+      '</table></div>';
+    panesEl.appendChild(pane);
+  });
+  bindSort();
+  fillTable();
+}
+
+function parseNum(v){
+  if(v===null||v===undefined||v==='—')return -1;
+  return typeof v==='number'?v:-1;
+}
+
+function getRows(c){
+  const q=searchEl.value.trim().toLowerCase();
+  let idx=baseOrder[c].slice();
+  if(sortKey!=='name'){
+    idx.sort((a,b)=>{
+      const va=parseNum(DATA[c][a][sortKey]), vb=parseNum(DATA[c][b][sortKey]);
+      return (va-vb)*sortDir;
+    });
+  } else if(q==='') {
+    // 名称列默认按默认顺序
+  }
+  let rows=idx.map(i=>DATA[c][i]);
+  if(q){
+    rows=rows.filter(x=>((x.name||'')+' '+(x.brand||'')+' '+(x.asin||'')).toLowerCase().includes(q));
+  }
+  return rows;
+}
+
+function fillTable(){
+  ORDER.forEach(c=>{
+    const tb=document.getElementById('tb-'+c);
+    const rows=getRows(c);
+    if(rows.length===0){
+      tb.innerHTML='<tr><td colspan="6" class="empty">无匹配商品</td></tr>';
+    } else {
+      tb.innerHTML=rows.map((x,i)=>{
+        const buyCell = x.buy!=='—'
+          ? '<span class="buyv">'+x.buy+'</span><div class="buylabel">件/上月</div>'
+          : '<span style="color:var(--dim)">—</span><div class="buylabel">Walmart 无此字段</div>';
+        const gradeCls = x.grade==='b'?'gtag b':'gtag';
+        return '<tr>'+
+          '<td><span class="rank">'+(i+1)+'</span><span class="pname">'+x.name+'</span><div class="pbrand">'+(x.asin!=='—'?'ASIN '+x.asin:x.brand)+'</div></td>'+
+          '<td>'+buyCell+'</td>'+
+          '<td><span class="price">'+(x.price!=='—'?x.price:'—')+'</span></td>'+
+          '<td><span class="rate">'+(x.stars!=='—'?x.stars+'★':'—')+'</span></td>'+
+          '<td><span class="rev">'+(x.reviews!=='—'?x.reviews:'—')+'</span></td>'+
+          '<td><span class="'+gradeCls+'">'+x.source+' A</span><br><a class="plink" href="'+x.url+'" target="_blank" rel="noopener">打开商品页 ↗</a></td>'+
+        '</tr>';
+      }).join('');
+    }
+  });
+  // 当前类计数
+  const n=getRows(curCat).length;
+  cntEl.textContent='当前显示 '+n+' / '+DATA[curCat].length+' 条';
+  // 表头排序标记
+  document.querySelectorAll('th[data-k]').forEach(th=>{
+    const on=th.dataset.k===sortKey;
+    th.classList.toggle('sorted',on);
+    th.querySelector('.arrow').textContent=on?(sortDir===-1?'▼':'▲'):'';
+  });
+}
+
+function bindSort(){
+  document.querySelectorAll('th[data-k]').forEach(th=>{
+    th.onclick=()=>{
+      const k=th.dataset.k;
+      if(k==='name')return;
+      if(sortKey===k)sortDir=-sortDir;
+      else{sortKey=k;sortDir=-1;}
+      fillTable();
+    };
+  });
+}
+
+tabsEl.addEventListener('click',e=>{
+  const t=e.target.closest('.ctab');
+  if(!t)return;
+  curCat=t.dataset.cat;
+  document.querySelectorAll('.ctab').forEach(b=>b.classList.toggle('on',b===t));
+  document.querySelectorAll('.cpane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+curCat));
+  fillTable();
+});
+
+searchEl.addEventListener('input',fillTable);
+
+document.getElementById('reset').onclick=()=>{
+  sortKey='buyN';sortDir=-1;searchEl.value='';fillTable();
+};
+
+document.getElementById('export').onclick=()=>{
+  const rows=getRows(curCat);
+  const head=['品类','商品名','品牌','ASIN','月购信号','价格','评分','评论数','来源','证据等级','链接'];
+  const esc=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+  const lines=[head.map(esc).join(',')];
+  rows.forEach(x=>{
+    lines.push([META[curCat].name,x.name,x.brand,x.asin,x.buy,x.price,x.stars,x.reviews,x.source,x.grade,x.url].map(esc).join(','));
+  });
+  const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='选品_'+META[curCat].name+'_'+rows.length+'条.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+// 剔除清单
+const exclItems=[
+  'Anua 烟酰胺精华（月销 40K+）：旧版误写成"美白身体乳 4K"，实为 1.01oz 面部精华，品类错误 → 彻底移除',
+  'PHOFAY 脱毛喷雾 4 款：气雾剂型，工厂无对应产线 → 剔除',
+  'La Roche-Posay 同款不同规格（评论数同为 43.1K）→ 只留高销量款',
+  '睡眠面膜的遮光/蒸汽眼罩、唇膜、眼贴、面贴膜 → 非过夜面膜，剔除',
+  '颈部护理的脸/眼/颈多用途 balm 棒、面部精华 → 非专用颈霜，剔除',
+  '鼻贴 Peace Out / Rael：价格评分全空，仅链接真实 → 不进表，仅方向提及',
+  '采集时长旧版写 14:48–15:00，实际为 14:48–14:52 → 已更正'
+];
+document.getElementById('exclList').innerHTML=exclItems.map(x=>'<li>'+x+'</li>').join('');
+
+renderPanes();
+</script>
+</body>
+</html>

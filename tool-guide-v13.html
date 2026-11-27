@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨境护肤品选品决策看板 V13 · 使用说明</title>
+<style>
+:root{--bg:#0f1115;--panel:#181b21;--panel2:#20242c;--line:#2c313a;--txt:#e8eaed;--mut:#9aa0aa;--dim:#6b7280;--red:#e5484d;--green:#30a46c;--amber:#e5a63c;--blue:#5b9cf8;--purple:#a77cf0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.75;padding:0 0 60px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+header{padding:34px 0 22px;border-bottom:1px solid var(--line);margin-bottom:26px}
+h1{font-size:24px;font-weight:600;letter-spacing:.3px}
+.sub{color:var(--mut);margin-top:8px;font-size:13px}
+h2{font-size:17px;font-weight:600;margin:32px 0 14px;padding-left:11px;border-left:3px solid var(--purple)}
+h3{font-size:14px;font-weight:600;color:var(--txt);margin:20px 0 8px}
+p{color:#c8ccd2;margin:9px 0}
+ul,ol{margin:9px 0 9px 22px;color:#c8ccd2}
+li{margin:5px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin:14px 0}
+.note{background:rgba(91,156,248,.08);border:1px solid rgba(91,156,248,.25);border-radius:8px;padding:12px 16px;color:#b9d4ff;font-size:12.5px;margin:14px 0}
+.warn{background:rgba(229,166,60,.08);border:1px solid rgba(229,166,60,.3);border-radius:8px;padding:12px 16px;color:#f0d5a8;font-size:12.5px;margin:14px 0}
+b,strong{color:var(--txt)}
+code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:#dcc9ff;font-size:12.5px;font-family:ui-monospace,Consolas,monospace}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
+th{text-align:left;color:var(--mut);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid rgba(44,49,58,.5);color:#c8ccd2;vertical-align:top}
+.pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 8px;margin:2px;font-size:11.5px;color:var(--mut)}
+.pill-a{border-color:rgba(48,164,108,.4);color:var(--green)}
+.pill-a2{border-color:rgba(229,166,60,.4);color:var(--amber)}
+.step{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+.step .n{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(167,124,240,.15);border:1px solid rgba(167,124,240,.4);color:#dcc9ff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.toc a{color:var(--blue);text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 11px;font-size:12px}
+.toc a:hover{border-color:var(--blue)}
+.small{font-size:12px;color:var(--dim)}
+a{color:var(--blue)}
+</style></head><body><div class="wrap">
+<header>
+  <h1>跨境护肤品选品决策看板 V13 · 使用说明</h1>
+  <div class="sub">面向护肤品工厂（现货 + OEM）· 用于 1688 跨境流量专区的选品判断 · 数据截至 2026-11 · 本说明对应 overseas-selection-v13.html</div>
+  <div class="toc">
+    <a href="#s1">1 工具定位</a><a href="#s2">2 数据可信度</a><a href="#s3">3 界面导览</a><a href="#s4">4 标准流程</a><a href="#s5">5 字段词典</a><a href="#s6">6 手填毛利率</a><a href="#s7">7 全部商品视图</a><a href="#s8">8 导出</a><a href="#s9">9 已知边界</a><a href="#s10">10 常见问题</a>
+  </div>
+</header>
+
+<h2 id="s1">1 · 这个工具解决什么问题</h2>
+<p>它回答的是<strong>「跨境卖家会不会愿意从你这里进货」</strong>，而不是「消费者会不会买」。因此核心证据是 Amazon 上的竞品销量/趋势、关键词需求、差评痛点，最后落到你的供货毛利率（由你手填）。</p>
+<div class="note"><b>典型使用场景：</b>你在 1688 跨境专区上架前，先用它确认某个海外品类有没有真实需求、竞品卖得怎么样、差评暴露了什么产品改良机会，再决定要不要把这款产品做进你的现货/OEM 目录。</div>
+<p>覆盖 8 个品类：脱毛膏、去黑头鼻贴、身体乳、脱毛贴、面部精华液、洁面乳、爽肤水、唇膜。共 <b>160</b> 款商品、<b>442</b> 个关键词、<b>27</b> 个月历史数据。</p>
+
+<h2 id="s2">2 · 先看懂数据可信度（最重要）</h2>
+<p>页面上所有数字都标注了来源等级。<b>不要把估算值当财务报表用</b>。</p>
+<table>
+<tr><th>等级</th><th>包含内容</th><th>怎么用</th></tr>
+<tr><td><span class="pill pill-a">A · 可点开核对</span></td><td>商品链接（amazon.com）、部分商品的 Amazon 页面评分/评论数、带原文链接的差评摘录</td><td>可以点开逐一核实，作为事实引用</td></tr>
+<tr><td><span class="pill pill-a2">A- · 算法估算</span></td><td>卖家精灵的月销量、月销额、增长率、二级类目排名、份额、关键词搜索量/需供比/PPC</td><td>只看相对大小与排序，误差未知，不做绝对判断</td></tr>
+<tr><td><span class="pill">— · 无数据</span></td><td>1688 询盘、面霜品类、欧洲/东南亚数据（竞品毛利率、供货价上限已从 V13 移除）</td><td>页面显示「—」，不要脑补</td></tr>
+</table>
+<div class="warn"><b>口径提醒：</b>「月销量/月销额」来自卖家精灵估算；「增长率」原值 &gt;5 的已按百分比点归一化（90 = 90%，43.88 = 43.88%），可排序；「二级类目排名」= 亚马逊细分品类畅销排名，数值越小越好，同类目内可比、跨类目不可比。评分为 Amazon 页面真实抓取但覆盖不全，未显示即未采到。</div>
+
+<h2 id="s3">3 · 界面导览（从上到下）</h2>
+<div class="card">
+<h3>① 顶部统计条</h3>
+<p>品类数 / 去重后竞品行 / 关键词数 / 历史月份，一眼看到数据规模。</p>
+<h3>② 数据口径与边界（蓝色提示框）</h3>
+<p>每次使用前先扫一眼，确认哪些是估算、哪些可核对、哪些没有数据。</p>
+<h3>③ 品类标签栏</h3>
+<p>最左侧是<b>「全部商品（分组）」</b>，其余 8 个是具体品类。点击即切换下方全部内容。</p>
+<h3>④ 品类判断卡（judge）</h3>
+<p>该品类的过滤说明、Top1/Top2 品牌份额、趋势分布、差评主题概览。这是运营结论速览。</p>
+<h3>⑤ 控制栏</h3>
+<p>搜索框（商品名/品牌/ASIN）、排序下拉、趋势筛选（起量/稳定/下滑/新品）、导出 CSV、重置。</p>
+<h3>⑥ 我的供货毛利率面板</h3>
+<p>手填入口，详见第 6 节。</p>
+<h3>⑦ 竞品与销量表 + 品牌份额</h3>
+<p>单品类视图 8 列、全部商品视图 9 列（多出「品类」列）；除「品类」列固定分组不参与排序外，点击其余表头可排序。右侧是品牌份额（分母 = 过滤后样本月销量）。</p>
+<h3>⑧ 关键词布局 + 差评痛点证据</h3>
+<p>左侧关键词按搜索量排序，右侧差评主题 + 可展开的原文摘录。</p>
+<h3>⑨ 数据说明</h3>
+<p>证据分级、清洗规则、趋势判断算法、份额分母等细节。</p>
+</div>
+
+<h2 id="s4">4 · 标准使用流程（建议照这个顺序）</h2>
+<div class="step"><div class="n">1</div><div><b>验证需求</b>：进入目标品类 → 看 judge 卡的 Trend 分布（起量/稳定/下滑）与关键词布局的月搜索量、需供比。<span class="small">品牌词高需供比 ≠ 蓝海，只看类目通用词。</span></div></div>
+<div class="step"><div class="n">2</div><div><b>拆解竞品</b>：主表按「月销量」排序，看 Top 商品的销量、价格、二级类目排名、趋势小图；点「查看商品」跳转 Amazon 页面核对。<span class="small">趋势小图按各商品自身峰值归一化，不可跨商品比较斜率。</span></div></div>
+<div class="step"><div class="n">3</div><div><b>找产品改良点</b>：差评痛点卡看主题分布，展开「查看差评原文摘录」，点每条原文链接核实。<span class="small">主题为多标签计数，一条评论可计入多个主题，主题数之和 &gt; 差评条数。</span></div></div>
+<div class="step"><div class="n">4</div><div><b>填你自己的账</b>：在「我的供货毛利率」面板按商品逐个填「手填%」（只填你知道的真实数字，系统不推算）。填完可按该列排序，看哪些商品你有价格优势。</div></div>
+<div class="step"><div class="n">5</div><div><b>导出决策清单</b>：设好搜索/筛选/排序后点「导出 CSV」，交给运营或产品团队做 1688 上架决策。</div></div>
+
+<h2 id="s5">5 · 字段词典</h2>
+<h3>竞品与销量表</h3>
+<table>
+<tr><th>字段</th><th>含义</th></tr>
+<tr><td>商品</td><td>标题 + 品牌 + ASIN；AC = Amazon's Choice，BS = Best Seller；「查看商品」为 A 级链接</td></tr>
+<tr><td>月销量</td><td>卖家精灵估算的月度销量（A-）</td></tr>
+<tr><td>增长</td><td>月销量增长率，原值 &gt;5 的已按百分比点归一化</td></tr>
+<tr><td>月销额</td><td>卖家精灵估算的月度销售额；精华液历史表无此列，显示「—」</td></tr>
+<tr><td>二级类目排名</td><td>商品在 Amazon 细分品类中的畅销排名，越小越好；跨品类不可比（A-）</td></tr>
+<tr><td>价格</td><td>卖家精灵估算价；部分精华液为 2026-11-24 采集的 Amazon 页面真实价</td></tr>
+<tr><td>我的供货毛利率(手填)</td><td>仅你手动填写，系统不推算；留空显示「—」</td></tr>
+<tr><td>趋势(近12月)</td><td>标签 + 近 12 月迷你曲线；近 3 月均值 vs 前 3 月均值，≥1.3 倍为起量、≤0.7 倍为下滑；不足 6 个月为新品</td></tr>
+</table>
+<h3>关键词布局</h3>
+<p>每条显示：关键词、<b>月搜索量（次/月）</b>、需供比（搜索量/商品数）、商品数、PPC 单价、AC 词标记、来源词。<span class="small">只有类目通用词适合判断机会，品牌词的高需供比不代表蓝海。</span></p>
+<h3>差评痛点证据</h3>
+<p>顶部显示采集总数 / 筛出的 1–3 星差评数 / 剔除噪声数；下方为主题条形图，展开可看每条原文（星级、日期、ASIN、原文链接）。<span class="small">采集覆盖：鼻贴、脱毛贴、精华液、洁面乳、爽肤水、唇膜为本次采集；脱毛膏、身体乳为早期采集。样本量不均衡，只作方向参考。</span></p>
+
+<h2 id="s6">6 · 我的供货毛利率（手填）</h2>
+<div class="card">
+<p><b>设计原则：</b>系统<b>不读取任何成本或费率、不按 Amazon 售价倒推、不填默认值</b>。它只记录你的判断。因此不存在任何「测算结果」或「假设费率」混进证据里。</p>
+<ol>
+<li>在表格每行的「手填%」输入框填入你自己的供货毛利率（数字，单位 %，允许 -99 ~ 99）。</li>
+<li>填完自动保存到本机浏览器 localStorage，并立即可以按该列排序。</li>
+<li>清空输入框 = 删除该商品的手填值，恢复「—」。</li>
+<li><b>导出手填 JSON</b>：备份你的手填值。<b>导入手填 JSON</b>：换电脑/浏览器时恢复。</li>
+<li><b>清空当前品类手填</b> / <b>全部重置</b>：按需清除。</li>
+</ol>
+<div class="warn">手填值只存在当前浏览器。更换浏览器或清除浏览器数据会丢失，请务必导出 JSON 备份。首次打开 V13 会尝试沿用旧版 V12 的手填值。</div>
+</div>
+
+<h2 id="s7">7 · 「全部商品（分组）」视图</h2>
+<div class="card">
+<p>这是新增的可选视图，位于品类标签栏最左侧。</p>
+<ul>
+<li>把 8 个品类的 <b>160 款商品</b>合并到一张表，增加「<b>品类</b>」列。</li>
+<li>按品类分组显示，每组标题带商品数，<b>点击组标题可折叠/展开</b>。</li>
+<li>组内沿用当前排序字段；搜索、趋势筛选照常生效。</li>
+<li>品牌份额、关键词、差评三个卡片在合并视图显示提示：这些分析是<b>品类独立</b>的，合并没有意义，请切回具体品类查看。</li>
+<li>导出 CSV 时第一列为「品类」，共 15 列 / 160 行（文件名「全部商品-竞品.csv」）。</li>
+</ul>
+</div>
+
+<h2 id="s8">8 · 导出与备份</h2>
+<table>
+<tr><th>操作</th><th>产物</th><th>说明</th></tr>
+<tr><td>导出 CSV</td><td>「品类名-竞品.csv」或「全部商品-竞品.csv」</td><td>按当前搜索/筛选/排序结果导出；带 UTF-8 BOM，Excel 打开中文不乱码</td></tr>
+<tr><td>导出手填 JSON</td><td>「选品毛利率手填-v13.json」</td><td>只含你填的毛利率值，用于备份</td></tr>
+<tr><td>导入手填 JSON</td><td>—</td><td>恢复备份；文件格式不对时会提示</td></tr>
+</table>
+
+<h2 id="s9">9 · 已知边界（页面显示「—」的原因）</h2>
+<ul>
+<li><b>无 1688 询盘/后台数据</b>：不做「海外热度 × 国内询盘」交叉判断，只做相对比较。</li>
+<li><b>无面霜品类</b>：早期清洗时为避免混入精华液/睡眠面膜而剔除；如需面霜要另采数据。</li>
+<li><b>精华液部分字段空缺</b>：历史表无销额、增长率、卖家份额列，页面显示「—」；销量取 2026-11 月列，58 款中 52 款有价格、14 款叠加 Amazon 页面真实价/评分/BSR。</li>
+<li><b>评分覆盖不全</b>：脱毛膏 15/15、爽肤水 9/15、身体乳 7/15、精华液 14/58、鼻贴 4/15、洁面乳 2/15、唇膜 2/12、脱毛贴 0/15；未显示即未采到。</li>
+<li><b>欧洲/东南亚、欧洲站点数据未纳入</b>：当前只有 Amazon 美国站。</li>
+<li><b>数据截至 2026-11</b>，后续需重新导出卖家精灵表格才能更新。</li>
+</ul>
+
+<h2 id="s10">10 · 常见问题</h2>
+<div class="card">
+<p><b>Q：为什么某商品没有评分？</b><br>A：该 ASIN 未采集到 Amazon 页面评分，未显示即未采到，不代表评分为 0。</p>
+<p><b>Q：趋势小图的斜率能不能跨商品比？</b><br>A：不能。每条曲线按该商品自身峰值归一化，只反映它自己的变化形态。</p>
+<p><b>Q：为什么关键词搜索量后面是「次/月」？</b><br>A：单位是每月搜索次数，来自卖家精灵关键词挖掘，属 A- 估算。</p>
+<p><b>Q：手填毛利率会不会被系统覆盖？</b><br>A：不会。系统没有任何测算值；手填值以你输入为准，清空输入才会删除。</p>
+<p><b>Q：换电脑后手填值没了？</b><br>A：localStorage 是浏览器本地存储，不会跨设备同步。用「导出手填 JSON」备份，换设备后「导入手填 JSON」恢复。</p>
+<p><b>Q：新增的「全部商品」视图能合并份额/关键词/差评吗？</b><br>A：不能，这些分析按品类独立成立，合并没有意义。请切回具体品类查看。</p>
+</div>
+
+<div class="note" style="margin-top:26px">本说明对应文件：<code>overseas-selection-v13.html</code>。构建脚本：<code>data/build_v13.py</code>；回归测试：<code>data/test_v13.js</code>（当前 41 项全通过）。</div>
+</div></body></html>

@@ -15,7 +15,16 @@ function ok(name, cond, detail) {
 const store = {};
 const els = {};
 function el(id) {
-  if (!els[id]) els[id] = { id, innerHTML: '', textContent: '', className: '', value: '', dataset: {}, onclick: null, onchange: null, oninput: null };
+  if (!els[id]) els[id] = {
+    id, innerHTML: '', textContent: '', className: '', value: '', dataset: {},
+    onclick: null, onchange: null, oninput: null, style: {},
+    classList: { _s: new Set(), add(c){this._s.add(c);}, remove(c){this._s.delete(c);}, toggle(c){this._s.has(c)?this._s.delete(c):this._s.add(c);}, contains(c){return this._s.has(c);} },
+    querySelectorAll(sel) {
+      if (sel === '.blueOpen') return Array.from(this.innerHTML.matchAll(/data-bd="([^"]+)"/g)).map(m => { const o = el('bo_' + m[1]); o.dataset = { bd: m[1] }; return o; });
+      return [];
+    },
+    offsetTop: 0
+  };
   return els[id];
 }
 class BlobStub { constructor(parts) { this.parts = parts; } }
@@ -33,11 +42,14 @@ const ctx = {
       if (sel === '.tab') return Array.from(el('tabs').innerHTML.matchAll(/data-c="([^"]+)"/g)).map(m => { const o = el('tab_' + m[1]); o.dataset = { c: m[1] }; return o; });
       if (sel === '#mainTable th') return Array.from(el('headRow').innerHTML.matchAll(/<th[^>]*data-k="([^"]+)"/g)).map(m => { const o = el('th_' + m[1]); o.dataset = { k: m[1] }; return o; });
       if (sel === '.grouprow') return Array.from(el('tbody').innerHTML.matchAll(/class="grouprow" data-toggle="([^"]+)"/g)).map(m => { const o = el('grp_' + m[1]); o.dataset = { toggle: m[1] }; return o; });
+      if (sel === '.grid2') return [el('grid2_0'), el('grid2_1')];
+      if (sel === '.blueOpen') return el('blueBoard').querySelectorAll('.blueOpen');
       if (sel === '.speetable input' || sel === '.speetable select') return [];
       return [];
     },
     createElement(tag) { return { tag, href: '', download: '', click() { captured.push({ download: this.download, href: this.href }); } }; }
   },
+  window: { scrollTo: () => {}, __datasetInfo: null },
   Blob: BlobStub,
   URL: { createObjectURL: b => { ctx.__lastBlob = b; return 'blob:test'; } },
   setTimeout: () => 0,
@@ -63,7 +75,8 @@ ok('毛利率列已移除', !/data-k="myMargin"/.test(html) && !/我的供货毛
 ok('排序下拉无毛利率项', !/按我的供货毛利率/.test(html));
 ok('卖家份额已移除', !/卖家份额|id="sellers"/.test(html));
 ok('关键词带次/月', /次\/月/.test(html));
-ok('9 个 tab', el('tabs').innerHTML.split('data-c=').length - 1 === 9);
+ok('10 个 tab（含蓝海潜力品）', el('tabs').innerHTML.split('data-c=').length - 1 === 10);
+ok('蓝海榜 tab 存在', /data-c="blue">蓝海潜力品/.test(el('tabs').innerHTML));
 ok('V16 标题与徽标', /跨境护肤品选品决策看板 V16/.test(html) && /V16 选品决策版/.test(html));
 ok('旧手填面板已移除', !/仅手动填写 · 系统不推算/.test(html) && !/id="pfResetRow"/.test(html));
 
@@ -137,6 +150,31 @@ ok('分档分布合理（每档均非空）', dist.A>0 && dist.B>0 && dist.C>0 &
 // 趋势与销量的确定性用例：起量+前30% 应为 A，下滑+后30% 应为 C
 ok('起量+前30%为A', run("priorityItem({trend:{tag:'起量'},sales:999999,_cat:'depilatory',asin:DATA.depilatory.items.slice().sort((a,b)=>b.sales-a.sales)[0].asin}).grade") === 'A');
 ok('下滑+后30%为C', run("priorityItem({trend:{tag:'下滑'},sales:0,_cat:'depilatory',asin:'ZZZ'}).grade") === 'C');
+
+// ---- 蓝海潜力单品（具体产品链接） ----
+const bl = run('blueItems()');
+ok('蓝海单品覆盖全部商品', bl.length >= 150, '实际 ' + bl.length);
+ok('蓝海单品按分数降序', bl.every((r,i)=>i===0||bl[i-1].score>=r.score));
+ok('蓝海分在0-1之间', bl.every(r=>r.score>=0&&r.score<=1));
+ok('蓝海权重和为1', Math.abs(run('BLUE_W.newborn+BLUE_W.gap+BLUE_W.traction+BLUE_W.keyword+BLUE_W.sales') - 1) < 1e-9);
+ok('每个单品有ASIN/类目/链接', bl.every(r=>r.asin&&r.catLabel&&/^https:\/\//.test(r.url)));
+ok('每个单品有五维依据', bl.every(r=>r.parts.length===5&&r.parts.every(p=>p.raw&&typeof p.v==='number')));
+ok('每个单品有蓝海理由', bl.every(r=>typeof r.why==='string'&&r.why.length>0));
+ok('评论数解析正确(K/M)', run("blueParseReviews('10.4K')") === 10400 && run("blueParseReviews('94797')") === 94797);
+ok('Top3卡片已渲染', (el('blueCards').innerHTML.match(/class="blueCard"/g)||[]).length === 3);
+ok('卡片含商品链接', /open Amazon 商品|href="https/.test(el('blueCards').innerHTML));
+ok('卡片含为什么是蓝海', /为什么是蓝海/.test(el('blueCards').innerHTML));
+ok('卡片含关键数字', /月销/.test(el('blueCards').innerHTML) && /评论/.test(el('blueCards').innerHTML));
+ok('卡片含差评切入点', /bluePain|差评痛点|未采集差评/.test(el('blueCards').innerHTML));
+run("state.cat='blue'; render();");
+ok('蓝海tab表格含商品链接', /商品链接/.test(el('blueBoard').innerHTML));
+ok('蓝海tab含看依据', /看依据/.test(el('blueBoard').innerHTML));
+ok('蓝海tab含大白话说明', /列名大白话/.test(el('blueBoard').innerHTML));
+ok('蓝海视图下主表区隐藏', el('blueBoard').style.display === 'block' && el('controls').style.display === 'none');
+run("state.cat='depilatory'; render();");
+ok('切回品类后蓝海榜隐藏', el('blueBoard').style.display === 'none');
+ok('蓝海与热销A档并存', /单品档 A\/B\/C/.test(html) && /priorityItem/.test(code));
+ok('提示估算非利润预测', /非利润预测|不代表一定赚钱/.test(el('blueCards').innerHTML+html));
 
 console.log('\nTOTAL', pass, 'pass /', fail, 'fail');
 process.exit(fail ? 1 : 0);

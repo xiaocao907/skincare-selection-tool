@@ -97,6 +97,38 @@ summary:hover{color:var(--blue)}
 .pri .badge.dim{background:rgba(139,149,165,.12);color:var(--dim);border-color:rgba(139,149,165,.25)}
 .gtime{float:right;font-size:10.5px;font-weight:500;color:var(--blue);background:rgba(31,95,214,.09);border:1px solid rgba(31,95,214,.3);border-radius:12px;padding:2px 9px;margin-left:10px}
 .judge h2 .gtime{margin-left:auto;float:none}
+/* ==== 蓝海单品推荐：给业务员的具体产品链接 ==== */
+.blueSection{background:linear-gradient(180deg,rgba(8,116,67,.05),rgba(255,255,255,0));border:1px solid rgba(8,116,67,.28);border-radius:12px;padding:16px 18px;margin:0 0 18px}
+.blueHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.blueHead h2{font-size:16px;font-weight:600;color:var(--green)}
+.blueHead .cue{font-size:11px;color:var(--mut)}
+.blueSub{font-size:11.5px;color:var(--mut);margin-bottom:14px;line-height:1.6}
+.blueCards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.blueCards{grid-template-columns:1fr}}
+.blueCard{background:var(--panel);border:1px solid rgba(8,116,67,.3);border-radius:10px;padding:14px 16px;transition:.15s;position:relative}
+.blueCard:hover{border-color:var(--green);box-shadow:0 2px 10px rgba(8,116,67,.12)}
+.blueCard .rank{position:absolute;top:12px;right:14px;font-size:22px;font-weight:600;color:rgba(8,116,67,.25)}
+.blueCard .pname{font-size:13px;font-weight:500;color:var(--txt);line-height:1.4;display:block;max-width:90%;padding-right:6px}
+.blueCard .pmeta{font-size:11px;color:var(--dim);margin-top:3px}
+.blueCard .bscore{display:inline-block;background:rgba(8,116,67,.12);color:var(--green);border:1px solid rgba(8,116,67,.3);border-radius:20px;padding:2px 10px;font-size:11px;margin-top:8px}
+.blueWhy{font-size:12px;color:var(--txt);margin:9px 0 6px;line-height:1.6}
+.blueNums{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.blueNums .d{font-size:10px;border-radius:4px;padding:2px 6px;background:var(--panel2);color:var(--mut);border:1px solid var(--line)}
+.blueNums .d strong{color:var(--txt);font-weight:500}
+.bluePain{font-size:11px;color:var(--mut);margin-top:8px;background:rgba(217,45,32,.05);border-left:2px solid var(--red);border-radius:4px;padding:6px 9px;line-height:1.5}
+.blueLink{display:inline-block;margin-top:10px;color:var(--blue);font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:5px 12px}
+.blueLink:hover{border-color:var(--blue);text-decoration:none}
+.warnline{font-size:11px;color:var(--amber);background:rgba(161,92,0,.07);border:1px solid rgba(161,92,0,.25);border-radius:6px;padding:7px 10px;margin-top:12px}
+.blueTable{width:100%;font-size:12px}
+.blueTable th{cursor:default}
+.blueTable td .dim{font-size:10px;color:var(--dim)}
+.blueOpen{background:none;border:1px solid var(--line);border-radius:6px;color:var(--blue);font-size:11px;padding:3px 9px;cursor:pointer}
+.blueOpen:hover{border-color:var(--blue)}
+.blueDetail{display:none;background:var(--panel2);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:11px;color:var(--mut);line-height:1.7}
+.blueDetail.show{display:block}
+.blueDetail .row{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dashed rgba(95,105,120,.2)}
+.blueDetail .row:last-child{border:none}
+.blueDetail .row b{color:var(--txt);font-weight:500;font-variant-numeric:tabular-nums}
 </style></head><body>
 <div class="wrap">
 <header>
@@ -107,9 +139,16 @@ summary:hover{color:var(--blue)}
 <div class="notice">
   <b>数据口径与边界：</b>销量/销额/BSR/品牌份额/关键词搜索量均来自卖家精灵，属<b>算法估算（A-），误差未知</b>，只用于相对排序，不作为财务报表。商品链接、Amazon 页面评分/评论数、差评原文为可点开核对的 A 级证据；<b>评分为 Amazon 页面真实抓取值（脱毛膏 15/15、爽肤水 15/15、身体乳 14/15、面部精华液 58/58、去黑头鼻贴 13/15、洁面乳 15/15、唇膜 12/12、脱毛贴 13/15；未显示即未采到）；差评痛点已覆盖 8 类，V14 对评分与评论 ASIN 做了扩样</b>。增长率原值 &gt;5 的已按百分比点归一化（卖家精灵已确认 90 表示 90%、43.88 表示 43.88%），可参与排序。增长率列在卖家精灵原始导出中统一为百分比格式（单元格格式 #,##0%）：原值 1.13 即显示 113%、2.19 即显示 219%、90 即显示 9000%（此类极端值已按已确认口径归一化为 90%）。<b>全部增长率口径已回看原始导出核实，按 Excel 显示值直读，可参与排序。</b><b>面部精华液：</b>改用本次新导出历史表重建至 58 款真精华，其中 52 款有 2026-11 价格，14 款叠加 Amazon 页面真实价格/评分/评论数/二级类目排名（11-24 采集）。<b>无 1688 询盘数据，按现有卖家精灵数据做相对比较，不做“海外热度×国内询盘”交叉判断。</b><b style="color:#6d28d9">V13 起：</b>移除全部无来源的推算型利润指标（供货价上限、竞品毛利率、我的供货毛利率），系统不倒推任何盈利数字；本看板只呈现可核对的市场证据与相对排序。<b style="color:#6d28d9">V15 调整：</b>移除规格成本表，上架优先级改为「趋势 + 销量位置」二维规则分档，不再需要填写成本。
 </div>
+<div class="blueSection" id="blueHome">
+  <div class="blueHead"><h2>蓝海潜力品 · 先看这 3 个</h2><span class="badge b-green">从各类目挑出的具体产品</span><span class="cue">点链接直接看 Amazon 商品</span></div>
+  <div class="blueSub">口径＝<b>潜力新品</b>：上架时间不算长、评论还不多，但销量与关键词覆盖已经不错——大牌尚未锁死，适合趁早切入。分数由现有数据按透明规则算，<b>仅作相对排序，不代表一定赚钱</b>。</div>
+  <div class="blueCards" id="blueCards"></div>
+  <div class="warnline">怎么用：点商品链接看实物 → 看「为什么是蓝海」和关键数字 → 看差评切入点判断能否改良。⚠ 销量/需供比为估算值；评论数少也可能是新品未起量，务必点开链接自行核对。</div>
+</div>
 <div class="tabs" id="tabs"></div>
 <div class="judge" id="judge"></div>
-<div class="controls">
+<div id="blueBoard" style="display:none"></div>
+<div class="controls" id="controls">
   <input id="search" placeholder="搜索商品名 / 品牌 / ASIN…" style="width:260px">
   <select id="sortBy">
     <option value="sales">按月销量排序</option>
@@ -241,6 +280,102 @@ function spark(pts){
   const d=pts.map((v,i)=>(i/(pts.length-1)*w).toFixed(1)+','+(h-2-(v/max)*(h-4)).toFixed(1)).join(' ');
   return '<svg class="spark" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><polyline points="'+d+'" fill="none" stroke="#1f5fd6" stroke-width="1.5"/></svg>';
 }
+// ==== 蓝海潜力单品：从各类目挑具体产品（上架不久/评论不多/销量与关键词覆盖不错）====
+// 只用现有字段，缺失降级不编造；分数为相对排序，不是利润预测
+const BLUE_W={newborn:0.25,gap:0.2,traction:0.25,keyword:0.2,sales:0.1};
+function blueParseReviews(v){
+  if(v===null||v===undefined)return null;
+  const m=String(v).replace(/,/g,'').match(/^([0-9.]+)([KM]?)/i);
+  if(!m)return null;
+  const n=parseFloat(m[1]),u=m[2].toUpperCase();
+  return n*(u==='K'?1000:u==='M'?1000000:1);
+}
+function bluePctRank(v,lo,hi){ if(v===null||!isFinite(v)||hi===lo)return 0.5; return Math.max(0,Math.min(1,(v-lo)/(hi-lo))); }
+const BLUE_ITEM_CACHE={};
+function blueItems(){
+  if(BLUE_ITEM_CACHE._)return BLUE_ITEM_CACHE._;
+  const all=[]; const med=(a)=>{if(!a.length)return null;const s=a.slice().sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+  const allDays=[],allRevs=[];
+  ORDER.forEach(k=>{
+    const d=DATA[k]; if(!d)return;
+    const asins={}; (d.items||[]).forEach(x=>asins[x.asin]=1);
+    const cov={};
+    (d.words||[]).forEach(w=>String(w.topAsin||'').split(',').forEach(a=>{if(asins[a])cov[a]=(cov[a]||0)+1;}));
+    (d.items||[]).forEach(x=>{
+      const rev=blueParseReviews(x.reviews);
+      all.push({asin:x.asin,cat:k,catLabel:d.label,title:x.title,brand:x.brand,url:x.url,
+        days:(x.days!==null&&x.days!==undefined)?x.days:null,reviews:rev,
+        sales:x.sales!==null&&x.sales!==undefined?x.sales:null,grow:x.grow,
+        trend:(x.trend&&x.trend.tag)||'',kw:cov[x.asin]||0,stars:x.stars});
+      if(x.days)allDays.push(x.days); if(rev!==null)allRevs.push(rev);
+    });
+  });
+  const dMed=med(allDays), rMed=med(allRevs);
+  all.forEach(r=>{
+    // 新品度：上架天数越短越好（缺失=中性0.5）；评论少也算壁垒低
+    const dayScore=r.days===null?0.5:(1-bluePctRank(r.days,0,dMed*2));
+    const revScore=r.reviews===null?0.5:(1-bluePctRank(r.reviews,0,rMed*2));
+    // 起量：增长率 + 趋势标签
+    const trendScore=({起量:1,新品:0.8,稳定:0.5,数据不足:0.3,历史未匹配:0.2,下滑:0})[r.trend];
+    const tScore=trendScore===undefined?0.3:trendScore;
+    const growScore=r.grow===null||r.grow===undefined?0.5:bluePctRank(r.grow,-0.2,1);
+    // 关键词覆盖：被多少核心词 Top10 命中
+    const kwScore=bluePctRank(r.kw,0,12);
+    // 销量体量（有销量才值得跟）
+    const salesScore=r.sales===null?0.5:bluePctRank(Math.log10(1+r.sales),Math.log10(1+1000),Math.log10(1+500000));
+    const parts=[
+      {k:'新品度',v:dayScore,raw:r.days===null?'上架天数缺失（按中性计）':'上架 '+Math.round(r.days)+' 天（全表中位 '+Math.round(dMed)+' 天）'},
+      {k:'低壁垒',v:revScore,raw:r.reviews===null?'评论数缺失（按中性计）':'评论 '+fmt(r.reviews)+' 条（全表中位 '+fmt(rMed)+'）'},
+      {k:'起量',v:Math.max(growScore,tScore),raw:'增长 '+pct(r.grow)+' · 趋势 '+(r.trend||'—')},
+      {k:'关键词',v:kwScore,raw:'命中 '+r.kw+' 个核心词的 Top10'},
+      {k:'销量',v:salesScore,raw:'月销 '+(r.sales===null?'—':fmt(r.sales))+'（估算）'}
+    ];
+    const score=parts[0].v*BLUE_W.newborn+parts[1].v*BLUE_W.gap+parts[2].v*BLUE_W.traction+parts[3].v*BLUE_W.keyword+parts[4].v*BLUE_W.sales;
+    r.score=score; r.parts=parts; r.why=blueWhy(r);
+  });
+  all.sort((a,b)=>b.score-a.score);
+  BLUE_ITEM_CACHE._=all; return all;
+}
+function blueWhy(r){
+  const bits=[];
+  if(r.days!==null&&r.days<1500)bits.push('上架仅 '+Math.round(r.days)+' 天');
+  if(r.reviews!==null&&r.reviews<6000)bits.push('评论仅 '+fmt(r.reviews)+' 条');
+  if(r.kw>=8)bits.push('命中 '+r.kw+' 个核心词');
+  if(r.grow!==null&&r.grow>=0.3)bits.push('增长 '+pct(r.grow));
+  if(r.sales!==null&&r.sales>=3000)bits.push('月销 '+fmt(r.sales));
+  return bits.length?bits.join('、')+'，大牌尚未锁死':(r.catLabel+' 品类，综合各维度靠前');
+}
+function blueBadge(s){ return s>=0.6?'b-green':s>=0.48?'b-blue':'b-amber'; }
+function bluePainText(r){
+  const p=DATA[r.cat]&&DATA[r.cat].pain;
+  if(!p||typeof p!=='object')return '该品类未采集差评原文，点开商品页自行看评论。';
+  const exs=[];
+  Object.keys(p.examples||{}).forEach(th=>(p.examples[th]||[]).forEach(e=>{if(e.asin===r.asin)exs.push({th,t:e.text});}));
+  if(exs.length)return '差评痛点：'+exs.slice(0,2).map(x=>x.th+'（"'+String(x.t).slice(0,40)+'…"）').join('；');
+  const tops=Object.entries(p.themeCounts||{}).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]);
+  return '该品类主要差评：'+(tops.length?tops.join('、'):'未归类')+'；此品未单独采到差评原文，点开商品页核对。';
+}
+function renderBlueHome(){
+  const el=document.getElementById('blueCards'); if(!el)return;
+  const top=blueItems().slice(0,3);
+  el.innerHTML=top.map((r,i)=>
+    '<div class="blueCard">'+
+      '<div class="rank">'+(i+1)+'</div>'+
+      '<span class="bname pname">'+String(r.title||'（标题缺失）').slice(0,58)+(String(r.title||'').length>58?'…':'')+'</span>'+
+      '<div class="pmeta">'+(r.brand||'—')+' · '+r.catLabel+' · ASIN '+r.asin+'</div>'+
+      '<div><span class="bscore '+blueBadge(r.score)+'">蓝海分 '+Math.round(r.score*100)+'</span></div>'+
+      '<div class="blueWhy"><b>为什么是蓝海：</b>'+r.why+'</div>'+
+      '<div class="blueNums">'+
+        '<span class="d">月销 <strong>'+(r.sales===null?'—':fmt(r.sales))+'</strong></span>'+
+        '<span class="d">增长 <strong>'+pct(r.grow)+'</strong></span>'+
+        '<span class="d">评论 <strong>'+(r.reviews===null?'—':fmt(r.reviews))+'</strong></span>'+
+        '<span class="d">上架 <strong>'+(r.days===null?'—':Math.round(r.days)+'天')+'</strong></span>'+
+        '<span class="d">关键词 <strong>'+r.kw+'个</strong></span>'+
+      '</div>'+
+      '<div class="bluePain">'+bluePainText(r)+'</div>'+
+      '<a class="blueLink" href="'+r.url+'" target="_blank" rel="noopener">打开 Amazon 商品 →</a>'+
+    '</div>').join('');
+}
 function renderStats(){
   const items=ORDER.reduce((s,k)=>s+((DATA[k]&&DATA[k].items)||[]).length,0);
   const words=ORDER.reduce((s,k)=>s+((DATA[k]&&DATA[k].words)||[]).length,0);
@@ -258,13 +393,45 @@ function renderStats(){
   if(v>0){const tip=document.createElement('div');tip.className='dataver';tip.textContent='云端数据集 v'+v+(window.__dsUpdated?' · 更新于 '+window.__dsUpdated:'');el.appendChild(tip);}
 }
 function renderTabs(){
-  const keys=['all'].concat(ORDER);
+  const keys=['blue','all'].concat(ORDER);
   document.getElementById('tabs').innerHTML=keys.map(k=>
-    '<div class="tab'+(k===state.cat?' on':'')+'" data-c="'+k+'">'+(k==='all'?'全部商品（分组）':LABEL[k])+'</div>').join('');
+    '<div class="tab'+(k===state.cat?' on':'')+'" data-c="'+k+'">'+(k==='blue'?'蓝海潜力品':k==='all'?'全部商品（分组）':LABEL[k])+'</div>').join('');
   document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{state.cat=t.dataset.c;render();});
+}
+function renderBlueBoard(){
+  const el=document.getElementById('blueBoard'); if(!el)return;
+  const list=blueItems();
+  let h='<div class="card"><h3>全部蓝海潜力品 <span class="hint">按「潜力新品」口径从 8 个类目挑出 · 点「看依据」核对打分 · 链接直达 Amazon</span></h3>';
+  h+='<div class="legend" style="margin-bottom:10px;background:var(--panel2);border-radius:6px;padding:8px 10px">'+
+     '<b>列名大白话：</b>新品度＝上架时间不长；低壁垒＝评论数还少；起量＝增长快/趋势向好；关键词＝被多少个核心词的 Top10 命中；销量＝月销量（估算）。分数 0–100，越高越值得先看。'+
+     '<br><b>提醒：</b>只用现有数据重新排序，没引入新数据；评论少也可能是尚未起量，务必点开链接核对后再决定。</div>';
+  h+='<table class="blueTable"><thead><tr><th style="width:44px">#</th><th>产品</th><th style="width:70px">蓝海分</th><th style="width:60px">新品度</th><th style="width:60px">低壁垒</th><th style="width:60px">起量</th><th style="width:60px">关键词</th><th style="width:150px">操作</th></tr></thead><tbody>';
+  list.forEach((r,i)=>{
+    h+='<tr><td class="dim">'+(i+1)+'</td>'+
+      '<td><b>'+String(r.title||'（标题缺失）').slice(0,52)+'</b><div class="dim">'+(r.brand||'—')+' · '+r.catLabel+' · 月销 '+(r.sales===null?'—':fmt(r.sales))+' · '+pct(r.grow)+'</div></td>'+
+      '<td><span class="badge '+blueBadge(r.score)+'">'+Math.round(r.score*100)+'</span></td>'+
+      r.parts.slice(0,4).map(p=>'<td><span class="dim" title="'+p.raw+'">'+Math.round(p.v*100)+'</span></td>').join('')+
+      '<td><a href="'+r.url+'" target="_blank" rel="noopener">商品链接</a> <button class="blueOpen" data-bd="'+i+'">看依据</button></td></tr>';
+    h+='<tr><td colspan="8" style="padding:0;border:none"><div class="blueDetail" id="bd-'+i+'">'+
+      r.parts.map(p=>'<div class="row"><span>'+p.k+' '+Math.round(p.v*100)+' 分</span><b>'+p.raw+'</b></div>').join('')+
+      '<div class="row"><span>为什么是蓝海</span><b>'+r.why+'</b></div>'+
+      '<div class="row"><span>差评切入点</span><b>'+bluePainText(r)+'</b></div>'+
+      '<div class="row"><span>说明</span><b>相对排序，非利润预测；销量/需供比为估算</b></div>'+
+      '</div></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  el.innerHTML=h;
+  el.querySelectorAll('.blueOpen').forEach(b=>b.onclick=()=>{
+    const d=document.getElementById('bd-'+b.dataset.bd); if(d)d.classList.toggle('show');
+  });
 }
 function renderJudge(){
   const e=document.getElementById('judge');
+  if(state.cat==='blue'){
+    e.className='judge green';
+    e.innerHTML='<h2>蓝海潜力品 <span class="badge b-green">潜力新品口径</span></h2><p>从 8 个类目里挑出「上架不久、评论还少、但销量与关键词覆盖已不错」的具体产品，逐个带 Amazon 链接。每项分数可点「看依据」核对原始值。此榜与原有「上架优先级」热销档并存——热销档看谁卖得好，这里看谁还有切入空间。</p>';
+    return;
+  }
   if(state.cat==='all'){
     const n=ORDER.reduce((s,k)=>s+DATA[k].items.length,0);
     e.className='judge';
@@ -385,7 +552,16 @@ function bindFoldHeads(){
     if(id)h.onclick=()=>toggleFold(id);
   });
 }
-function render(){renderTabs();renderJudge();renderTable();renderShares();renderKeywords();renderPain();applyFold();}
+function render(){
+  const isBlue=state.cat==='blue';
+  document.getElementById('blueBoard').style.display=isBlue?'block':'none';
+  const ctrl=document.getElementById('controls'); if(ctrl)ctrl.style.display=isBlue?'none':'flex';
+  document.querySelectorAll('.grid2').forEach(g=>g.style.display=isBlue?'none':'grid');
+  const dn=document.getElementById('fcDataNote'); if(dn)dn.style.display=isBlue?'none':'';
+  renderTabs();renderJudge();
+  if(isBlue){renderBlueBoard();return;}
+  renderTable();renderShares();renderKeywords();renderPain();applyFold();
+}
 document.getElementById('search').oninput=e=>{state.q=e.target.value.trim();renderTable();};
 document.getElementById('sortBy').onchange=e=>{state.sort=e.target.value;state.desc=true;renderTable();};
 document.getElementById('trendFilter').onchange=e=>{state.trend=e.target.value;renderTable();};
@@ -401,5 +577,5 @@ document.getElementById('export').onclick=()=>{
   const csv='\uFEFF'+hdr.join(',')+'\n'+rows.map(line).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=(state.cat==='all'?'全部商品':LABEL[state.cat])+'-竞品.csv';a.click();
 };
-renderStats();bindFoldHeads();render();
+renderStats();renderBlueHome();bindFoldHeads();render();
 </script></body></html>

@@ -314,6 +314,8 @@ const pubHtml = fs.readFileSync(path.join(ROOT,'publish/index-1.1.html'),'utf8')
 const pubCode = pubHtml.match(/<script>([\s\S]*?)<\/script>/)[1];
 ok('手机号取数含 raw 兜底', /raw\.phone_number\|\|raw\.phone/.test(pubCode));
 ok('手机号取数含 getUser 权威兜底', /async function acctFetchPhone/.test(pubCode) && /cloud\.auth\.getUser\(\)/.test(pubCode));
+ok('userMe 无 phone 时按 uid 查 profiles 兜底', /cloud\.database\.from\('profiles'\)\.select\('phone'\)\.eq\('uid',String\(uid\)\)\.single\(\)/.test(pubCode));
+ok('兜底取 uid 兼容 id/sub/raw', /u\.id\|\|u\.sub\|\|\(u\.raw&&\(u\.raw\.sub\|\|u\.raw\.uid\)\)/.test(pubCode));
 ok('会话恢复后补取手机号', /if\(!e&&s\)\{session=s;await loadDataAndRender\(\);if\(typeof acctFetchPhone/.test(pubCode));
 ok('打开账号菜单时补取手机号', /v\.textContent=ph\|\|'已登录账号';if\(typeof acctFetchPhone/.test(pubCode));
 // 运行时：把账号模块函数注入测试 ctx，验证三种取数路径
@@ -330,5 +332,23 @@ try{
   ok('无手机号时返回空（不编造）', run('acctCurrentPhone()') === '');
 }catch(err){ ok('手机号取数运行时测试', false, String(err)); }
 
-console.log('\nTOTAL', pass, 'pass /', fail, 'fail');
-process.exit(fail ? 1 : 0);
+// 异步：userMe 无 phone 时按 uid 查 profiles 兜底取号（线上真实路径）
+(async () => {
+  try {
+    const capturedEq = [];
+    ctx.__cloudMock = {
+      auth: { getUser: async () => ({ data: { id: '2126206681216974848' }, error: null }) },
+      database: { from: (t) => ({ select: () => ({
+        eq: (f, v) => { capturedEq.push([f, v]); return { single: async () => ({ data: { phone: '13800138000' }, error: null }) }; }
+      }) }) }
+    };
+    vm.runInContext("cloud=__cloudMock;session=null;window.__acctPhone='';document.getElementById('acctPhoneVal').textContent='';", ctx);
+    await run('acctFetchPhone()');
+    ok('userMe 无 phone 时按 uid 查 profiles 补取手机号', run("window.__acctPhone") === '13800138000', run("window.__acctPhone"));
+    ok('profiles 查询按 uid 字段且用 getUser 的 id', capturedEq.length === 1 && capturedEq[0][0] === 'uid' && capturedEq[0][1] === '2126206681216974848', JSON.stringify(capturedEq));
+    ok('补取手机号后写回账号菜单元素', run("document.getElementById('acctPhoneVal').textContent") === '13800138000', run("document.getElementById('acctPhoneVal').textContent"));
+  } catch (err) { ok('profiles 兜底运行时测试', false, String(err)); }
+
+  console.log('\nTOTAL', pass, 'pass /', fail, 'fail');
+  process.exit(fail ? 1 : 0);
+})();

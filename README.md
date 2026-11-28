@@ -82,20 +82,17 @@
 .
 ├── publish/                    # 发布页（线上运行）
 │   ├── index.html              # 1.1 选品看板 + 登录门禁（当前入口）
-│   ├── index-1.0.html          # 1.0 历史发布页
-│   ├── index-1.1.html          # 1.1 发布页
+│   ├── index-1.1.html          # 1.1 发布页（与入口同内容）
 │   ├── admin.html              # 后台管理
 │   └── tool-guide-1.1.html     # 1.1 使用说明
 ├── overseas-selection-1.1.html # 1.1 看板源文件
-├── overseas-selection-1.0.html # 1.0 看板源文件
-├── overseas-selection-v16.html # v16 历史源文件
 ├── 关键词/                      # 各品类关键词导出 xlsx
 ├── 当前综合数据/                # 当前卖家精灵数据 xlsx
 ├── 历史数据/                    # 历史原始导出 xlsx
 ├── data/                       # 数据、构建脚本、测试套件
 │   ├── generate_secure_app_1.1.py  # 1.1 发布页生成器
 │   ├── import_core.js          # Excel 品类导入内核
-│   ├── test_*.js               # 测试套件（8 套 / 621 项）
+│   ├── test_*.js               # 测试套件（6 套）
 │   └── ...                     # 数据处理脚本与中间数据
 ├── 1.1-更新说明.md
 ├── README-1.1.md
@@ -116,15 +113,13 @@
 
 ## 八、测试
 
-8 套自动化测试共 **621 项**，全部通过：
+6 套自动化测试，全部通过：
 
 | 测试套件 | 项数 |
 | --- | --- |
-| 1.1 看板 `test_1.1.js` | 171 |
-| 1.0 看板 `test_1.0.js` | 154 |
-| v16 看板 `test_v16.js` | 168 |
-| 登录/注册鉴权 `test_auth_v16.js` | 19 |
-| 后台管理 `test_admin_v16.js` | 63 |
+| 1.1 看板 `test_1.1.js` | 184 |
+| 登录/注册鉴权 `test_auth_1.1.js` | 19 |
+| 后台管理 `test_admin_1.1.js` | 63 |
 | Excel 导入内核 `test_import_core.js` | 25 |
 | 后台导入 `test_admin_import.js` | 14 |
 | 云端密文读取 `test_cloud_load.js` | 7 |

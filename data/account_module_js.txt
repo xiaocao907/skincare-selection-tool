@@ -20,7 +20,16 @@ async function acctFetchPhone(){
     if(!cloud||typeof cloud.auth.getUser!=='function')return;
     const r=await cloud.auth.getUser();
     const u=(r&&r.data)||null;
-    const ph=u&&(u.phone||u.phone_number||(u.raw&&(u.raw.phone_number||u.raw.phone)))||'';
+    // 1) userMe 直接带 phone 时取之
+    let ph=u&&(u.phone||u.phone_number||(u.raw&&(u.raw.phone_number||u.raw.phone)))||'';
+    // 2) userMe 常不带 phone：用用户 id 按 uid 查 profiles 表取权威手机号
+    if(!ph&&u){
+      const uid=u.id||u.sub||(u.raw&&(u.raw.sub||u.raw.uid))||'';
+      if(uid){
+        const q=await cloud.database.from('profiles').select('phone').eq('uid',String(uid)).single();
+        ph=(q&&!q.error&&q.data&&q.data.phone)||'';
+      }
+    }
     if(ph){window.__acctPhone=String(ph).replace(/^\+?86\s*/,'').replace(/\D/g,'');
       const v=document.getElementById('acctPhoneVal');if(v)v.textContent=window.__acctPhone;}
   }catch(_){} // 取不到时保留原值，不编造

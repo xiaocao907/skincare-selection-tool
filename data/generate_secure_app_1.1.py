@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """把 V15 看板改造成登录门禁版：数据加密内嵌，密钥存云端，登录后解密。"""
 import re, json, io
+from pathlib import Path
 
-ROOT = 'C:/Users/cg003/WorkBuddy/2026-11-23-13-36-46/'
+ROOT = str(Path(__file__).resolve().parent.parent) + '/'
 src = open(ROOT + 'overseas-selection-1.1.html', encoding='utf-8').read()
 blob_b64 = open(ROOT + 'data/_blob.b64', encoding='utf-8').read().strip()
 

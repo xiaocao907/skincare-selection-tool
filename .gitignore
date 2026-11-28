@@ -1,5 +1,8 @@
-# 项目内部数据（含会话记忆、应用卡片配置，不属于源码交付）
-.workbuddy/
+# 项目内部数据：仅核心约束 MEMORY.md 纳入版本管理（换电脑接上规则必需），工作日志与应用卡片配置排除
+.workbuddy/*
+!.workbuddy/memory/
+.workbuddy/memory/*
+!.workbuddy/memory/MEMORY.md
 *.genie
 
 # 旧版打包文件（publish/ 目录已有最新源码）

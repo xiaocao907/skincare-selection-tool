@@ -3,25 +3,29 @@
 <title>后台管理 · 跨境护肤品开品系统</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6f9;color:#1f2733;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}
+body{margin:0;background:#f4f6f9;color:#1f2733;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.5}
 .wrap{max-width:960px;margin:0 auto;padding:24px 18px 60px}
 h1{font-size:20px;margin:0 0 4px}
 .sub{color:#57606e;font-size:12px;margin-bottom:20px}
 .card{background:#ffffff;border:1px solid #dfe4ec;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
 .card h2{font-size:15px;margin:0 0 14px;color:#1f5fd6}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e5eaf1;vertical-align:top}
-th{color:#57606e;font-weight:500;font-size:12px}
-td .mono{font-family:ui-monospace,monospace;color:#a15c00}
-.tag{display:inline-block;padding:2px 7px;border-radius:5px;font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e5eaf1;vertical-align:middle;line-height:1.5}
+th{color:#57606e;font-weight:500;font-size:13px;white-space:nowrap}
+/* 数字列居中：邀请码「使用」、用户「手机号」、导入预览「月销量/价格/趋势/历史月」 */
+th.numcol,td.numcol{text-align:center}
+td .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#a15c00}
+.tag{display:inline-block;padding:2px 7px;border-radius:5px;font-size:12px;vertical-align:middle;white-space:nowrap}
 .tag.admin{background:#dbeafe;color:#1e40af}.tag.user{background:#eef1f5;color:#475569}
 .tag.on{background:#dcfce7;color:#087443}.tag.off{background:#fee2e2;color:#b91c1c}
-button{background:#1f5fd6;color:#fff;border:0;border-radius:7px;padding:8px 13px;font-size:13px;cursor:pointer}
+button{background:#1f5fd6;color:#fff;border:0;border-radius:7px;padding:7px 13px;font-size:13px;line-height:1.4;cursor:pointer;font-family:inherit;white-space:nowrap}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.ghost{background:#eef1f5;color:#374151}
 button.danger{background:#d92d20;color:#fff}
 button.ok{background:#087443;color:#fff}
-input,select{background:#ffffff;border:1px solid #cfd8e6;color:#1f2733;border-radius:7px;padding:8px 10px;font-size:13px}
+/* 操作列所有按钮统一尺寸：停用/启用/重置密码/恢复/删除 高宽齐平 */
+td button{font-size:12px;padding:6px 11px;line-height:1.4;height:30px}
+input,select{background:#ffffff;border:1px solid #cfd8e6;color:#1f2733;border-radius:7px;padding:7px 10px;font-size:13px;font-family:inherit;height:34px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}
 .card-head h2{margin:0}
@@ -40,8 +44,6 @@ input,select{background:#ffffff;border:1px solid #cfd8e6;color:#1f2733;border-ra
 .sharebox .sr button{font-size:12px;padding:8px 12px;white-space:nowrap}
 .sharebox .sn{font-size:11px;color:#57606e;margin-top:7px;line-height:1.7}
 .sharebox .sn .mono{font-family:ui-monospace,monospace;color:#a15c00}
-button.share{background:#eef2ff;color:#1f5fd6;border:1px solid #dbe4f2;font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer;white-space:nowrap;margin:0}
-button.share:hover{background:#dbeafe}
 #gateChecking{position:fixed;inset:0;z-index:200;background:#f4f6f9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#57606e;font-size:13px}
 #gateChecking.hidden{display:none}
 .spin{width:26px;height:26px;border:3px solid #dfe4ec;border-top-color:#1f5fd6;border-radius:50%;animation:spin .8s linear infinite}
@@ -110,6 +112,29 @@ button.share:hover{background:#dbeafe}
 #resetPwdMask label{display:block;font-size:12px;color:#374151;margin:10px 0 5px}
 #resetPwdMask input{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #d0d7e2;border-radius:8px;font-size:13px;background:#fff;color:#1f2937}
 #resetPwdMask .row{margin-top:18px;display:flex;justify-content:flex-end;gap:8px}
+/* ==== 排版统一（1.1 后台对齐，置于末尾确保优先级）==== */
+/* 操作列按钮：停用/启用/重置密码/恢复/删除 全部统一为同一尺寸、垂直齐平 */
+td button.ghost,td button.danger,td button.ok,td button{font-size:12px;padding:6px 11px;line-height:1.4;height:30px;margin:0}
+/* 分享框按钮与输入框等高对齐 */
+.sharebox .sr input,.sharebox .sr button{height:32px}
+/* 卡片头部筛选行：控件与文字垂直居中 */
+.card-head .head-actions{align-items:center}
+.card-head .head-actions label,.card-head .head-actions span{align-self:center;white-space:nowrap}
+/* 文件槽等宽对齐 */
+.filedrop label{flex:1 1 200px}
+/* 推断角标与状态标签统一垂直居中 */
+.tag{vertical-align:middle}
+/* 邀请码表与用户表均为 6 列：邀请码等宽、备注占弹性宽、按钮列不换行 */
+#inviteBody tr td:first-child,#userBody tr td:first-child{white-space:nowrap}
+/* 两表第 2 列=备注：长文本省略，左对齐，来源同为 invite_codes.note */
+#inviteBody tr td:nth-child(2),#userBody tr td:nth-child(2){max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#57606e}
+/* 用户表状态/修改密码/操作列（第4/5/6列）与邀请码表角色/使用/状态/操作列（第3/4/5/6列）保持不换行 */
+#userBody tr td:nth-child(n+4),#inviteBody tr td:nth-child(n+3){white-space:nowrap}
+/* 表头与数据列宽一致 */
+table th:nth-child(2),table td:nth-child(2){min-width:0}
+/* 快照表：备注列长文本省略，时间/类型/操作列不换行，两按钮齐平不挤压 */
+#snapBody tr td:nth-child(1),#snapBody tr td:nth-child(3),#snapBody tr td:nth-child(6){white-space:nowrap}
+#snapBody tr td:nth-child(4){max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#57606e}
 </style></head><body>
 <div class="acctWrap" id="acctWrap" style="display:none">
   <button class="acctBtn" id="acctBtn" type="button" title="账号管理" aria-label="账号管理">
@@ -180,7 +205,7 @@ button.share:hover{background:#dbeafe}
         <button id="delUnused" type="button" class="danger">删除全部未使用邀请码</button>
       </div>
     </div>
-    <table><thead><tr><th>邀请码</th><th>备注</th><th>角色</th><th>使用</th><th>状态</th><th>操作</th></tr></thead>
+    <table><thead><tr><th>邀请码</th><th>备注</th><th>角色</th><th class="numcol">使用</th><th>状态</th><th>操作</th></tr></thead>
     <tbody id="inviteBody"></tbody></table>
   </div>
 
@@ -192,7 +217,7 @@ button.share:hover{background:#dbeafe}
         <select id="userRoleFilter"><option value="user">用户</option><option value="admin">管理员</option></select>
       </div>
     </div>
-    <table><thead><tr><th>已使用邀请码</th><th>手机号</th><th>状态</th><th>修改密码</th><th>操作</th></tr></thead>
+    <table><thead><tr><th>已使用邀请码</th><th>备注</th><th class="numcol">手机号</th><th>状态</th><th>修改密码</th><th>操作</th></tr></thead>
     <tbody id="userBody"></tbody></table>
   </div>
 
@@ -228,6 +253,23 @@ button.share:hover{background:#dbeafe}
       <span class="hintline" id="impMsg"></span>
     </div>
     <div id="impCoreStatus" class="hintline" style="margin-top:6px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>数据集快照与回滚</h2>
+      <div class="head-actions">
+        <button id="snapTake" type="button" class="ghost">立即存一份快照</button>
+        <button id="snapRefresh" type="button" class="ghost">刷新列表</button>
+      </div>
+    </div>
+    <div class="hintline">
+      每次「确认写入云端」前会<b>自动保存一份当前数据集</b>，无需手动操作。快照<b>全部保留</b>，可按需手动删除。
+      恢复会把所选快照写回线上数据集，所有用户下次登录即见；恢复前系统也会自动存一份当前快照，因此恢复操作本身也可回滚。
+    </div>
+    <table><thead><tr><th>保存时间</th><th class="numcol">版本</th><th>类型</th><th>备注</th><th class="numcol">大小</th><th>操作</th></tr></thead>
+    <tbody id="snapBody"></tbody></table>
+    <div class="msg" id="snapMsg"></div>
   </div>
   <div class="msg" id="pmsg"></div>
 </div>
@@ -540,7 +582,7 @@ async function init(){
 async function checkAdmin(s){
   const {data:adm,error:e}=await cloud.database.rpc('is_admin',{});
   isAdmin=!e&&adm===true;
-  if(isAdmin){window.__myUid=s.user.id;window.__myPhone=(s.user.phone||'').replace(/\D/g,'');$('gate').style.display='none';$('panel').style.display='';$('gateChecking').className='hidden';$('who').textContent=(s.user.phone||s.user.id||'管理员');try{initAccountMenu();}catch(_){}await loadAll();loadCurrentDataset().catch(()=>{$('dsInfo').textContent='读取失败';});}
+  if(isAdmin){window.__myUid=s.user.id;window.__myPhone=(s.user.phone||'').replace(/\D/g,'');$('gate').style.display='none';$('panel').style.display='';$('gateChecking').className='hidden';$('who').textContent=(s.user.phone||s.user.id||'管理员');try{initAccountMenu();}catch(_){}await loadAll();loadCurrentDataset().catch(()=>{$('dsInfo').textContent='读取失败';});loadSnapshots().catch(()=>{});}
   else{$('gate').style.display='';$('panel').style.display='none';$('gateChecking').className='hidden';msg('gmsg','此账号不是管理员，无法进入后台');}
 }
 async function send(){
@@ -581,6 +623,12 @@ async function login(){
 }
 let allInvites=[],allUsers=[];
 function roleOf(r){return r.role==='admin'?'admin':'user';}
+// 用户表备注：按 used_code 关联邀请码的 note；查不到（推断码/老数据）显示「—」，不编造
+function noteOfUser(u){
+  if(!u||!u.used_code)return '—';
+  const inv=(allInvites||[]).find(x=>x.code===u.used_code);
+  return (inv&&inv.note)?esc(inv.note):'—';
+}
 async function loadAll(){
   const {data:inv,error:e1}=await cloud.database.from('invite_codes').select('*').order('id',{ascending:false});
   if(!e1&&inv)allInvites=inv||[];
@@ -600,19 +648,19 @@ function applyRoleFilter(kind){
     $('inviteBody').innerHTML=rows.map(r=>'<tr>'+
       '<td class="mono">'+r.code+'</td><td>'+(r.note||'—')+'</td>'+
       '<td><span class="tag '+r.role+'">'+(r.role==='admin'?'管理员':'用户')+'</span></td>'+
-      '<td>'+r.used_count+' / '+r.max_uses+'</td>'+
+      '<td class="numcol">'+r.used_count+' / '+r.max_uses+'</td>'+
       '<td><span class="tag '+(r.active?'on':'off')+'">'+(r.active?'启用':'停用')+'</span></td>'+
-      '<td><button class="share" onclick="copyShareLink(\''+r.code+'\')">分享链接</button> <button class="'+(r.active?'danger':'ok')+'" onclick="toggleInvite(\''+r.code+'\','+(!r.active)+')">'+(r.active?'停用':'启用')+'</button></td></tr>').join('')||'<tr><td colspan="6">该角色下暂无邀请码</td></tr>';
+      '<td><button class="'+(r.active?'danger':'ok')+'" onclick="toggleInvite(\''+r.code+'\','+(!r.active)+')">'+(r.active?'停用':'启用')+'</button></td></tr>').join('')||'<tr><td colspan="6">该角色下暂无邀请码</td></tr>';
   }else{
     const rows=allUsers.filter(r=>roleOf(r)===v);
     $('userBody').innerHTML=rows.map(r=>{
       const uc=r.used_code?('<span class="mono">'+r.used_code+'</span>'+(r.code_inferred?' <span class="tag off" style="font-size:10px">推断</span>':'')):'—';
       return '<tr>'+
-      '<td>'+uc+'</td><td>'+(r.phone||'—')+'</td>'+
+      '<td>'+uc+'</td><td>'+noteOfUser(r)+'</td><td class="numcol">'+(r.phone||'—')+'</td>'+
       '<td><span class="tag '+(r.status==='active'?'on':'off')+'">'+(r.status==='active'?'正常':'已停用')+'</span></td>'+
       '<td>'+(r.uid!==window.__myUid?'<button class="ghost" onclick="openResetPwd(\''+r.uid+'\',\''+(r.phone||'')+'\')">重置密码</button>':'—')+'</td>'+
       '<td>'+(r.uid!==window.__myUid?'<button class="'+(r.status==='active'?'danger':'ok')+'" onclick="setUser(\''+r.uid+'\',\''+(r.status==='active'?'disabled':'active')+'\')">'+(r.status==='active'?'停用':'恢复')+'</button>':'—')+'</td></tr>';
-    }).join('')||'<tr><td colspan="5">该角色下暂无用户</td></tr>';
+    }).join('')||'<tr><td colspan="6">该角色下暂无用户</td></tr>';
   }
 }
 function renderInvites(rows){
@@ -622,19 +670,19 @@ function renderInvites(rows){
   $('inviteBody').innerHTML=rows.map(r=>'<tr>'+
     '<td class="mono">'+r.code+'</td><td>'+(r.note||'—')+'</td>'+
     '<td><span class="tag '+r.role+'">'+(r.role==='admin'?'管理员':'用户')+'</span></td>'+
-    '<td>'+r.used_count+' / '+r.max_uses+'</td>'+
+    '<td class="numcol">'+r.used_count+' / '+r.max_uses+'</td>'+
     '<td><span class="tag '+(r.active?'on':'off')+'">'+(r.active?'启用':'停用')+'</span></td>'+
-    '<td><button class="share" onclick="copyShareLink(\''+r.code+'\')">分享链接</button> <button class="'+(r.active?'danger':'ok')+'" onclick="toggleInvite(\''+r.code+'\','+(!r.active)+')">'+(r.active?'停用':'启用')+'</button></td></tr>').join('')||'<tr><td colspan="6">暂无邀请码</td></tr>';
+    '<td><button class="'+(r.active?'danger':'ok')+'" onclick="toggleInvite(\''+r.code+'\','+(!r.active)+')">'+(r.active?'停用':'启用')+'</button></td></tr>').join('')||'<tr><td colspan="6">暂无邀请码</td></tr>';
 }
 function renderUsers(rows){
   $('userBody').innerHTML=rows.map(r=>{
     const uc=r.used_code?('<span class="mono">'+r.used_code+'</span>'+(r.code_inferred?' <span class="tag off" style="font-size:10px">推断</span>':'')):'—';
     return '<tr>'+
-    '<td>'+uc+'</td><td>'+(r.phone||'—')+'</td>'+
+    '<td>'+uc+'</td><td>'+noteOfUser(r)+'</td><td class="numcol">'+(r.phone||'—')+'</td>'+
     '<td><span class="tag '+(r.status==='active'?'on':'off')+'">'+(r.status==='active'?'正常':'已停用')+'</span></td>'+
     '<td>'+(r.uid!==window.__myUid?'<button class="ghost" onclick="openResetPwd(\''+r.uid+'\',\''+(r.phone||'')+'\')">重置密码</button>':'—')+'</td>'+
     '<td>'+(r.uid!==window.__myUid?'<button class="'+(r.status==='active'?'danger':'ok')+'" onclick="setUser(\''+r.uid+'\',\''+(r.status==='active'?'disabled':'active')+'\')">'+(r.status==='active'?'停用':'恢复')+'</button>':'—')+'</td></tr>';
-  }).join('')||'<tr><td colspan="5">暂无用户</td></tr>';
+  }).join('')||'<tr><td colspan="6">暂无用户</td></tr>';
 }
 // 由后台地址推导注册页地址：保留平台 sharecode，仅切换页面并带上邀请码
 function buildShareUrl(code){
@@ -746,7 +794,7 @@ $('resetPwdCancel').onclick=closeResetPwd;$('resetPwdOk').onclick=doResetPwd;
 
 // ===== 品类数据导入（全局生效）=====
 let IMP=null; // {candidates, histMap, kwGrid, kwSrc, mode, catKey, catLabel}
-let CORE=null, XLSXLIB=null, CURDATA=null, CURKEY=null, CORDERS=null, CLABEL=null;
+let CORE=null, XLSXLIB=null, CURDATA=null, CURKEY=null, CORDERS=null, CLABEL=null, CURBLOB=null;
 
 function imsg(t,ok){const e=$('impMsg');if(e){e.textContent=t||'';e.className=ok?'hintline':'hintline';e.style.color=ok?'#087443':'#d92d20';}}
 function coreReady(){return !!(window.ImportCore && window.XLSX);}
@@ -799,19 +847,22 @@ async function loadCurrentDataset(){
   const key=await getKey();
   const {data:ds,error:e}=await cloud.database.from('app_data').select('payload').eq('key','dataset').single();
   let payload;
+  CURBLOB=null;
   if(!e&&ds&&ds.payload&&ds.payload.blob){
-    try{payload=await decryptBlob(key,ds.payload.blob);}catch(_){}
+    CURBLOB=ds.payload.blob;
+    try{payload=await decryptBlob(key,CURBLOB);}catch(_){}
   }
   if(!payload){
     // 云端尚无数据集：从同域看板页提取内嵌初始密文，保证首次导入也能合并全部现有品类
     try{
       const html=await fetch('index.html').then(r=>r.text());
       const m=html.match(/const __CIPHER__\s*=\s*'([A-Za-z0-9+/=]+)'/);
-      if(m){payload=await decryptBlob(key,m[1]);}
+      if(m){CURBLOB=m[1];payload=await decryptBlob(key,m[1]);}
     }catch(_){}
   }
   if(payload){CURDATA=payload.DATA;CORDERS=payload.ORDER;CLABEL=payload.LABEL;}
   const ver=(!e&&ds&&ds.payload)?(ds.payload.version||0):0;
+  window.__curVer=ver;
   const upd=(!e&&ds&&ds.payload)?(ds.payload.updated_at||''):'';
   $('dsInfo').textContent=payload?('v'+ver+(upd?' · '+upd:'')+' · '+CORDERS.length+' 个品类 · '+CORDERS.reduce((s,k)=>s+((CURDATA[k]&&CURDATA[k].items)||[]).length,0)+' 款商品'):'云端暂无数据集（请先在看板登录一次以初始化）';
   return !!payload;
@@ -877,14 +928,14 @@ async function parseAndPreview(){
   }catch(e){imsg('解析失败：'+(e.message||'未知错误'));}
 }
 function renderPreview(cands){
-  const head='<tr><th class="ck">保留</th><th>ASIN</th><th>品牌</th><th>标题</th><th>月销量</th><th>价格</th><th>趋势</th><th>历史月</th></tr>';
+  const head='<tr><th class="ck">保留</th><th>ASIN</th><th>品牌</th><th>标题</th><th class="numcol">月销量</th><th class="numcol">价格</th><th class="numcol">趋势</th><th class="numcol">历史月</th></tr>';
   const rows=cands.map((x,i)=>{
     const keep=(x.sales!==null&&x.sales>0&&x.title)?'checked':'';
     const t=(x.trend&&x.trend.tag)||'—';
     const pts=(x.trend&&x.trend.pts||[]).length;
     return '<tr><td class="ck"><input type="checkbox" class="rowck" data-i="'+i+'" '+keep+'></td>'+
       '<td class="mono">'+x.asin+'</td><td>'+esc(x.brand)+'</td><td title="'+esc(x.title)+'">'+esc(x.title.slice(0,70))+'</td>'+
-      '<td>'+(x.sales===null?'—':x.sales)+'</td><td>'+(x.price===null?'—':x.price)+'</td><td>'+t+'</td><td>'+pts+'</td></tr>';
+      '<td class="numcol">'+(x.sales===null?'—':x.sales)+'</td><td class="numcol">'+(x.price===null?'—':x.price)+'</td><td class="numcol">'+t+'</td><td class="numcol">'+pts+'</td></tr>';
   }).join('');
   $('impPreview').innerHTML='<table>'+head+'<tbody>'+rows+'</tbody></table>';
   $('impPreview').style.display='';
@@ -900,6 +951,74 @@ function updatePrevStat(){
 }
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function setAll(v){$('impPreview').querySelectorAll('.rowck').forEach(cb=>cb.checked=v);updatePrevStat();}
+
+/* ===== 数据集快照与回滚 ===== */
+function snapMsg(t,ok){const el=$('snapMsg');if(el){el.textContent=t;el.className='msg'+(ok?' ok':'');}}
+async function loadSnapshots(){
+  try{
+    const r=await cloud.database.rpc('admin_list_snapshots',{});
+    if(r.error)throw new Error(r.error.message);
+    const rows=Array.isArray(r.data)?r.data:[];
+    const body=$('snapBody');
+    if(!body)return;
+    if(!rows.length){body.innerHTML='<tr><td colspan="6" style="color:#57606e">暂无快照。每次导入写入前会自动保存一份。</td></tr>';return;}
+    const kb=n=>{const b=+n||0;return b>=1048576?(b/1048576).toFixed(1)+' MB':b>=1024?(b/1024).toFixed(1)+' KB':b+' B';};
+    body.innerHTML=rows.map(s=>{
+      const key=String(s.key||'');
+      const kind=s.kind==='manual'?'手动':(s.kind==='restore-guard'?'恢复前':'自动');
+      const note=esc(s.note||'—');
+      const ver=s.version==null?'—':esc(s.version);
+      return '<tr>'+
+        '<td>'+esc(s.created_at||key.slice(5,19))+'</td>'+
+        '<td class="numcol">'+ver+'</td>'+
+        '<td>'+kind+'</td>'+
+        '<td title="'+note+'">'+note+'</td>'+
+        '<td class="numcol">'+kb(s.blob_len)+'</td>'+
+        '<td><button class="ghost" onclick="restoreSnapshot(\''+esc(key)+'\')">恢复到此版本</button> <button class="danger" onclick="deleteSnapshot(\''+esc(key)+'\')">删除</button></td></tr>';
+    }).join('');
+  }catch(e){snapMsg('快照列表读取失败：'+(e.message||'未知错误'));}
+}
+function escAttr(s){return esc(s).replace(/'/g,'&#39;');}
+async function takeSnapshot(){
+  if(!CURBLOB){snapMsg('当前无可快照的数据集（看板可能尚未初始化）');return;}
+  const ok=await askConfirm('确定立即保存一份当前数据集快照？');
+  if(!ok)return;
+  try{
+    const r=await cloud.database.rpc('admin_snapshot_dataset',{p_blob:CURBLOB,p_version:window.__curVer||0,p_note:'管理员手动保存',p_kind:'manual'});
+    if(r.error)throw new Error(r.error.message);
+    snapMsg('快照已保存。',true);
+    await loadSnapshots();
+  }catch(e){snapMsg('保存失败：'+(e.message||'未知错误'));}
+}
+async function restoreSnapshot(key){
+  const ok=await askConfirm('确定恢复到该快照版本？\n\n当前线上数据集会先自动存一份快照（可再次回滚），随后被所选版本覆盖。所有用户下次登录即见。');
+  if(!ok)return;
+  try{
+    // 恢复前自动存一份当前快照，保证恢复操作本身可逆
+    if(CURBLOB){
+      const gr=await cloud.database.rpc('admin_snapshot_dataset',{p_blob:CURBLOB,p_version:window.__curVer||0,p_note:'恢复前自动快照',p_kind:'restore-guard'});
+      if(gr.error)throw new Error('恢复前自动快照失败，已中止恢复：'+gr.error.message);
+    }
+    const r=await cloud.database.rpc('admin_restore_snapshot',{p_key:key});
+    if(r.error)throw new Error(r.error.message);
+    snapMsg('已恢复到所选版本。所有用户下次登录即见。',true);
+    // 刷新显示失败不影响"已恢复成功"的结论
+    try{await loadCurrentDataset();}catch(_){}
+    await loadSnapshots();
+  }catch(e){snapMsg('恢复失败：'+(e.message||'未知错误'));}
+}
+async function deleteSnapshot(key){
+  const ok=await askConfirm('确定删除该快照？删除后不可恢复。');
+  if(!ok)return;
+  try{
+    const r=await cloud.database.rpc('admin_delete_snapshot',{p_key:key});
+    if(r.error)throw new Error(r.error.message);
+    snapMsg('快照已删除。',true);
+    await loadSnapshots();
+  }catch(e){snapMsg('删除失败：'+(e.message||'未知错误'));}
+}
+window.restoreSnapshot=restoreSnapshot;window.deleteSnapshot=deleteSnapshot;
+
 async function saveImport(){
   if(!IMP){imsg('请先解析并预览');return;}
   const checked=[...$('impPreview').querySelectorAll('.rowck:checked')].map(cb=>IMP.candidates[+cb.dataset.i]);
@@ -919,6 +1038,14 @@ async function saveImport(){
     const payload={DATA,ORDER,LABEL};
     const blob=await encryptPayload(key,payload);
     const version=Date.now();
+    // 写入前自动存一份当前数据集快照（写入前的 CURBLOB），失败不阻断主写入但明确提示
+    if(CURBLOB){
+      const curVer=(window.__curVer||0);
+      const sr=await cloud.database.rpc('admin_snapshot_dataset',{p_blob:CURBLOB,p_version:curVer,p_note:'写入前自动快照',p_kind:'auto'});
+      if(sr.error)imsg('提示：自动快照失败（'+(sr.error.message||'未知错误')+'），本次写入仍继续，但缺少可回滚点。');
+    }else{
+      imsg('提示：当前无可快照的数据集（看板可能尚未初始化），本次写入不生成回滚点。');
+    }
     const r=await cloud.database.rpc('admin_save_dataset',{p_blob:blob,p_version:version});
     if(r.error)throw new Error(r.error.message);
     CURDATA=DATA;CORDERS=ORDER;CLABEL=LABEL;
@@ -935,6 +1062,9 @@ $('impParse').onclick=parseAndPreview;
 $('impAll').onclick=()=>setAll(true);
 $('impNone').onclick=()=>setAll(false);
 $('impSave').onclick=saveImport;
+// 快照面板事件
+$('snapTake').onclick=takeSnapshot;
+$('snapRefresh').onclick=loadSnapshots;
 updateModeUI();
 function handleInitError(e){const c=document.getElementById('gateChecking');if(c)c.className='hidden';document.getElementById('gate').style.display='';msg('gmsg',e.message||'初始化失败');}
 init().catch(handleInitError);

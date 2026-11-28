@@ -49,7 +49,7 @@ const ctx = {
   crypto: webcrypto, TextDecoder, TextEncoder, Uint8Array,
   PUB: {}, mockCloud,
   __CIPHER_B64: '', __CIPHER__: '', DATA: null, ORDER: null, LABEL: null,
-  renderStats() {}, bindFoldHeads() {}, render() {}, showGate() {},
+  renderStats() {}, bindFoldHeads() {}, render() {}, showGate() {}, bootstrap() {},
   setInterval: () => 0, clearInterval: () => 0
 };
 ctx.window = ctx; ctx.globalThis = ctx;

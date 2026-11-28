@@ -500,10 +500,24 @@ function acctCurrentPhone(){
   try{if(window.__myPhone)return window.__myPhone;}catch(_){}
   try{
     const s=(typeof session!=='undefined'&&session)||null;
-    if(s){const u=s.user||s;const ph=u.phone||u.phone_number||u.user_metadata?.phone||'';if(ph)return String(ph).replace(/^\+?86\s*/,'').replace(/\D/g,'');}
+    if(s){const u=s.user||s;const raw=u.raw||{};
+      const ph=u.phone||u.phone_number||(u.user_metadata&&u.user_metadata.phone)||raw.phone_number||raw.phone||(raw.user_metadata&&raw.user_metadata.phone)||'';
+      if(ph)return String(ph).replace(/^\+?86\s*/,'').replace(/\D/g,'');
+    }
   }catch(_){}
   try{const p=document.getElementById('authPhone');if(p&&p.value)return p.value.replace(/\D/g,'');}catch(_){}
   return '';
+}
+// getSession 的 user 不含 phone，用 getUser() 取权威手机号并缓存
+async function acctFetchPhone(){
+  try{
+    if(!cloud||typeof cloud.auth.getUser!=='function')return;
+    const r=await cloud.auth.getUser();const u=(r&&r.data)||null;
+    const ph=u&&(u.phone||u.phone_number||(u.raw&&(u.raw.phone_number||u.raw.phone)))||'';
+    if(ph){window.__myPhone=String(ph).replace(/^\+?86\s*/,'').replace(/\D/g,'');
+      const v=document.getElementById('acctPhoneVal');if(v)v.textContent=window.__myPhone;
+      const w=document.getElementById('who');if(w)w.textContent=window.__myPhone;}
+  }catch(_){}
 }
 function acctMsg(id,t,ok){const e=document.getElementById(id);if(e){e.textContent=t||'';e.className='msg'+(ok?' ok':'');}}
 function acctDlg(id,open){const e=document.getElementById(id);if(e)e.classList.toggle('open',!!open);}
@@ -511,7 +525,7 @@ function acctToggleMenu(force){
   const m=document.getElementById('acctMenu');if(!m)return;
   const willOpen=force===undefined?!m.classList.contains('open'):!!force;
   m.classList.toggle('open',willOpen);
-  if(willOpen){const ph=acctCurrentPhone();const v=document.getElementById('acctPhoneVal');if(v)v.textContent=ph||'已登录账号';}
+  if(willOpen){const ph=acctCurrentPhone();const v=document.getElementById('acctPhoneVal');if(v)v.textContent=ph||'已登录账号';if(typeof acctFetchPhone==='function')acctFetchPhone();}
 }
 
 function initAccountMenu(){
@@ -582,7 +596,7 @@ async function init(){
 async function checkAdmin(s){
   const {data:adm,error:e}=await cloud.database.rpc('is_admin',{});
   isAdmin=!e&&adm===true;
-  if(isAdmin){window.__myUid=s.user.id;window.__myPhone=(s.user.phone||'').replace(/\D/g,'');$('gate').style.display='none';$('panel').style.display='';$('gateChecking').className='hidden';$('who').textContent=(s.user.phone||s.user.id||'管理员');try{initAccountMenu();}catch(_){}await loadAll();loadCurrentDataset().catch(()=>{$('dsInfo').textContent='读取失败';});loadSnapshots().catch(()=>{});}
+  if(isAdmin){window.__myUid=s.user.id;window.__myPhone=(s.user.phone||'').replace(/\D/g,'');if(typeof acctFetchPhone==='function')acctFetchPhone();$('gate').style.display='none';$('panel').style.display='';$('gateChecking').className='hidden';$('who').textContent=(s.user.phone||s.user.id||'管理员');try{initAccountMenu();}catch(_){}await loadAll();loadCurrentDataset().catch(()=>{$('dsInfo').textContent='读取失败';});loadSnapshots().catch(()=>{});}
   else{$('gate').style.display='';$('panel').style.display='none';$('gateChecking').className='hidden';msg('gmsg','此账号不是管理员，无法进入后台');}
 }
 async function send(){

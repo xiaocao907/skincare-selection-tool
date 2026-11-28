@@ -309,5 +309,26 @@ ok('表格单元格垂直居中', /td\{padding:9px 6px[^}]*vertical-align:middle
 ok('趋势标签与迷你图垂直居中', /\.tag\{display:inline-block;vertical-align:middle/.test(html) && /\.spark\{display:inline-block;vertical-align:middle/.test(html));
 ok('商品列保持左对齐', /<th data-k="title">商品<\/th>/.test(code) && /<span class="pname">/.test(code));
 
+// ---- 当前账号显示登录手机号（账号模块在发布页 index-1.1.html，非源码）----
+const pubHtml = fs.readFileSync(path.join(ROOT,'publish/index-1.1.html'),'utf8');
+const pubCode = pubHtml.match(/<script>([\s\S]*?)<\/script>/)[1];
+ok('手机号取数含 raw 兜底', /raw\.phone_number\|\|raw\.phone/.test(pubCode));
+ok('手机号取数含 getUser 权威兜底', /async function acctFetchPhone/.test(pubCode) && /cloud\.auth\.getUser\(\)/.test(pubCode));
+ok('会话恢复后补取手机号', /if\(!e&&s\)\{session=s;await loadDataAndRender\(\);if\(typeof acctFetchPhone/.test(pubCode));
+ok('打开账号菜单时补取手机号', /v\.textContent=ph\|\|'已登录账号';if\(typeof acctFetchPhone/.test(pubCode));
+// 运行时：把账号模块函数注入测试 ctx，验证三种取数路径
+try{
+  const acctSrc = pubCode.match(/function acctValidPwd[\s\S]*?function acctToggleMenu\(force\)\{[\s\S]*?\n\}/)[0];
+  vm.runInContext(acctSrc, ctx);
+  vm.runInContext("session={user:{raw:{phone_number:'+86 13812345678'}}};window.__acctPhone='';", ctx);
+  ok('从 session.user.raw 取手机号', run('acctCurrentPhone()') === '13812345678', run('acctCurrentPhone()'));
+  vm.runInContext("session={user:{phone:'13900001111'}};", ctx);
+  ok('session.user.phone 优先', run('acctCurrentPhone()') === '13900001111');
+  vm.runInContext("session=null;window.__acctPhone='13700002222';", ctx);
+  ok('缓存手机号兜底', run('acctCurrentPhone()') === '13700002222');
+  vm.runInContext("session=null;window.__acctPhone='';document.getElementById('authPhone').value='';", ctx);
+  ok('无手机号时返回空（不编造）', run('acctCurrentPhone()') === '');
+}catch(err){ ok('手机号取数运行时测试', false, String(err)); }
+
 console.log('\nTOTAL', pass, 'pass /', fail, 'fail');
 process.exit(fail ? 1 : 0);

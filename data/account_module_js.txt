@@ -5,10 +5,25 @@ function acctNormalizePhone(p){let t=String(p||'').replace(/\D/g,'');if(t.starts
 function acctCurrentPhone(){
   try{
     const s=(typeof session!=='undefined'&&session)||null;
-    if(s){const u=s.user||s;const ph=u.phone||u.phone_number||u.user_metadata?.phone||'';if(ph)return String(ph).replace(/^\+?86\s*/,'').replace(/\D/g,'');}
+    if(s){const u=s.user||s;const raw=u.raw||{};
+      const ph=u.phone||u.phone_number||(u.user_metadata&&u.user_metadata.phone)||raw.phone_number||raw.phone||(raw.user_metadata&&raw.user_metadata.phone)||'';
+      if(ph)return String(ph).replace(/^\+?86\s*/,'').replace(/\D/g,'');
+    }
   }catch(_){}
+  try{if(window.__acctPhone)return String(window.__acctPhone).replace(/\D/g,'');}catch(_){}
   try{const p=document.getElementById('authPhone');if(p&&p.value)return p.value.replace(/\D/g,'');}catch(_){}
   return '';
+}
+// 用 getUser() 取权威手机号并缓存（getSession 的 user 不含 phone，只有 raw 可能带）
+async function acctFetchPhone(){
+  try{
+    if(!cloud||typeof cloud.auth.getUser!=='function')return;
+    const r=await cloud.auth.getUser();
+    const u=(r&&r.data)||null;
+    const ph=u&&(u.phone||u.phone_number||(u.raw&&(u.raw.phone_number||u.raw.phone)))||'';
+    if(ph){window.__acctPhone=String(ph).replace(/^\+?86\s*/,'').replace(/\D/g,'');
+      const v=document.getElementById('acctPhoneVal');if(v)v.textContent=window.__acctPhone;}
+  }catch(_){} // 取不到时保留原值，不编造
 }
 function acctMsg(id,t,ok){const e=document.getElementById(id);if(e){e.textContent=t||'';e.className='msg'+(ok?' ok':'');}}
 function acctDlg(id,open){const e=document.getElementById(id);if(e)e.classList.toggle('open',!!open);}
@@ -16,7 +31,7 @@ function acctToggleMenu(force){
   const m=document.getElementById('acctMenu');if(!m)return;
   const willOpen=force===undefined?!m.classList.contains('open'):!!force;
   m.classList.toggle('open',willOpen);
-  if(willOpen){const ph=acctCurrentPhone();const v=document.getElementById('acctPhoneVal');if(v)v.textContent=ph||'已登录账号';}
+  if(willOpen){const ph=acctCurrentPhone();const v=document.getElementById('acctPhoneVal');if(v)v.textContent=ph||'已登录账号';if(typeof acctFetchPhone==='function')acctFetchPhone();}
 }
 
 function initAccountMenu(){

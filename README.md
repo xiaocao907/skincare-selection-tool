@@ -4,7 +4,7 @@
 
 > **核心原则（始终遵守，高于任何展示需求）**：数据真实 · 实事求是 · 不弄虚作假 · 宁缺毋滥。所有推荐按硬门槛筛选，不满足或关键数据缺失即淘汰，绝不为凑满数量放宽标准；每条理由只陈述可核对的真实数据，估算值一律标注，不编造结论。
 
-**当前版本**：1.1（线上）　|　**1.2 已就绪待发布**：含缩略图（102/160 款有主图）、P0 数据可信度、类目体检卡、表头优化；精华液 58 款主图待补。　|　**基线版本**：1.0
+**当前版本**：1.2（线上，2026-11-30 发布）　|　**基线版本**：1.1　|　历史版本：1.0、v16（文件保留，不作为入口）
 
 - **看板（分享链接）**：https://skincare-selection-tool.app.workbuddy.host/?sharecode=CMNEES6IX4
 - **后台入口**：https://skincare-selection-tool.app.workbuddy.host/admin.html?sharecode=CMNEES6IX4（须管理员账号）
@@ -81,21 +81,24 @@
 ```
 .
 ├── publish/                    # 发布页（线上运行）
-│   ├── index.html              # 1.1 选品看板 + 登录门禁（当前入口）
+│   ├── index.html              # 1.2 选品看板 + 登录门禁（当前入口）
 │   ├── index-1.0.html          # 1.0 历史发布页
-│   ├── index-1.1.html          # 1.1 发布页
-│   ├── admin.html              # 后台管理
-│   └── tool-guide-1.1.html     # 1.1 使用说明
-├── overseas-selection-1.1.html # 1.1 看板源文件
-├── overseas-selection-1.0.html # 1.0 看板源文件
+│   ├── index-1.1.html          # 1.1 历史发布页（回退点）
+│   ├── index-1.2.html          # 1.2 发布页
+│   ├── admin.html              # 后台管理（共用）
+│   ├── tool-guide-1.1.html     # 1.1 使用说明（历史）
+│   └── tool-guide-1.2.html     # 1.2 使用说明
+├── overseas-selection-1.2.html # 1.2 看板源文件
+├── overseas-selection-1.1.html # 1.1 看板源文件（历史）
+├── overseas-selection-1.0.html # 1.0 看板源文件（历史）
 ├── overseas-selection-v16.html # v16 历史源文件
 ├── 关键词/                      # 各品类关键词导出 xlsx
 ├── 当前综合数据/                # 当前卖家精灵数据 xlsx
 ├── 历史数据/                    # 历史原始导出 xlsx
 ├── data/                       # 数据、构建脚本、测试套件
-│   ├── generate_secure_app_1.1.py  # 1.1 发布页生成器
+│   ├── generate_secure_app_1.2.py  # 1.2 发布页生成器
 │   ├── import_core.js          # Excel 品类导入内核
-│   ├── test_*.js               # 测试套件（8 套 / 621 项）
+│   ├── test_*.js               # 测试套件（8 套 / 714 项）
 │   └── ...                     # 数据处理脚本与中间数据
 ├── 1.1-更新说明.md
 ├── README-1.1.md
@@ -116,16 +119,16 @@
 
 ## 八、测试
 
-8 套自动化测试共 **621 项**，全部通过：
+8 套自动化测试共 **714 项**，全部通过：
 
 | 测试套件 | 项数 |
 | --- | --- |
-| 1.1 看板 `test_1.1.js` | 171 |
+| 1.2 看板 `test_1.2.js` | 248 |
+| 1.1 看板 `test_1.1.js` | 184 |
 | 1.0 看板 `test_1.0.js` | 154 |
-| v16 看板 `test_v16.js` | 168 |
-| 登录/注册鉴权 `test_auth_1.1.js` | 19 |
 | 后台管理 `test_admin_1.1.js` | 63 |
 | Excel 导入内核 `test_import_core.js` | 25 |
+| 登录/注册鉴权 `test_auth_1.1.js` | 19 |
 | 后台导入 `test_admin_import.js` | 14 |
 | 云端密文读取 `test_cloud_load.js` | 7 |
 

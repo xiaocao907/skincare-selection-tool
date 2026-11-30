@@ -1,9 +1,9 @@
 
 // ===== 品类数据导入（全局生效）=====
 let IMP=null; // {candidates, histMap, kwGrid, kwSrc, mode, catKey, catLabel}
-let CORE=null, XLSXLIB=null, CURDATA=null, CURKEY=null, CORDERS=null, CLABEL=null;
+let CORE=null, XLSXLIB=null, CURDATA=null, CURKEY=null, CORDERS=null, CLABEL=null, CURBLOB=null;
 
-function imsg(t,ok){const e=$('impMsg');if(e){e.textContent=t||'';e.className=ok?'hintline':'hintline';e.style.color=ok?'#86efac':'#fca5a5';}}
+function imsg(t,ok){const e=$('impMsg');if(e){e.textContent=t||'';e.className=ok?'hintline':'hintline';e.style.color=ok?'#087443':'#d92d20';}}
 function coreReady(){return !!(window.ImportCore && window.XLSX);}
 
 async function ensureLibs(){
@@ -54,15 +54,22 @@ async function loadCurrentDataset(){
   const key=await getKey();
   const {data:ds,error:e}=await cloud.database.from('app_data').select('payload').eq('key','dataset').single();
   let payload;
+  CURBLOB=null;
   if(!e&&ds&&ds.payload&&ds.payload.blob){
-    try{payload=await decryptBlob(key,ds.payload.blob);}catch(_){}
+    CURBLOB=ds.payload.blob;
+    try{payload=await decryptBlob(key,CURBLOB);}catch(_){}
   }
   if(!payload){
-    // 云端无数据：用看板页同名密文不可得，提示先打开一次看板；这里尝试读取内嵌页源码不可行，给出明确提示
-    payload=null;
+    // 云端尚无数据集：从同域看板页提取内嵌初始密文，保证首次导入也能合并全部现有品类
+    try{
+      const html=await fetch('index.html').then(r=>r.text());
+      const m=html.match(/const __CIPHER__\s*=\s*'([A-Za-z0-9+/=]+)'/);
+      if(m){CURBLOB=m[1];payload=await decryptBlob(key,m[1]);}
+    }catch(_){}
   }
   if(payload){CURDATA=payload.DATA;CORDERS=payload.ORDER;CLABEL=payload.LABEL;}
   const ver=(!e&&ds&&ds.payload)?(ds.payload.version||0):0;
+  window.__curVer=ver;
   const upd=(!e&&ds&&ds.payload)?(ds.payload.updated_at||''):'';
   $('dsInfo').textContent=payload?('v'+ver+(upd?' · '+upd:'')+' · '+CORDERS.length+' 个品类 · '+CORDERS.reduce((s,k)=>s+((CURDATA[k]&&CURDATA[k].items)||[]).length,0)+' 款商品'):'云端暂无数据集（请先在看板登录一次以初始化）';
   return !!payload;
@@ -128,20 +135,32 @@ async function parseAndPreview(){
     }else{
       catKey=$('impCatPick').value;catLabel=CLABEL[catKey]||catKey;
     }
-    IMP={candidates:cands,kwGrid,kwSrc:($('impCatLabel').value||catLabel||'').trim(),mode,catKey,catLabel,histMap,imgMap,sourceFile:fMain.name,kwSourceFile:fKw.name};
+    const stats=C.buildPreviewStats?C.buildPreviewStats(usGrid,kwGrid,cands,histMap,imgMap):null;
+    IMP={candidates:cands,kwGrid,kwSrc:($('impCatLabel').value||catLabel||'').trim(),mode,catKey,catLabel,histMap,imgMap,stats,sourceFile:fMain.name,kwSourceFile:fKw.name};
     renderPreview(cands);
     imsg('解析完成，请逐行勾选要保留的商品',true);
   }catch(e){imsg('解析失败：'+(e.message||'未知错误'));}
 }
+function renderSummary(){
+  const box=$('impSummary');if(!box||!IMP||!IMP.stats)return;
+  const s=IMP.stats;
+  const cols=s.missingColumns&&s.missingColumns.length?('缺少关键列：'+esc(s.missingColumns.join('、'))):'关键列齐全';
+  const m=s.missing||{};
+  const on=$('impPreview').querySelectorAll('.rowck:checked').length;
+  box.innerHTML='<b>解析摘要</b> · 候选 '+s.candidateCount+' 行，有效 '+s.validCount+' 行，当前勾选 '+on+' 行；关键词 TOP '+s.wordCount+'；主图命中 '+s.imgHit+'；历史趋势匹配 '+s.histHit+'。<br>'+
+    cols+'；字段缺失（有效行）：月销量 '+(m.sales||0)+'、增长率 '+(m.grow||0)+'、上架天数 '+(m.days||0)+'、价格 '+(m.price||0)+'、评分 '+(m.stars||0)+'、评分数 '+(m.reviews||0)+'、主图 '+(m.img||0)+'。<br>'+
+    '<span style="color:#b42318">确认前不会写入云端；写入前会自动保存一份当前数据集快照。</span>';
+  box.style.display='';
+}
 function renderPreview(cands){
-  const head='<tr><th class="ck">保留</th><th>ASIN</th><th>主图</th><th>品牌</th><th>标题</th><th>月销量</th><th>价格</th><th>趋势</th><th>历史月</th></tr>';
+  const head='<tr><th class="ck">保留</th><th>ASIN</th><th class="numcol">主图</th><th>品牌</th><th>标题</th><th class="numcol">月销量</th><th class="numcol">价格</th><th class="numcol">趋势</th><th class="numcol">历史月</th></tr>';
   const rows=cands.map((x,i)=>{
     const keep=(x.sales!==null&&x.sales>0&&x.title)?'checked':'';
     const t=(x.trend&&x.trend.tag)||'—';
     const pts=(x.trend&&x.trend.pts||[]).length;
     return '<tr><td class="ck"><input type="checkbox" class="rowck" data-i="'+i+'" '+keep+'></td>'+
-      '<td class="mono">'+x.asin+'</td><td>'+(x.img?'<img src="'+x.img+'" width="34" height="34" style="object-fit:cover;border-radius:4px" alt="主图">':'无')+'</td><td>'+esc(x.brand)+'</td><td title="'+esc(x.title)+'">'+esc(x.title.slice(0,70))+'</td>'+
-      '<td>'+(x.sales===null?'—':x.sales)+'</td><td>'+(x.price===null?'—':x.price)+'</td><td>'+t+'</td><td>'+pts+'</td></tr>';
+      '<td class="mono">'+x.asin+'</td><td class="numcol">'+(x.img?'<img src="'+x.img+'" width="34" height="34" style="object-fit:cover;border-radius:4px" alt="主图">':'无')+'</td><td>'+esc(x.brand)+'</td><td title="'+esc(x.title)+'">'+esc(x.title.slice(0,70))+'</td>'+
+      '<td class="numcol">'+(x.sales===null?'—':x.sales)+'</td><td class="numcol">'+(x.price===null?'—':x.price)+'</td><td class="numcol">'+t+'</td><td class="numcol">'+pts+'</td></tr>';
   }).join('');
   $('impPreview').innerHTML='<table>'+head+'<tbody>'+rows+'</tbody></table>';
   $('impPreview').style.display='';
@@ -154,19 +173,91 @@ function updatePrevStat(){
   const all=$('impPreview').querySelectorAll('.rowck').length;
   const on=$('impPreview').querySelectorAll('.rowck:checked').length;
   $('impStat').textContent='勾选保留 '+on+' / '+all+' 行';
+  renderSummary();
 }
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function setAll(v){$('impPreview').querySelectorAll('.rowck').forEach(cb=>cb.checked=v);updatePrevStat();}
+
+/* ===== 数据集快照与回滚 ===== */
+function snapMsg(t,ok){const el=$('snapMsg');if(el){el.textContent=t;el.className='msg'+(ok?' ok':'');}}
+async function loadSnapshots(){
+  try{
+    const r=await cloud.database.rpc('admin_list_snapshots',{});
+    if(r.error)throw new Error(r.error.message);
+    const rows=Array.isArray(r.data)?r.data:[];
+    const body=$('snapBody');
+    if(!body)return;
+    if(!rows.length){body.innerHTML='<tr><td colspan="6" style="color:#57606e">暂无快照。每次导入写入前会自动保存一份。</td></tr>';return;}
+    const kb=n=>{const b=+n||0;return b>=1048576?(b/1048576).toFixed(1)+' MB':b>=1024?(b/1024).toFixed(1)+' KB':b+' B';};
+    body.innerHTML=rows.map(s=>{
+      const key=String(s.key||'');
+      const kind=s.kind==='manual'?'手动':(s.kind==='restore-guard'?'恢复前':'自动');
+      const note=esc(s.note||'—');
+      const ver=s.version==null?'—':esc(s.version);
+      return '<tr>'+
+        '<td>'+esc(s.created_at||key.slice(5,19))+'</td>'+
+        '<td class="numcol">'+ver+'</td>'+
+        '<td>'+kind+'</td>'+
+        '<td title="'+note+'">'+note+'</td>'+
+        '<td class="numcol">'+kb(s.blob_len)+'</td>'+
+        '<td><button class="ghost" onclick="restoreSnapshot(\''+esc(key)+'\')">恢复到此版本</button> <button class="danger" onclick="deleteSnapshot(\''+esc(key)+'\')">删除</button></td></tr>';
+    }).join('');
+  }catch(e){snapMsg('快照列表读取失败：'+(e.message||'未知错误'));}
+}
+function escAttr(s){return esc(s).replace(/'/g,'&#39;');}
+async function takeSnapshot(){
+  if(!CURBLOB){snapMsg('当前无可快照的数据集（看板可能尚未初始化）');return;}
+  const ok=await askConfirm('确定立即保存一份当前数据集快照？');
+  if(!ok)return;
+  try{
+    const r=await cloud.database.rpc('admin_snapshot_dataset',{p_blob:CURBLOB,p_version:window.__curVer||0,p_note:'管理员手动保存',p_kind:'manual'});
+    if(r.error)throw new Error(r.error.message);
+    snapMsg('快照已保存。',true);
+    await loadSnapshots();
+  }catch(e){snapMsg('保存失败：'+(e.message||'未知错误'));}
+}
+async function restoreSnapshot(key){
+  const ok=await askConfirm('确定恢复到该快照版本？\n\n当前线上数据集会先自动存一份快照（可再次回滚），随后被所选版本覆盖。所有用户下次登录即见。');
+  if(!ok)return;
+  try{
+    // 恢复前自动存一份当前快照，保证恢复操作本身可逆
+    if(CURBLOB){
+      const gr=await cloud.database.rpc('admin_snapshot_dataset',{p_blob:CURBLOB,p_version:window.__curVer||0,p_note:'恢复前自动快照',p_kind:'restore-guard'});
+      if(gr.error)throw new Error('恢复前自动快照失败，已中止恢复：'+gr.error.message);
+    }
+    const r=await cloud.database.rpc('admin_restore_snapshot',{p_key:key});
+    if(r.error)throw new Error(r.error.message);
+    snapMsg('已恢复到所选版本。所有用户下次登录即见。',true);
+    // 刷新显示失败不影响"已恢复成功"的结论
+    try{await loadCurrentDataset();}catch(_){}
+    await loadSnapshots();
+  }catch(e){snapMsg('恢复失败：'+(e.message||'未知错误'));}
+}
+async function deleteSnapshot(key){
+  const ok=await askConfirm('确定删除该快照？删除后不可恢复。');
+  if(!ok)return;
+  try{
+    const r=await cloud.database.rpc('admin_delete_snapshot',{p_key:key});
+    if(r.error)throw new Error(r.error.message);
+    snapMsg('快照已删除。',true);
+    await loadSnapshots();
+  }catch(e){snapMsg('删除失败：'+(e.message||'未知错误'));}
+}
+window.restoreSnapshot=restoreSnapshot;window.deleteSnapshot=deleteSnapshot;
+
 async function saveImport(){
   if(!IMP){imsg('请先解析并预览');return;}
   const checked=[...$('impPreview').querySelectorAll('.rowck:checked')].map(cb=>IMP.candidates[+cb.dataset.i]);
   if(!checked.length){imsg('请至少勾选一行');return;}
   if(!CURDATA){imsg('无法读取当前数据集，请先在看板登录一次');return;}
+  const kwCount=IMP.stats?IMP.stats.wordCount:'—';
+  const ok=await askConfirm('即将写入云端：'+IMP.catLabel+'，勾选 '+checked.length+' 款商品，关键词 TOP '+kwCount+'。写入前会自动保存当前数据集快照，所有用户下次登录即见。确定继续？','确认写入');
+  if(!ok){imsg('已取消写入');return;}
   $('impSave').disabled=true;imsg('正在加密写入云端…');
   try{
     const C=window.ImportCore;
     const key=await getKey();
-    const impAt=new Date().toLocaleString('zh-CN');const block=C.buildCategory({label:IMP.catLabel,items:checked,kwGrid:IMP.kwGrid,kwSrc:IMP.kwSrc,kwLimit:20,importedAt:impAt,sourceFile:IMP.sourceFile,kwSourceFile:IMP.kwSourceFile,asOf:'采集日期未逐条记录；本次导入 '+impAt+'（导入时间，非采集日期）'});
+    const now=new Date();const p2=x=>String(x).padStart(2,'0');const impAt=now.getFullYear()+'-'+p2(now.getMonth()+1)+'-'+p2(now.getDate())+' '+p2(now.getHours())+':'+p2(now.getMinutes());const block=C.buildCategory({label:IMP.catLabel,items:checked,kwGrid:IMP.kwGrid,kwSrc:IMP.kwSrc,kwLimit:20,importedAt:impAt,sourceFile:IMP.sourceFile,kwSourceFile:IMP.kwSourceFile,asOf:'采集日期未逐条记录；本次导入 '+impAt+'（导入时间，非采集日期）'});
     const DATA=Object.assign({},CURDATA);const ORDER=(CORDERS||[]).slice();const LABEL=Object.assign({},CLABEL);
     if(IMP.mode==='new'){
       DATA[IMP.catKey]=block;ORDER.push(IMP.catKey);LABEL[IMP.catKey]=IMP.catLabel;
@@ -176,6 +267,14 @@ async function saveImport(){
     const payload={DATA,ORDER,LABEL};
     const blob=await encryptPayload(key,payload);
     const version=Date.now();
+    // 写入前自动存一份当前数据集快照（写入前的 CURBLOB），失败不阻断主写入但明确提示
+    if(CURBLOB){
+      const curVer=(window.__curVer||0);
+      const sr=await cloud.database.rpc('admin_snapshot_dataset',{p_blob:CURBLOB,p_version:curVer,p_note:'写入前自动快照',p_kind:'auto'});
+      if(sr.error)imsg('提示：自动快照失败（'+(sr.error.message||'未知错误')+'），本次写入仍继续，但缺少可回滚点。');
+    }else{
+      imsg('提示：当前无可快照的数据集（看板可能尚未初始化），本次写入不生成回滚点。');
+    }
     const r=await cloud.database.rpc('admin_save_dataset',{p_blob:blob,p_version:version});
     if(r.error)throw new Error(r.error.message);
     CURDATA=DATA;CORDERS=ORDER;CLABEL=LABEL;
@@ -184,3 +283,15 @@ async function saveImport(){
   }catch(e){imsg('写入失败：'+(e.message||'未知错误'));}
   $('impSave').disabled=false;
 }
+
+window.toggleInvite=toggleInvite;window.setUser=setUser;window.openResetPwd=openResetPwd;window.doResetPwd=doResetPwd;
+// 导入面板事件
+$('impMode').onchange=updateModeUI;
+$('impParse').onclick=parseAndPreview;
+$('impAll').onclick=()=>setAll(true);
+$('impNone').onclick=()=>setAll(false);
+$('impSave').onclick=saveImport;
+// 快照面板事件
+$('snapTake').onclick=takeSnapshot;
+$('snapRefresh').onclick=loadSnapshots;
+updateModeUI();

@@ -138,6 +138,32 @@
     return words.slice(0, limit || 20);
   }
 
+  // 导入前预览摘要：只统计真实解析结果，不推算、不补数据
+  function buildPreviewStats(usGrid, kwGrid, cands, histMap, imgMap) {
+    const cols = (Array.isArray(usGrid) && usGrid[0] ? usGrid[0] : []).map(str).filter(Boolean);
+    const kwCols = (Array.isArray(kwGrid) && kwGrid[0] ? kwGrid[0] : []).map(str).filter(Boolean);
+    const missingColumns = [];
+    if (!cols.includes('ASIN')) missingColumns.push('综合表:ASIN');
+    if (!cols.includes('商品标题') && !cols.includes('商品名称')) missingColumns.push('综合表:商品标题');
+    if (!cols.includes('月销量')) missingColumns.push('综合表:月销量');
+    if (!kwCols.includes('关键词') || !kwCols.includes('月搜索量')) missingColumns.push('关键词表:关键词/月搜索量');
+    const valid = (cands || []).filter(x => x.sales !== null && x.sales > 0 && x.title);
+    const miss = f => valid.filter(x => x[f] === null || x[f] === undefined || x[f] === '').length;
+    const words = parseWords(kwGrid || [], '', 20);
+    return {
+      candidateCount: (cands || []).length,
+      validCount: valid.length,
+      wordCount: words.length,
+      imgHit: valid.filter(x => x.img).length,
+      histHit: valid.filter(x => x.trend && x.trend.pts && x.trend.pts.length).length,
+      missing: {
+        sales: miss('sales'), grow: miss('grow'), days: miss('days'), price: miss('price'),
+        stars: miss('stars'), reviews: miss('reviews'), img: valid.filter(x => !x.img).length
+      },
+      missingColumns
+    };
+  }
+
   // 从过滤后商品聚合品牌/卖家份额
   function aggregateShares(items) {
     const total = items.reduce((s, x) => s + (x.sales || 0), 0);
@@ -190,7 +216,7 @@
     };
   }
 
-  const api = { num, str, sheetToObjects, brandOf, trendOf, parseHistory, parseImages, IMG_PREFIXES, parseCandidates, parseWords, aggregateShares, buildJudge, buildCategory };
+  const api = { num, str, sheetToObjects, brandOf, trendOf, parseHistory, parseImages, IMG_PREFIXES, parseCandidates, parseWords, buildPreviewStats, aggregateShares, buildJudge, buildCategory };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.ImportCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

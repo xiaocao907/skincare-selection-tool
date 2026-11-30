@@ -240,6 +240,7 @@ table th:nth-child(2),table td:nth-child(2){min-width:0}
       <label>① 综合表（US sheet）<input type="file" id="fMain" accept=".xlsx,.xls"></label>
       <label>② 历史月销量表<input type="file" id="fHist" accept=".xlsx,.xls"></label>
       <label>③ 关键词表<input type="file" id="fKw" accept=".xlsx,.xls"></label>
+      <label>④ 主图表（可选）<input type="file" id="fImg" accept=".xlsx,.xls"></label>
     </div>
     <div class="row">
       <button id="impParse" type="button">解析并预览</button>
@@ -369,8 +370,24 @@ table th:nth-child(2),table td:nth-child(2){min-width:0}
     return map;
   }
 
+  // 主图表 -> {ASIN: 主图URL}（只收真实 Amazon CDN 图片链接，不编造、不猜 URL）
+  const IMG_PREFIXES = ['https://images-na.ssl-images-amazon.com/images/', 'https://m.media-amazon.com/images/'];
+  function parseImages(imgGrid) {
+    const { rows } = sheetToObjects(imgGrid);
+    const map = {};
+    rows.forEach(r => {
+      const asin = str(r['ASIN']);
+      const url = str(r['商品主图']) || str(r['主图']) || str(r['图片链接']);
+      if (!asin || !url) return;
+      if (!IMG_PREFIXES.some(p => url.startsWith(p))) return;
+      if (!/\.(jpg|jpeg|png)/i.test(url)) return;
+      map[asin] = url;
+    });
+    return map;
+  }
+
   // 综合表 US sheet -> 候选商品（未过滤）
-  function parseCandidates(usGrid, histMap) {
+  function parseCandidates(usGrid, histMap, imgMap) {
     const { rows } = sheetToObjects(usGrid);
     const out = [];
     rows.forEach(r => {
@@ -397,6 +414,7 @@ table th:nth-child(2),table td:nth-child(2){min-width:0}
         ac: /yes|是|Y/i.test(str(r["Amazon's Choice"])),
         seller: str(r['Buybox卖家']) || '—',
         url: 'https://www.amazon.com/dp/' + asin,
+        img: (imgMap && imgMap[asin]) || '',
         trend: h ? trendOf(h) : { tag: '历史未匹配', pts: [] },
         stars: num(r['评分']) || null,
         reviews: str(r['评分数']) || '',
@@ -453,7 +471,7 @@ table th:nth-child(2),table td:nth-child(2){min-width:0}
   // 构建完整品类块
   function buildCategory(opt) {
     const { label, items, kwGrid, kwSrc, kwLimit } = opt;
-    const clean = items.filter(x => x.sales !== null && x.sales > 0);
+    const clean = items.filter(x => x.sales !== null && x.sales > 0).map(x => ({ ...x, img: x.img || '' }));
     const shares = aggregateShares(clean);
     const words = parseWords(kwGrid || [], kwSrc || label, kwLimit || 20);
     const judge = {
@@ -474,7 +492,7 @@ table th:nth-child(2),table td:nth-child(2){min-width:0}
     };
   }
 
-  const api = { num, str, sheetToObjects, brandOf, trendOf, parseHistory, parseCandidates, parseWords, aggregateShares, buildJudge, buildCategory };
+  const api = { num, str, sheetToObjects, brandOf, trendOf, parseHistory, parseImages, IMG_PREFIXES, parseCandidates, parseWords, aggregateShares, buildJudge, buildCategory };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.ImportCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -917,7 +935,7 @@ function updateModeUI(){
 }
 async function parseAndPreview(){
   if(!coreReady()){try{await ensureLibs();}catch(e){imsg(e.message);return;}}
-  const fMain=$('fMain').files[0],fHist=$('fHist').files[0],fKw=$('fKw').files[0];
+  const fMain=$('fMain').files[0],fHist=$('fHist').files[0],fKw=$('fKw').files[0],fImg=$('fImg').files[0];
   if(!fMain){imsg('请先选择综合表');return;}
   if(!fKw){imsg('请先选择关键词表');return;}
   imsg('解析中…');
@@ -933,7 +951,13 @@ async function parseAndPreview(){
     }
     const wbK=await readGrid(fKw);
     const kwGrid=window.XLSX.utils.sheet_to_json(pickSheet(wbK,[]),{header:1,defval:null});
-    const cands=C.parseCandidates(usGrid,histMap);
+    let imgMap={};
+    if(fImg){
+      const wbI=await readGrid(fImg);
+      const iGrid=window.XLSX.utils.sheet_to_json(pickSheet(wbI,[]),{header:1,defval:null});
+      imgMap=C.parseImages(iGrid);
+    }
+    const cands=C.parseCandidates(usGrid,histMap,imgMap);
     if(!cands.length){imsg('综合表未解析到商品，请确认 sheet 与列名');return;}
     const mode=$('impMode').value;
     let catKey,catLabel;
@@ -945,19 +969,19 @@ async function parseAndPreview(){
     }else{
       catKey=$('impCatPick').value;catLabel=CLABEL[catKey]||catKey;
     }
-    IMP={candidates:cands,kwGrid,kwSrc:($('impCatLabel').value||catLabel||'').trim(),mode,catKey,catLabel,histMap};
+    IMP={candidates:cands,kwGrid,kwSrc:($('impCatLabel').value||catLabel||'').trim(),mode,catKey,catLabel,histMap,imgMap,sourceFile:fMain.name,kwSourceFile:fKw.name};
     renderPreview(cands);
     imsg('解析完成，请逐行勾选要保留的商品',true);
   }catch(e){imsg('解析失败：'+(e.message||'未知错误'));}
 }
 function renderPreview(cands){
-  const head='<tr><th class="ck">保留</th><th>ASIN</th><th>品牌</th><th>标题</th><th class="numcol">月销量</th><th class="numcol">价格</th><th class="numcol">趋势</th><th class="numcol">历史月</th></tr>';
+  const head='<tr><th class="ck">保留</th><th>ASIN</th><th class="numcol">主图</th><th>品牌</th><th>标题</th><th class="numcol">月销量</th><th class="numcol">价格</th><th class="numcol">趋势</th><th class="numcol">历史月</th></tr>';
   const rows=cands.map((x,i)=>{
     const keep=(x.sales!==null&&x.sales>0&&x.title)?'checked':'';
     const t=(x.trend&&x.trend.tag)||'—';
     const pts=(x.trend&&x.trend.pts||[]).length;
     return '<tr><td class="ck"><input type="checkbox" class="rowck" data-i="'+i+'" '+keep+'></td>'+
-      '<td class="mono">'+x.asin+'</td><td>'+esc(x.brand)+'</td><td title="'+esc(x.title)+'">'+esc(x.title.slice(0,70))+'</td>'+
+      '<td class="mono">'+x.asin+'</td><td class="numcol">'+(x.img?'<img src="'+x.img+'" width="34" height="34" style="object-fit:cover;border-radius:4px" alt="主图">':'无')+'</td><td>'+esc(x.brand)+'</td><td title="'+esc(x.title)+'">'+esc(x.title.slice(0,70))+'</td>'+
       '<td class="numcol">'+(x.sales===null?'—':x.sales)+'</td><td class="numcol">'+(x.price===null?'—':x.price)+'</td><td class="numcol">'+t+'</td><td class="numcol">'+pts+'</td></tr>';
   }).join('');
   $('impPreview').innerHTML='<table>'+head+'<tbody>'+rows+'</tbody></table>';
@@ -1051,7 +1075,7 @@ async function saveImport(){
   try{
     const C=window.ImportCore;
     const key=await getKey();
-    const now=new Date();const p2=x=>String(x).padStart(2,'0');const impAt=now.getFullYear()+'-'+p2(now.getMonth()+1)+'-'+p2(now.getDate())+' '+p2(now.getHours())+':'+p2(now.getMinutes());const block=C.buildCategory({label:IMP.catLabel,items:checked,kwGrid:IMP.kwGrid,kwSrc:IMP.kwSrc,kwLimit:20,importedAt:impAt});
+    const now=new Date();const p2=x=>String(x).padStart(2,'0');const impAt=now.getFullYear()+'-'+p2(now.getMonth()+1)+'-'+p2(now.getDate())+' '+p2(now.getHours())+':'+p2(now.getMinutes());const block=C.buildCategory({label:IMP.catLabel,items:checked,kwGrid:IMP.kwGrid,kwSrc:IMP.kwSrc,kwLimit:20,importedAt:impAt,sourceFile:IMP.sourceFile,kwSourceFile:IMP.kwSourceFile,asOf:'采集日期未逐条记录；本次导入 '+impAt+'（导入时间，非采集日期）'});
     const DATA=Object.assign({},CURDATA);const ORDER=(CORDERS||[]).slice();const LABEL=Object.assign({},CLABEL);
     if(IMP.mode==='new'){
       DATA[IMP.catKey]=block;ORDER.push(IMP.catKey);LABEL[IMP.catKey]=IMP.catLabel;

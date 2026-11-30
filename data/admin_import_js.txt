@@ -94,7 +94,7 @@ function updateModeUI(){
 }
 async function parseAndPreview(){
   if(!coreReady()){try{await ensureLibs();}catch(e){imsg(e.message);return;}}
-  const fMain=$('fMain').files[0],fHist=$('fHist').files[0],fKw=$('fKw').files[0];
+  const fMain=$('fMain').files[0],fHist=$('fHist').files[0],fKw=$('fKw').files[0],fImg=$('fImg').files[0];
   if(!fMain){imsg('请先选择综合表');return;}
   if(!fKw){imsg('请先选择关键词表');return;}
   imsg('解析中…');
@@ -110,7 +110,13 @@ async function parseAndPreview(){
     }
     const wbK=await readGrid(fKw);
     const kwGrid=window.XLSX.utils.sheet_to_json(pickSheet(wbK,[]),{header:1,defval:null});
-    const cands=C.parseCandidates(usGrid,histMap);
+    let imgMap={};
+    if(fImg){
+      const wbI=await readGrid(fImg);
+      const iGrid=window.XLSX.utils.sheet_to_json(pickSheet(wbI,[]),{header:1,defval:null});
+      imgMap=C.parseImages(iGrid);
+    }
+    const cands=C.parseCandidates(usGrid,histMap,imgMap);
     if(!cands.length){imsg('综合表未解析到商品，请确认 sheet 与列名');return;}
     const mode=$('impMode').value;
     let catKey,catLabel;
@@ -122,19 +128,19 @@ async function parseAndPreview(){
     }else{
       catKey=$('impCatPick').value;catLabel=CLABEL[catKey]||catKey;
     }
-    IMP={candidates:cands,kwGrid,kwSrc:($('impCatLabel').value||catLabel||'').trim(),mode,catKey,catLabel,histMap};
+    IMP={candidates:cands,kwGrid,kwSrc:($('impCatLabel').value||catLabel||'').trim(),mode,catKey,catLabel,histMap,imgMap,sourceFile:fMain.name,kwSourceFile:fKw.name};
     renderPreview(cands);
     imsg('解析完成，请逐行勾选要保留的商品',true);
   }catch(e){imsg('解析失败：'+(e.message||'未知错误'));}
 }
 function renderPreview(cands){
-  const head='<tr><th class="ck">保留</th><th>ASIN</th><th>品牌</th><th>标题</th><th>月销量</th><th>价格</th><th>趋势</th><th>历史月</th></tr>';
+  const head='<tr><th class="ck">保留</th><th>ASIN</th><th>主图</th><th>品牌</th><th>标题</th><th>月销量</th><th>价格</th><th>趋势</th><th>历史月</th></tr>';
   const rows=cands.map((x,i)=>{
     const keep=(x.sales!==null&&x.sales>0&&x.title)?'checked':'';
     const t=(x.trend&&x.trend.tag)||'—';
     const pts=(x.trend&&x.trend.pts||[]).length;
     return '<tr><td class="ck"><input type="checkbox" class="rowck" data-i="'+i+'" '+keep+'></td>'+
-      '<td class="mono">'+x.asin+'</td><td>'+esc(x.brand)+'</td><td title="'+esc(x.title)+'">'+esc(x.title.slice(0,70))+'</td>'+
+      '<td class="mono">'+x.asin+'</td><td>'+(x.img?'<img src="'+x.img+'" width="34" height="34" style="object-fit:cover;border-radius:4px" alt="主图">':'无')+'</td><td>'+esc(x.brand)+'</td><td title="'+esc(x.title)+'">'+esc(x.title.slice(0,70))+'</td>'+
       '<td>'+(x.sales===null?'—':x.sales)+'</td><td>'+(x.price===null?'—':x.price)+'</td><td>'+t+'</td><td>'+pts+'</td></tr>';
   }).join('');
   $('impPreview').innerHTML='<table>'+head+'<tbody>'+rows+'</tbody></table>';
@@ -160,7 +166,7 @@ async function saveImport(){
   try{
     const C=window.ImportCore;
     const key=await getKey();
-    const block=C.buildCategory({label:IMP.catLabel,items:checked,kwGrid:IMP.kwGrid,kwSrc:IMP.kwSrc,kwLimit:20});
+    const impAt=new Date().toLocaleString('zh-CN');const block=C.buildCategory({label:IMP.catLabel,items:checked,kwGrid:IMP.kwGrid,kwSrc:IMP.kwSrc,kwLimit:20,importedAt:impAt,sourceFile:IMP.sourceFile,kwSourceFile:IMP.kwSourceFile,asOf:'采集日期未逐条记录；本次导入 '+impAt+'（导入时间，非采集日期）'});
     const DATA=Object.assign({},CURDATA);const ORDER=(CORDERS||[]).slice();const LABEL=Object.assign({},CLABEL);
     if(IMP.mode==='new'){
       DATA[IMP.catKey]=block;ORDER.push(IMP.catKey);LABEL[IMP.catKey]=IMP.catLabel;

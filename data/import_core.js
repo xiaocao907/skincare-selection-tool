@@ -66,8 +66,24 @@
     return map;
   }
 
+  // 主图表 -> {ASIN: 主图URL}（只收真实 Amazon CDN 图片链接，不编造、不猜 URL）
+  const IMG_PREFIXES = ['https://images-na.ssl-images-amazon.com/images/', 'https://m.media-amazon.com/images/'];
+  function parseImages(imgGrid) {
+    const { rows } = sheetToObjects(imgGrid);
+    const map = {};
+    rows.forEach(r => {
+      const asin = str(r['ASIN']);
+      const url = str(r['商品主图']) || str(r['主图']) || str(r['图片链接']);
+      if (!asin || !url) return;
+      if (!IMG_PREFIXES.some(p => url.startsWith(p))) return;
+      if (!/\.(jpg|jpeg|png)/i.test(url)) return;
+      map[asin] = url;
+    });
+    return map;
+  }
+
   // 综合表 US sheet -> 候选商品（未过滤）
-  function parseCandidates(usGrid, histMap) {
+  function parseCandidates(usGrid, histMap, imgMap) {
     const { rows } = sheetToObjects(usGrid);
     const out = [];
     rows.forEach(r => {
@@ -94,6 +110,7 @@
         ac: /yes|是|Y/i.test(str(r["Amazon's Choice"])),
         seller: str(r['Buybox卖家']) || '—',
         url: 'https://www.amazon.com/dp/' + asin,
+        img: (imgMap && imgMap[asin]) || '',
         trend: h ? trendOf(h) : { tag: '历史未匹配', pts: [] },
         stars: num(r['评分']) || null,
         reviews: str(r['评分数']) || '',
@@ -150,9 +167,11 @@
   // 构建完整品类块
   function buildCategory(opt) {
     const { label, items, kwGrid, kwSrc, kwLimit } = opt;
-    const clean = items.filter(x => x.sales !== null && x.sales > 0);
+    const src = opt.sourceFile || '来源未记录';
+    const asOf = opt.asOf || '日期未记录';
+    const clean = items.filter(x => x.sales !== null && x.sales > 0).map(x => ({ ...x, img: x.img || '', source: x.source || src, asOf: x.asOf || asOf }));
     const shares = aggregateShares(clean);
-    const words = parseWords(kwGrid || [], kwSrc || label, kwLimit || 20);
+    const words = parseWords(kwGrid || [], kwSrc || label, kwLimit || 20).map(w => ({ ...w, source: w.source || (opt.kwSourceFile || src), asOf: w.asOf || asOf }));
     const judge = {
       tag: '本次导入',
       cls: 'blue',
@@ -171,7 +190,7 @@
     };
   }
 
-  const api = { num, str, sheetToObjects, brandOf, trendOf, parseHistory, parseCandidates, parseWords, aggregateShares, buildJudge, buildCategory };
+  const api = { num, str, sheetToObjects, brandOf, trendOf, parseHistory, parseImages, IMG_PREFIXES, parseCandidates, parseWords, aggregateShares, buildJudge, buildCategory };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.ImportCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -150,10 +150,8 @@ const api = ctx.globalThis.__api;
   ok('邀请码自动填入输入框', els.authInvite.value === 'SK-TEST-2026');
   ok('自动填入后邀请码只读', els.authInvite.readOnly === true);
   ok('提示用户填写手机号密码验证码', /填写手机号.*密码.*验证码/.test(els.authMsg.textContent));
-  ok('显示更换邀请码入口', els.unlockInvite.style.display !== 'none' && typeof els.unlockInvite.onclick === 'function');
-  els.unlockInvite.onclick();
-  ok('更换后邀请码可编辑并清空', els.authInvite.readOnly === false && els.authInvite.value === '');
-  ok('更换入口点击后隐藏', els.unlockInvite.style.display === 'none');
+  ok('分享链接邀请码锁定不可更换', els.authInvite.readOnly === true && els.authInvite.value === 'SK-TEST-2026');
+  ok('页面无更换邀请码按钮', !/id="unlockInvite"/.test(html) && !/unlockInvite/.test(code));
   ctx.location.search = '';
   ok('无 invite 参数时不自动填码', api.inviteFromUrl() === '');
 

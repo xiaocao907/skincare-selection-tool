@@ -279,7 +279,7 @@ summary:hover{color:var(--blue)}
     </div>
 
     <div id="signupFields" style="display:none">
-      <label>邀请码 <button id="unlockInvite" class="linkbtn" type="button" style="display:none;font-size:11px">更换</button></label>
+      <label>邀请码</label>
       <input id="authInvite" type="text" placeholder="请输入邀请码" autocomplete="off">
       <label>验证码</label>
       <div class="code-row">
@@ -485,15 +485,6 @@ function applyInviteFromUrl(){
   if(el){
     el.value=code;el.readOnly=true;
     el.style.background='#f4f6f9';el.style.color='#57606e';
-  }
-  const un=document.getElementById('unlockInvite');
-  if(un){
-    un.style.display='';
-    un.onclick=()=>{
-      if(el){el.readOnly=false;el.style.background='';el.style.color='';el.value='';try{el.focus();}catch(_){}}
-      un.style.display='none';
-      authMsg('请手动输入邀请码');
-    };
   }
   window.__inviteFromLink=code;
   authMsg('已通过分享链接自动填入邀请码 '+code+'，请填写手机号、设置密码并获取短信验证码完成注册',true);

@@ -458,16 +458,7 @@ try{
   ok('卡片正文与看依据不再同句重复', /hotPainDetailHtml\(r\)/.test(code) && !/<span>差评切入点<\/span><b>'\+hotPainText/.test(code));
   ok('未采到原文时如实提示并指向品类主题', /此品未单独采到差评原文/.test(run('hotPainText({cat:"bodylotion",asin:"B08KT2Z93D"})')));
   ok('原文含特殊字符时安全转义', /&amp;|&quot;|&#39;/.test(run('hEsc(\'a&b"c\\\'d\')')));
-
-  // 热卖「看依据」：差评切入点板块升级为「对标理由与具体依据」
-  ok('看依据标题为对标理由与具体依据', /对标理由与具体依据/.test(painDet) && /非适合切入/.test(painDet));
-  ok('看依据理由用真实why陈述为什么值得对标', /① 为什么值得对标/.test(painDet) && /本类目相对靠前|月销/.test(painDet));
-  ok('看依据数值依据含估算误差标注', /② 依据·数值/.test(painDet) && /卖家精灵 A- 估算，误差未知/.test(painDet) && /数据来源/.test(painDet));
-  ok('看依据差评痛点标注为推断需自行验证', /② 依据·差评痛点/.test(painDet) && /推断，需自行验证/.test(painDet));
-  ok('看依据不出现推荐商品措辞', !/推荐商品|推荐你|建议切入/.test(painDet));
-  ok('看依据品类主题明示非本品专属', /品类差评主题/.test(painDet) && /非本品专属/.test(painDet));
-  ok('看依据删除原单一差评切入点的独立行', !/<span>差评切入点<\/span>/.test(run('hotPainDetailHtml.toString()')));
-  ok('看依据仍保留理由行来源与门槛', /准入门槛<\/span><b>'\+hotGateText\(\)/.test(code) && /为什么值得对标/.test(painDet));
+  ok('热卖看依据差评板块标签改为可能存在风险', /<span>可能存在风险<\/span>/.test(painDet) && /条原文（已按文本去重/.test(painDet) && painDet.includes(run('hEsc(hotPainEvidence({cat:"bodylotion",asin:"B07BRDVQ4B"})[0].text)')));
 
   // 类目体检卡：类目层判断，先看样本/集中度/字段覆盖，再看单品
   ok('类目体检板块存在且位于蓝海之前', html.indexOf('id="catCheck"') > 0 && html.indexOf('id="catCheck"') < html.indexOf('id="blueInline"') && html.includes('id="catCheckBody"'));

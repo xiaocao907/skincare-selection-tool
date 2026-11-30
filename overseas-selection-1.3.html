@@ -139,9 +139,6 @@ summary:hover{color:var(--blue)}
 .blueDetail .row{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dashed rgba(95,105,120,.2)}
 .blueDetail .row:last-child{border:none}
 .blueDetail .row b{color:var(--txt);font-weight:500;font-variant-numeric:tabular-nums}
-.blueDetail .row.reasonHead{margin-top:2px;padding-top:7px;border-top:1px solid rgba(161,92,0,.28)}
-.blueDetail .row.reasonHead span{color:var(--amber);font-weight:600}
-.blueDetail .row.reasonHead b{color:var(--amber);font-weight:400}
 .painEv{border-bottom:1px dashed rgba(95,105,120,.2);padding:7px 0}
 .painEv:last-child{border:none}
 .painEvTh{color:var(--amber);font-size:10.5px}
@@ -623,6 +620,7 @@ function hotCardHtml(r,i){
         '<div class="row"><span>趋势标签</span><b>'+(r.trend||'—')+'</b></div>'+
         '<div class="row"><span>二级类目排名</span><b>第 '+r.bsrSmall+' 名（本类 P25 '+(()=>{const st=catPct()[r.cat]||{};return st.bsr25==null?'—':Math.round(st.bsr25*10)/10;})()+'）</b></div>'+
         '<div class="row"><span>准入门槛</span><b>'+hotGateText()+'</b></div>'+
+        '<div class="row"><span>为什么是热卖</span><b>'+r.why+'</b></div>'+
         '<div class="row"><span>数据来源</span><b>'+srcText(r.cat,r.asin)+'</b></div>'+
         hotPainDetailHtml(r)+
         '<div class="row"><span>定位提醒</span><b>市场标杆，非适合切入；多属大牌爆款，竞争激烈</b></div>'+
@@ -726,38 +724,20 @@ function hotPainText(r){
   return '该品类主要差评：'+(tops.length?tops.join('、'):'未归类')+'；此品未单独采到差评原文，点开商品页核对。';
 }
 function hotPainDetailHtml(r){
-  // 「对标理由与具体依据」：理由只陈述已过门槛的真实事实（为什么值得对标），
-  // 具体依据分两类——数值依据（含来源与误差标注）+ 差评原文（标杆仍存在的痛点，可作改良切入点，属推断需自行验证）。
-  // 全部依据可点开核对；措辞用「对标」而非「推荐」，不把市场标杆说成适合切入。
-  const st=catPct()[r.cat]||{};
-  let h='<div class="row reasonHead"><span>对标理由与具体依据</span><b>市场验证过的标杆，供对标参考；非适合切入</b></div>';
-  h+='<div class="row"><span>① 为什么值得对标</span><b>'+hEsc(r.why)+'</b></div>';
-  h+='<div class="row"><span>② 依据·数值</span><b>月销 '+fmt(r.sales)+'（卖家精灵 A- 估算，误差未知）、二级类目第 '+r.bsrSmall+' 名（本类 P25 '+(st.bsr25==null?'—':Math.round(st.bsr25*10)/10)+'）、趋势'+(r.trend||'—')+'、增长 '+pct(r.grow)+(r.grow===null||!isFinite(r.grow)?'（缺失）':'')+'；来源见「数据来源」行</b></div>';
-
   const p=DATA[r.cat]&&DATA[r.cat].pain;
-  h+='<div class="row"><span>② 依据·差评痛点</span><b>标杆仍存在的痛点，可作改良切入方向（推断，需自行验证）；下列原文保留原语言、可点开核对</b></div>';
-  if(!p||typeof p!=='object'){
-    h+='<div class="row"><span>差评原文</span><b>该品类未采集差评原文，此项依据缺失，请点开商品页核对</b></div>';
-    return h;
-  }
+  if(!p||typeof p!=='object')return '<div class="row"><span>可能存在风险</span><b>该品类未采集差评原文</b></div>';
   const rows=hotPainEvidence(r);
-  if(!rows.length){
-    h+='<div class="row"><span>差评原文</span><b>此品未单独采到差评原文；请看下方品类主题分布并点开商品页核对，不编造依据</b></div>';
-  }else{
-    h+='<div class="row"><span>差评原文</span><b>'+rows.length+' 条（已按文本去重，保留原语言）</b></div>';
-    rows.forEach(x=>{
-      const meta=[];
-      if(x.e.rating!==null&&x.e.rating!==undefined)meta.push(x.e.rating+' 星');
-      if(x.e.date)meta.push(hEsc(x.e.date));
-      if(x.e.url)meta.push('<a href="'+hEsc(x.e.url)+'" target="_blank" rel="noopener">原文 →</a>');
-      h+='<div class="painEv"><div class="painEvTh">'+x.themes.map(hEsc).join(' · ')+(x.themes.length>1?'（多标签，同一条原文归入多主题）':'')+'</div>'+
-         '<div class="painEvTxt">“'+hEsc(x.text)+'”</div>'+
-         '<div class="painEvMeta">'+meta.join(' · ')+'</div></div>';
-    });
-  }
-  // 品类主题分布：不是本品专属，明确标注分母口径，避免被当成该商品的差评
-  const tops=Object.entries(p.themeCounts||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  if(tops.length)h+='<div class="row"><span>品类差评主题</span><b>'+tops.map(x=>hEsc(x[0])+' '+x[1]).join('、')+'（全类目口径，非本品专属，仅作背景）</b></div>';
+  if(!rows.length)return '<div class="row"><span>可能存在风险</span><b>此品未单独采到差评原文；请看下方品类主题分布并点开商品页核对</b></div>';
+  let h='<div class="row"><span>可能存在风险</span><b>'+rows.length+' 条原文（已按文本去重，保留原语言）</b></div>';
+  rows.forEach(x=>{
+    const meta=[];
+    if(x.e.rating!==null&&x.e.rating!==undefined)meta.push(x.e.rating+' 星');
+    if(x.e.date)meta.push(hEsc(x.e.date));
+    if(x.e.url)meta.push('<a href="'+hEsc(x.e.url)+'" target="_blank" rel="noopener">原文 →</a>');
+    h+='<div class="painEv"><div class="painEvTh">'+x.themes.map(hEsc).join(' · ')+(x.themes.length>1?'（多标签，同一条原文归入多主题）':'')+'</div>'+
+       '<div class="painEvTxt">“'+hEsc(x.text)+'”</div>'+
+       '<div class="painEvMeta">'+meta.join(' · ')+'</div></div>';
+  });
   return h;
 }
 function blueCardHtml(r,i){

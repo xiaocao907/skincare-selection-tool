@@ -41,18 +41,18 @@
 <p class="mut">生成日期：2026-12-02　|　适用对象：接手继续开发的电脑 / 需要理解看板口径的业务与技术人员　|　本文所有数字均来自本地已落盘文件与线上页面实测，未核实的内容明确标注</p>
 
 <div class="card hero">
-  <b>一句话结论：</b>这是一个把「卖家精灵估算数据 + Amazon 页面证据 + 差评原文」整理成可核对相对排序的静态选品看板；对外版本 1.3，线上分享码 <code>CMNEES6IX4</code>，数据是 2026-12-01 全量刷新版（8 类 160 款）。<b>线上与本地源码不一致</b>：本地有 4 组已改但未发布的改动，本文会逐处标清。
+  <b>一句话结论：</b>这是一个把「卖家精灵估算数据 + Amazon 页面证据 + 差评原文」整理成可核对相对排序的静态选品看板；对外版本 1.4（2026-12-02 发布），线上分享码 <code>CMNEES6IX4</code>，数据是 2026-12-01 全量刷新版（8 类 160 款）。<b>线上与本地口径已一致</b>：1.3 期间的 4 组改动已随 1.4 全部上线，1.3 作为上一版回退点保留。
   <div style="margin-top:10px">
-    <div class="kv"><b>线上源码</b><span><code>publish/index.html</code> SHA256 <code>01975264…</code>，与线上页面逐字节一致</span></div>
-    <div class="kv"><b>本地源码</b><span><code>overseas-selection-1.3.html</code> SHA256 <code>151ea2c9…</code>（含未发布改动）</span></div>
+    <div class="kv"><b>线上源码</b><span><code>publish/index.html</code> SHA256 <code>ff080c23…</code>（1.4），与线上页面逐字节一致；上一版 <code>publish/index-1.3.html</code> 为 <code>01975264…</code></span></div>
+    <div class="kv"><b>本地源码</b><span><code>overseas-selection-1.4.html</code> SHA256 <code>b7d4fd84…</code>（当前）；上一版 <code>overseas-selection-1.3.html</code> 为 <code>151ea2c9…</code></span></div>
     <div class="kv"><b>数据密文</b><span><code>data/_blob_all_formal_20261201.b64</code> SHA256 <code>5e04b211…</code>，线上内嵌同一份</span></div>
-    <div class="kv"><b>测试</b><span>从 <code>E:\QY</code> 根目录跑 9 套，合计 1028 项 / 0 失败（1.3 为 307 项；2026-12-02 蓝海差评合并＋注释修正后重跑）</span></div>
+    <div class="kv"><b>测试</b><span>从 <code>E:\QY</code> 根目录跑 9 套，合计 1028 项 / 0 失败（1.4 为 307 项；2026-12-02 升版后重跑）</span></div>
   </div>
 </div>
 
 <div class="card toc">
   <b>目录</b><br>
-  <a href="#s1">1 网站定位</a><a href="#s2">2 功能模块</a><a href="#s3">3 数据来源与采集</a><a href="#s4">4 分析判断逻辑</a><a href="#s5">5 数字速查</a><a href="#s6">6 事实/推断/未知</a><a href="#s7">7 线上与本地差异</a><a href="#s8">8 风险与待办</a><a href="#s9">9 文件索引</a>
+  <a href="#s1">1 网站定位</a><a href="#s2">2 功能模块</a><a href="#s3">3 数据来源与采集</a><a href="#s4">4 分析判断逻辑</a><a href="#s5">5 数字速查</a><a href="#s6">6 事实/推断/未知</a><a href="#s7">7 版本与发布状态</a><a href="#s8">8 风险与待办</a><a href="#s9">9 文件索引</a>
 </div>
 
 <h2 id="s1">1 网站定位与使用者</h2>
@@ -81,7 +81,7 @@
   <li>分母固定为<b>本表过滤后样本</b>，显示：样本量 N、Top3 品牌份额、<b>评论壁垒（评论中位）</b>、趋势数据不足数、价格覆盖、主图覆盖、体检提示。</li>
   <li>评论壁垒分层：≥10,000 条→「评论壁垒高，新品需先解决评价积累」；1,000–10,000→「中等壁垒」；&lt;1,000→「评论壁垒低，但需核对销量是否真实起量」。</li>
   <li>体检提示：样本&lt;20 提示分位稳定性有限；Top3 份额≥80% 提示头部集中；趋势数据不足&gt;30% 提示分位不可靠；主图/价格缺失如实提示。</li>
-  <li><b>只体检、不推荐</b>，不参与任何榜单筛选。<span class="tag t-old">本地改动</span> 线上仍是「卖家集中度（自营）」；本地已换为评论壁垒，未发布。</li>
+  <li><b>只体检、不推荐</b>，不参与任何榜单筛选。<span class="tag t-fact">1.4 已上线</span> 自营占比已换为评论壁垒（评论中位），线上本地一致。</li>
 </ul>
 
 <h3>2.3 蓝海潜力品（内嵌，跟随类目切换）</h3>
@@ -93,9 +93,9 @@
 
 <h3>2.4 热卖标杆（内嵌，跟随类目切换）</h3>
 <ul>
-  <li>5 条硬门槛全过才入榜，最多 5 款、可为 0。卡片注明「月销为卖家精灵估算（误差未知）；市场标杆，供对标；非适合切入」。</li>
-  <li>「为什么入选」逐条对照 5 条门槛，显示实际门槛值。</li>
-  <li>「看依据」里的差评板块：<span class="tag t-old">本地改动</span> 线上逐条列原文并各挂「原文 →」按钮；本地已改为<b>同名主题合并、只显示一条、去掉逐条按钮</b>，指向下方「差评原文摘录」按商品筛选核对。未发布。</li>
+  <li>4 条硬门槛全过才入榜，全库总览每个入榜类目取 1 款、可为 0；点开类目可看全部入榜品。卡片注明「月销为卖家精灵估算（误差未知）；市场标杆，供对标；非适合切入」。</li>
+  <li>「为什么入选」逐条对照 4 条门槛，显示实际门槛值。</li>
+  <li>「看依据」里的差评板块：<span class="tag t-fact">1.4 已上线</span><b>同名主题合并、只显示一条、去掉逐条按钮</b>，指向下方「差评原文摘录」按商品筛选核对；英文/西语原文完整保留，不翻译不截断。</li>
 </ul>
 
 <h3>2.5 竞品表与筛选</h3>
@@ -167,10 +167,10 @@
   <li>上架 ≤90 天（唯一保留的绝对线，用户指定不变）</li>
   <li>评论数 ≤ 本类中位</li>
   <li>月销量 ≥ 本类中位</li>
-  <li>有起量证据：月度趋势「起量」（近 3 月均值÷前 3 月均值 ≥1.3）<b>或</b>「新品」标签（无历史基期，<b>不等于已验证增长</b>）<b>或</b>增长率 ≥20%（且增长值存在）；<span class="tag t-old">本地未发布</span>新版承认新品标签</li>
+  <li>有起量证据：月度趋势「起量」（近 3 月均值÷前 3 月均值 ≥1.3）<b>或</b>「新品」标签（无历史基期，<b>不等于已验证增长</b>）<b>或</b>增长率 ≥20%（且增长值存在）；<span class="tag t-fact">1.4 已上线</span>承认新品标签</li>
   <li>趋势非下滑</li>
 </ol>
-<p><b>关键防误读：</b>「新品」标签只代表历史匹配不足 6 个月，<b>不等于已验证增长</b>。<span class="tag t-fact">线上</span>旧口径不把它当起量证据，与「≤90 天新品」互斥，导致全库 0 款；<span class="tag t-old">本地未发布</span>修正为承认新品标签，评论 ≤本类中位、月销 ≥本类中位、趋势非下滑三条仍不放宽，<b>当前全库 3 款通过</b>（均为脱毛贴新品）。任一关键字段缺失即淘汰，不按中性分凑数，须点开链接核对真实销量与趋势。</p>
+<p><b>关键防误读：</b>「新品」标签只代表历史匹配不足 6 个月，<b>不等于已验证增长</b>。<span class="tag t-old">1.3 旧口径</span>不把它当起量证据，与「≤90 天新品」互斥，导致全库 0 款；<span class="tag t-fact">1.4 已上线</span>修正为承认新品标签，评论 ≤本类中位、月销 ≥本类中位、趋势非下滑三条仍不放宽，<b>当前全库 3 款通过</b>（均为脱毛贴新品）。任一关键字段缺失即淘汰，不按中性分凑数，须点开链接核对真实销量与趋势。</p>
 
 <h3>4.3 热卖 4 条硬门槛（全部满足才入榜）</h3>
 <ol>
@@ -179,7 +179,7 @@
   <li>增长率有值且 ≥0</li>
   <li>二级类目排名 ≤ 本类 P25</li>
 </ol>
-<p><span class="tag t-fact">线上</span>另有「月销 ≥1 万」绝对线，用于防止小市场相对靠前、绝对月销仅几千的商品被误称爆款；<span class="tag t-old">本地未发布</span><b>已删除该绝对线</b>——分档后各类目绝对线均低于本类 P75，实测有无该线入榜同为 23 款，它已不起门槛作用。四条真实门槛全部保留、不放宽；全库总览按<b>每个入榜类目取 1 款</b>展示，点开类目可看全部入榜品。定位是市场标杆，<b>热卖 ≠ 适合切入</b>；小类目品绝对体量仍可能很小，务必看数字核对。</p>
+<p><span class="tag t-old">1.3 旧口径</span>另有「月销 ≥1 万」绝对线，用于防止小市场相对靠前、绝对月销仅几千的商品被误称爆款；<span class="tag t-fact">1.4 已上线</span><b>已删除该绝对线</b>——分档后各类目绝对线均低于本类 P75，实测有无该线入榜同为 23 款，它已不起门槛作用。四条真实门槛全部保留、不放宽；全库总览按<b>每个入榜类目取 1 款</b>展示，点开类目可看全部入榜品。定位是市场标杆，<b>热卖 ≠ 适合切入</b>；小类目品绝对体量仍可能很小，务必看数字核对。</p>
 
 <h3>4.4 其他计算口径</h3>
 <ul>
@@ -215,7 +215,7 @@
 <div class="card">
 <h3><span class="tag t-fact">已核实</span></h3>
 <ul>
-  <li>线上源码哈希 <code>01975264…</code>，线上页面与 <code>publish/index.html</code> 逐字节一致（2026-12-02 下载比对）。</li>
+  <li>线上源码哈希 <code>ff080c23…</code>（1.4），线上页面与 <code>publish/index.html</code> 逐字节一致（2026-12-02 发布后核验）；上一版 1.3 为 <code>01975264…</code>。</li>
   <li>内嵌密文 12-01 版 <code>5e04b211…</code>，解密后 8 类 160 款、精华液 grow 46 / rev 52、差评 878 条 / 9 ASIN。</li>
   <li>云端 <code>app_data</code> 的 <code>dataset</code> 为空（version 0、blob 长 0），前端走内嵌密文（2026-12-02 复查）。</li>
   <li>九套测试 1028 项 / 0 失败（2026-12-02 蓝海差评合并＋注释修正后重跑；1.3 为 307 项）。</li>
@@ -238,18 +238,18 @@
 </ul>
 </div>
 
-<h2 id="s7">7 线上与本地差异（务必区分）</h2>
+<h2 id="s7">7 版本与发布状态（1.4 已上线）</h2>
 <div class="card">
-<p>本地 <code>E:\QY</code> 比线上多 4 组改动，均未发布、未推 GitHub；<code>publish/index.html</code> 仍是线上那版：</p>
+<p>1.3 期间的 4 组改动已随 <b>1.4 于 2026-12-02 全部上线</b>，<code>publish/index.html</code> 已是 1.4，线上与本地口径一致；此前差异与回退点留档如下：</p>
 <table>
 <tr><th>改动组</th><th>内容</th><th>影响</th><th>回退点</th></tr>
-<tr><td>热卖看依据差评汇总</td><td>同名主题合并、去掉逐条原文按钮</td><td>仅展示，不改数</td><td><code>data/backup-1.3-before-painmerge-20261201/</code></td></tr>
-<tr><td>体检卡评论壁垒</td><td>自营占比 → 评论壁垒（评论中位），同步汇总表</td><td>仅展示，门槛零改</td><td><code>data/backup-1.3-before-revmoat-20261201/</code></td></tr>
-<tr><td>门槛修正（蓝海＋热卖）</td><td>蓝海承认新品标签作起量证据；热卖删「月销 ≥1 万」绝对线，全库按每个入榜类目取 1 款</td><td><b>改口径</b>，蓝海 0→3、热卖 18→23</td><td><code>data/backup-1.3-before-gate-fix-20261202/</code></td></tr>
+<tr><td>热卖看依据差评汇总</td><td>同名主题合并、去掉逐条原文按钮</td><td>仅展示，不改数；<b>已随 1.4 发布</b></td><td><code>data/backup-1.3-before-painmerge-20261201/</code></td></tr>
+<tr><td>体检卡评论壁垒</td><td>自营占比 → 评论壁垒（评论中位），同步汇总表</td><td>仅展示，门槛零改；<b>已随 1.4 发布</b></td><td><code>data/backup-1.3-before-revmoat-20261201/</code></td></tr>
+<tr><td>门槛修正（蓝海＋热卖）</td><td>蓝海承认新品标签作起量证据；热卖删「月销 ≥1 万」绝对线，全库按每个入榜类目取 1 款</td><td><b>改口径</b>，蓝海 0→3、热卖 18→23；<b>已随 1.4 发布</b></td><td><code>data/backup-1.3-before-gate-fix-20261202/</code></td></tr>
 <tr><td>数据刷新相关</td><td>12-01 全量数据 + 日期同步 + 精华液 grow/rev</td><td><b>已发布</b>，线上已是新版</td><td><code>*.bak-before-date-20261201</code> 等</td></tr>
 </table>
-<div class="good"><b>文案已同步（2026-12-02）：</b>静态「数据说明」的热卖门槛已改为「P75＋趋势＋增长＋P25，删除原 1 万绝对线」，与 <code>hotGateText()</code> 一致；评分覆盖按 12-01 正式数据改为 8 类 160/160（身体乳、鼻贴、脱毛贴均 15/15），<code>tool-guide-1.3.html</code> 同步修正。<b>这两处只改展示文字，不改数据、不改门槛。</b></div>
-<p class="small">另：GitHub 仓库 HEAD 仍为 <code>24c2356</code>，12-01 的数据改动与 4 组本地改动都未同步。</p>
+<div class="good"><b>文案已同步（2026-12-02）：</b>静态「数据说明」的热卖门槛已改为「P75＋趋势＋增长＋P25，删除原 1 万绝对线」，与 <code>hotGateText()</code> 一致；评分覆盖按 12-01 正式数据改为 8 类 160/160（身体乳、鼻贴、脱毛贴均 15/15），<code>tool-guide-1.4.html</code>（当前）与 <code>tool-guide-1.3.html</code>（上一版）均已同步修正。<b>这两处只改展示文字，不改数据、不改门槛。</b></div>
+<p class="small">GitHub 仓库 <code>xiaocao907/skincare-selection-tool</code>（已公开）已同步 1.4 全套（含本说明书）：按《版本保留规则》只保留 1.4 + 1.3 两版，1.1/1.2 及 v16 遗留文件已清理。提交后 HEAD 会随每次同步前移，以远端实际值为准。</p>
 </div>
 
 <h2 id="s8">8 风险与待办</h2>
@@ -259,8 +259,8 @@
 <span class="small"><b>触发信号：</b>有人在后台点「确认写入云端」且云端 dataset 首次有值。<b>影响：</b>前端优先读云端，朋友看到的数据会变成后台那份，可能与 12-01 内嵌版不一致，且无自动回滚。<b>应对：</b>写入前备份现有密文；写入后立刻解密云端 blob 核对 8 类 160 款与整理日；非必要不写入。</span>
 </div>
 <div class="warn">
-<b>风险 2：本地 4 组改动若误发布，会改变榜单口径（文案已同步，门槛差异仍在）。</b><br>
-<span class="small"><b>触发信号：</b>直接把本地源码塞进 <code>publish/</code> 或用旧生成器重建入口。<b>影响：</b>蓝海由 0 变 3、热卖由 18 变 23；门槛变化本身需业务确认，不能当作纯文案更新发布。<b>应对：</b>发布前先确认是否发布新门槛；若要发，文案已同步、重跑 9 套测试、用 <code>data/generate_secure_app_allrefresh.py</code> 重建入口并核对分享码；若不要发，用线上备份 <code>data/index.html.bak-before-20261201-local-publish</code>。</span>
+<b>风险 2：回退到 1.3 或用旧生成器重建，会退回旧榜单口径。</b><br>
+<span class="small"><b>触发信号：</b>误用 <code>publish/index-1.3.html</code> 覆盖入口，或用 <code>generate_secure_app_1.3.py</code> 等旧生成器重建。<b>影响：</b>退回旧口径（蓝海 0、热卖 18、旧文案），与当前 1.4 不一致。<b>应对：</b>当前用 <code>data/generate_secure_app_1.4.py</code> 重建，发布前重跑测试并核对分享码 <code>CMNEES6IX4</code>；回退点 <code>publish/index-1.3.html</code>（01975264…）与 <code>data/index.html.bak-before-1.4-publish-20261202</code>。</span>
 </div>
 <div class="warn">
 <b>风险 3：估算值被当成真实销量做下单决策。</b><br>
@@ -269,11 +269,11 @@
 <div class="good">
 <b>待办（按优先级）：</b>
 <ol>
-<li>决定本地 4 组改动是否发布；文案已同步（2026-12-02），发布时重跑测试、用正确生成器重建入口、核对分享码。</li>
-<li>把 12-01 数据与源码同步到 GitHub（当前 HEAD <code>24c2356</code>）。</li>
-<li><b>已修正（2026-12-02）：</b><code>README-1.3.md</code> 与 <code>1.3-更新说明.md</code> 测试数改为 1028/307（上一轮先改到 1023/302，本轮蓝海差评合并加 5 条断言后再更新），<code>README.md</code> 文件树改为 1.3、测试表改为 9 套 1028 项；评分覆盖与缩略图边界描述同步。</li>
+<li><b>已完成（2026-12-02）：</b>4 组改动已随 1.4 发布上线，线上与本地口径一致；分享码未变。</li>
+<li><b>已完成（2026-12-02）：</b>12-01 数据、1.4 源码与本说明书已同步 GitHub；仓库按版本保留规则只留 1.4 + 1.3，远端 HEAD 以实际提交为准。</li>
+<li><b>已修正（2026-12-02）：</b>测试数字按实测统一为 1028/307；<code>README.md</code> 文件树与测试表改为 1.4 + 1.3 两版，已同步远端（README SHA <code>b4d3c05…</code>）。原文曾先改到 1023/302，后随蓝海差评合并加 5 条断言再更新。</li>
 <li><b>已修正（2026-12-02）：</b>蓝海卡片 <code>bluePainText</code> 不再硬截断原文，改为与热卖同口径（按文本去重、同名主题合并、显示条数、指向下方原文摘录）；源码第 437 行注释同步为「承认新品为起量证据」。仅展示与注释，不改数据、不改门槛；新增 5 条测试断言。</li>
-<li>若需要差评补全，先解决八爪鱼「只抓差评」能力，否则 10% 差评率下成本效益不达标。</li>
+<li>若需要差评补全，先解决八爪鱼「只抓差评」能力，否则 10% 差评率下成本效益不达标（当前 74 款无差评样本；精华液 9 款上架天数缺失需重导上游表）。</li>
 </ol>
 </div>
 </div>
@@ -282,16 +282,16 @@
 <div class="card">
 <table>
 <tr><th>用途</th><th>路径</th></tr>
-<tr><td>线上发布入口</td><td><code>E:\QY\publish\index.html</code>（哈希 <code>01975264…</code>）</td></tr>
-<tr><td>本地源码</td><td><code>E:\QY\overseas-selection-1.3.html</code>（哈希 <code>151ea2c9…</code>）</td></tr>
+<tr><td>线上发布入口</td><td><code>E:\QY\publish\index.html</code>（1.4，哈希 <code>ff080c23…</code>）；上一版 <code>publish\index-1.3.html</code>（<code>01975264…</code>）</td></tr>
+<tr><td>本地源码</td><td><code>E:\QY\overseas-selection-1.4.html</code>（哈希 <code>b7d4fd84…</code>）；上一版 <code>overseas-selection-1.3.html</code>（<code>151ea2c9…</code>）</td></tr>
 <tr><td>正式数据明文 / 密文</td><td><code>data\all_formal_20261201.json</code> / <code>data\_blob_all_formal_20261201.b64</code></td></tr>
-<tr><td>发布生成器（正确版本）</td><td><code>data\generate_secure_app_allrefresh.py</code>；<b>勿用旧版</b> <code>generate_secure_app_1.3.py</code>（会生成旧密文）</td></tr>
-<tr><td>测试</td><td><code>data\test_1.0/1.1/1.2/1.3.js</code>、<code>test_admin_1.1.js</code>、<code>test_import_core.js</code>、<code>test_auth_1.1.js</code>、<code>test_admin_import.js</code>、<code>test_cloud_load.js</code>（必须从 <code>E:\QY</code> 根目录跑）</td></tr>
+<tr><td>发布生成器（正确版本）</td><td><code>data\generate_secure_app_1.4.py</code>（优先读 <code>_blob_1.4.b64</code>，仓库导出也可独立重建）；<b>勿用旧版</b> <code>generate_secure_app_1.3.py</code> 等（会生成旧密文）</td></tr>
+<tr><td>测试</td><td>仓库保留 <code>data\test_1.4.js</code>、<code>test_1.3.js</code> + 5 套通用测试（<code>test_admin_1.1.js</code>、<code>test_import_core.js</code>、<code>test_auth_1.1.js</code>、<code>test_admin_import.js</code>、<code>test_cloud_load.js</code>）；本地另有 1.0/1.1/1.2 回归基准（共 9 套 1028 项）。必须从 <code>E:\QY</code> 根目录跑。</td></tr>
 <tr><td>后台 / 导入内核</td><td><code>publish\admin.html</code>、<code>data\import_core.js</code>、<code>data\admin_import_js.txt</code></td></tr>
 <tr><td>抓取骨架</td><td><code>probe\</code>（server.js、ui.html、grab.js、parse-export.js、mcp_client.py、selectors.json）</td></tr>
 <tr><td>刷新报告</td><td><code>data\全量数据刷新与发布报告-20261201.md</code>、<code>data\精华液转正式-口径与校验报告-20261201.md</code>、<code>data\bazhuayu_sample_report_20261201.md</code></td></tr>
 </table>
-<p class="small">本文由 2026-12-02 核对生成；所有哈希为 SHA256 前 8 位，完整值可在 <code>E:\QY</code> 用 <code>sha256sum</code> 复算。</p>
+<p class="small">本文由 2026-12-02 核对生成，同日 1.4 发布与 GitHub 同步后更新为最终交接版；所有哈希为 SHA256 前 8 位，完整值可在 <code>E:\QY</code> 用 <code>sha256sum</code> 复算。版本保留规则见 <code>版本保留规则.md</code>，自动清理脚本见 <code>data\cleanup_versions.py</code>。</p>
 </div>
 
 <div class="foot">跨境护肤品选品决策看板 · 功能与数据采集分析说明 · 2026-12-02 · 仅供内部接手与核对使用</div>

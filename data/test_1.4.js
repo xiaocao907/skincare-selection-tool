@@ -305,10 +305,10 @@ run("state.cat='bodylotion'; render();");
 ok('身体乳热卖实际渲染本类全部入榜品', (el('hotInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length===run("hotQualifiedAll().filter(r=>r.cat==='bodylotion').length"));
 ok('1.1 未渲染开发参考容器', !/id="devRefBody"/.test(html) && !/renderDevRef\(/.test(code));
 ok('1.1 数据键未改(源码无新键)', !/wb_selection_profit_1/.test(html));
-const g10 = fs.readFileSync(path.join(ROOT,'publish/tool-guide-1.1.html'),'utf8');
-ok('1.1 使用说明版本为1.1', /1\.1 · 使用说明/.test(g10) && !/1\.0 · 使用说明/.test(g10));
-ok('1.1 使用说明无开发参考', !/开发新品参考/.test(g10));
-ok('1.1 使用说明恢复1688', /1688 询盘/.test(g10));
+const guideCur = fs.readFileSync(path.join(ROOT,'publish/tool-guide-1.4.html'),'utf8');
+ok('1.4 使用说明版本为1.4', /1\.4 · 使用说明/.test(guideCur));
+ok('1.4 使用说明无开发参考', !/开发新品参考/.test(guideCur));
+ok('1.4 使用说明保留1688询盘说明', /1688 询盘/.test(guideCur));
 ok('1.1 发布页已生成', fs.existsSync(path.join(ROOT,'publish/index-1.4.html')));
 
 // ---- 1.1 UI 微调：对齐/按钮统一/文案清理 ----

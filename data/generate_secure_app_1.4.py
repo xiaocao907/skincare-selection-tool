@@ -1,11 +1,16 @@
 # -*- coding: utf-8 -*-
 """把 V15 看板改造成登录门禁版：数据加密内嵌，密钥存云端，登录后解密。"""
-import re, json, io
+import re, json, io, os
 from pathlib import Path
 
 ROOT = str(Path(__file__).resolve().parent.parent) + '/'
 src = open(ROOT + 'overseas-selection-1.4.html', encoding='utf-8').read()  # 含 1.4 前端改动
-blob_b64 = open(ROOT + 'data/_blob_all_formal_20261201.b64', encoding='utf-8').read().strip()
+# 仓库按版本保留规则只带 _blob_1.4.b64；本地另有 _blob_all_formal_20261201.b64（同哈希）。
+# 两者内容一致，优先读仓库版本文件名，保证从仓库导出也能独立重建发布页。
+_blob_path = ROOT + 'data/_blob_1.4.b64'
+if not os.path.exists(_blob_path):
+    _blob_path = ROOT + 'data/_blob_all_formal_20261201.b64'
+blob_b64 = open(_blob_path, encoding='utf-8').read().strip()
 
 PUBLIC_CONFIG = {
     "endpoint": "https://skincare-selection-tool.app.workbuddy.host",

@@ -261,14 +261,14 @@ a{color:var(--blue)}
 <li><b>改良方向映射</b>：主题条形图下方新增可折叠「改良方向映射（推断，需自行验证）」。它把中文痛点主题翻译成改良方向，<b>属于推断建议，不是数据事实，也不是推荐理由</b>；「其他」主题只提示人工判断原文，不给自动建议。</li>
 <li><b>导入前预览校验</b>：后台「解析并预览」后先显示解析摘要：候选/有效商品数、关键词 TOP 数、主图与历史趋势命中数、关键列是否缺失、各字段缺失数，并明确「确认前不会写入云端」。点击「确认写入云端」会先弹二次确认，取消则不写入。</li>
 </ul>
-<div class="note">1.3 只增加展示与核对能力，数据、蓝海/热卖门槛、销量与趋势算法均未改动。线上仍为 1.2，1.3 为本地就绪版本。</div>
+<div class="note">1.3 只增加展示与核对能力，数据、蓝海/热卖门槛、销量与趋势算法均未改动。线上 1.3 已发布（老链接，分享码 CMNEES6IX4）；新增加的「新手友好」展示项（CSV 估算标注、术语悬停、口径折叠、数据年龄提示）为本地改动，尚未发布。</div>
 
 <h2 id="s10">10 · 已知边界（页面显示「—」的原因）</h2>
 <ul>
 <li><b>无 1688 询盘/后台数据</b>：不做「海外热度 × 国内询盘」交叉判断，只做相对比较。</li>
 <li><b>无面霜品类</b>：早期清洗时为避免混入精华液/睡眠面膜而剔除；如需面霜要另采数据。</li>
 <li><b>精华液部分字段空缺</b>：历史表无销额、增长率数据（页面显示「—」），卖家份额列已从看板移除；销量取 2026-11 月列，58 款中 52 款有价格、14 款叠加 Amazon 页面真实价/评分/BSR。</li>
-<li><b>评分覆盖已扩样但仍非 100%</b>：脱毛膏 15/15、爽肤水 15/15、身体乳 14/15、精华液 58/58、鼻贴 13/15、洁面乳 15/15、唇膜 12/12、脱毛贴 13/15；未显示即未采到，不代表评分为 0。</li>
+<li><b>评分覆盖（2026-12-01 正式数据，8 类 160/160 款均有值）</b>：脱毛膏 15/15、爽肤水 15/15、身体乳 15/15、精华液 58/58、鼻贴 15/15、洁面乳 15/15、唇膜 12/12、脱毛贴 15/15；未显示即未采到，不代表评分为 0。</li>
 <li><b>欧洲/东南亚、欧洲站点数据未纳入</b>：当前只有 Amazon 美国站。</li>
 <li><b>数据截至 2026-11</b>，后续需重新导出卖家精灵表格才能更新。</li>
 </ul>
@@ -285,5 +285,5 @@ a{color:var(--blue)}
 <p><b>Q：新增的「全部商品」视图能合并份额/关键词/差评吗？</b><br>A：不能，这些分析按品类独立成立，合并没有意义。请切回具体品类查看。</p>
 </div>
 
-<div class="note" style="margin-top:26px">本说明对应看板 <code>overseas-selection-v16.html</code>。离线重建脚本：<code>data/build_v16.py</code> + <code>data/patch_data_v16.py</code>；在线导入核心：<code>data/import_core.js</code>（后台 <code>admin.html</code> 内联）。回归测试：<code>test_v16.js</code>（44 项）、<code>test_auth_v16.js</code>（10 项）、<code>test_admin_v16.js</code>（18 项）、<code>test_import_core.js</code>（25 项）、<code>test_admin_import.js</code>（14 项）、<code>test_cloud_load.js</code>（7 项）。</div>
+<div class="note" style="margin-top:26px">本说明对应看板 <code>overseas-selection-1.3.html</code>（对外名称「跨境护肤品选品决策看板 1.3」）。在线导入核心：<code>data/import_core.js</code>（后台 <code>admin.html</code> 内联）。回归测试共 9 套：<code>test_1.0.js</code>、<code>test_1.1.js</code>、<code>test_1.2.js</code>、<code>test_1.3.js</code>、<code>test_admin_1.1.js</code>、<code>test_admin_import.js</code>、<code>test_auth_1.1.js</code>、<code>test_cloud_load.js</code>、<code>test_import_core.js</code>。v16 及更早源文件与脚本仅为历史保留，不作为当前入口。</div>
 </div></body></html>

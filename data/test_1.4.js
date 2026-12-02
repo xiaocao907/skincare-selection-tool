@@ -3,7 +3,7 @@ const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
 const ROOT = path.dirname(__dirname);
-const html = fs.readFileSync(path.join(ROOT, 'overseas-selection-1.2.html'), 'utf8');
+const html = fs.readFileSync(path.join(ROOT, 'overseas-selection-1.4.html'), 'utf8');
 const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
 let pass = 0, fail = 0;
@@ -74,12 +74,12 @@ ok('「其他」主题口径有说明', /规则无法明确归类|关键词无�
 ok('默认视图表头 8 列', (el('headRow').innerHTML.match(/<th /g) || []).length === 8);
 ok('毛利率列已移除', !/data-k="myMargin"/.test(html) && !/我的供货毛利率/.test(el('headRow').innerHTML));
 ok('排序下拉无毛利率项', !/按我的供货毛利率/.test(html));
-ok('卖家份额已移除', !/卖家份额|id="sellers"/.test(html));
+ok('卖家份额不作为独立榜单，体检卡改展示评论壁垒', !/id="sellers"/.test(html) && /评论壁垒（评论中位）/.test(html) && !/卖家集中度（自营）/.test(html));
 ok('关键词带次/月', /次\/月/.test(html));
 ok('9 个 tab（全部商品+8品类，无独立蓝海/热卖）', el('tabs').innerHTML.split('data-c=').length - 1 === 9);
 ok('蓝海/热卖已无独立 tab', !/data-c="blue"|data-c="hot"/.test(el('tabs').innerHTML));
 ok('全部商品分组 tab 存在', /data-c="all">全部商品（分组）/.test(el('tabs').innerHTML));
-ok('1.2 标题与徽标', /跨境护肤品选品决策看板 1\.2/.test(html) && /1\.2 选品决策版/.test(html));
+ok('1.4 标题与徽标', /跨境护肤品选品决策看板 1\.4/.test(html) && /1\.4 选品决策版/.test(html));
 ok('旧手填面板已移除', !/仅手动填写 · 系统不推算/.test(html) && !/id="pfResetRow"/.test(html));
 
 // ---- 公式计算 ----
@@ -158,15 +158,16 @@ const bl = run('blueItems()');
 const pcts = run('catPct()');
 ok('蓝海门槛=90天绝对线+类目内分位', run('BLUE_GATE.maxDays')===90 && run('BLUE_GATE.minGrow')===0.2 && Object.keys(pcts).every(k=>'rev50' in pcts[k] && 'sales50' in pcts[k]));
 ok('分位用线性插值且各类目有值', Object.keys(pcts).every(k=>pcts[k].sales50>0 && pcts[k].rev50>0 && pcts[k].bsr25>0));
-ok('蓝海收紧后全库归零（宁缺毋滥，实测）', bl.length === 0, '实际 ' + bl.length);
+ok('蓝海承认新品标签后已非零（测试内联数据实测2款）', bl.length === 2, '实际 ' + bl.length);
 ok('全部命中品均上架≤90天且有值', bl.every(r=>r.days!==null&&isFinite(r.days)&&r.days<=90));
 ok('全部命中品均评论≤本类中位', bl.every(r=>r.reviews!==null&&isFinite(r.reviews)&&pcts[r.cat]&&r.reviews<=pcts[r.cat].rev50));
 ok('全部命中品均月销≥本类中位', bl.every(r=>r.sales!==null&&pcts[r.cat]&&r.sales>=pcts[r.cat].sales50));
 ok('全部命中品趋势非下滑', bl.every(r=>r.trend!=='下滑'));
-ok('全部命中品有真实起量证据(起量或增长≥20%)', bl.every(r=>r.trend==='起量'||(r.grow!==null&&isFinite(r.grow)&&r.grow>=0.2)));
-ok('新品标签不再作为起量证据', run("blueQualify({cat:'waxstrip',days:30,reviews:100,sales:5000,trend:'新品',grow:null})")===false);
-ok('负增长品被淘汰(原B0HP78BYR6 -0.03)', run("blueQualify({cat:'waxstrip',days:28,reviews:84,sales:3834,trend:'新品',grow:-0.03})")===false);
-ok('增长缺失品被淘汰(原B0HJ6MPTF4)', run("blueQualify({cat:'waxstrip',days:61,reviews:89,sales:2741,trend:'新品',grow:null})")===false);
+ok('全部命中品有起量证据(起量/新品/增长≥20%)', bl.every(r=>r.trend==='起量'||r.trend==='新品'||(r.grow!==null&&isFinite(r.grow)&&r.grow>=0.2)));
+ok('2026-12-02 新品标签计入起量证据', run("blueQualify({cat:'waxstrip',days:30,reviews:100,sales:5000,trend:'新品',grow:null})")===true);
+ok('新品仍须评论/月销达本类中位', run("blueQualify({cat:'waxstrip',days:28,reviews:9999,sales:3834,trend:'新品',grow:-0.03})")===false && run("blueQualify({cat:'waxstrip',days:61,reviews:89,sales:1,trend:'新品',grow:null})")===false);
+ok('新品趋势下滑仍淘汰', run("blueQualify({cat:'waxstrip',days:30,reviews:100,sales:5000,trend:'下滑',grow:null})")===false);
+ok('负增长非新品品被淘汰', run("blueQualify({cat:'waxstrip',days:28,reviews:84,sales:3834,trend:'稳定',grow:-0.03})")===false);
 ok('未过门槛的老品被排除(Veet 1522天)', !bl.some(r=>r.asin==='B0BG1T2DTZ'));
 ok('blueQualify正确拒绝缺失天数', run("blueQualify({cat:'waxstrip',days:null,reviews:100,sales:5000,trend:'起量',grow:0.5})")===false);
 ok('blueQualify正确拒绝高评论', run("blueQualify({cat:'waxstrip',days:30,reviews:9000,sales:5000,trend:'起量',grow:0.5})")===false);
@@ -184,33 +185,46 @@ ok('评论数解析正确(K/M)', run("blueParseReviews('10.4K')") === 10400 && r
 run("state.cat='all'; render();");
 ok('分组视图内嵌蓝海为全库汇总', (el('blueInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length === Math.min(3,bl.length));
 ok('分组视图蓝海标注全库汇总', /全库汇总/.test(el('blueInlineScope').textContent));
-ok('蓝海归零时保留A段只删B段', el('blueInlineHead').innerHTML.includes('找到 0 款') && el('blueInlineScope').textContent.includes('全库汇总') && el('blueInlineCards').innerHTML==='' && !/class=\"blueCard\"/.test(el('blueInlineCards').innerHTML));
-ok('A段口径说明保留完整', /口径＝<b>潜力新品<\/b>/.test(html) && /上架 ≤90 天/.test(html) && /标签不算增长证据/.test(html) && /0 款时只清空空状态文案/.test(code));
-ok('隐藏逻辑仍保留月度趋势口径', /月度趋势起量/.test(run('blueGateText()')) && /真实起量证据/.test(run('blueGateText()')));
-ok('静态说明点明新品不算增长证据', /"新品"标签不算增长证据/.test(html));
+ok('蓝海有品时A段与卡片同时展示', el('blueInlineHead').innerHTML.includes('找到 2 款') && el('blueInlineScope').textContent.includes('全库汇总') && (el('blueInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length===2);
+ok('A段口径说明保留完整', /口径＝<b>潜力新品<\/b>/.test(html) && /上架 ≤90 天/.test(html) && /新品标签 或 增长率/.test(html) && /0 款时只清空空状态文案/.test(code));
+ok('门槛文案含新品标签起量口径', /月度趋势起量/.test(run('blueGateText()')) && /新品标签/.test(run('blueGateText()')) && /起量证据/.test(run('blueGateText()')));
+ok('静态说明点明新品标签不等于已验证增长', /不等于已验证增长/.test(html));
 ok('卡片渲染函数仍支持有品时展示链接与依据', /href="/.test(code) && /为什么是蓝海/.test(code) && /bluePain/.test(code));
 ok('独立榜单容器已删除', !/id="blueBoard"|id="hotBoard"/.test(html) && !/function renderBlueBoard|function renderHotBoard/.test(code));
 ok('render 无独立tab视图切换', !/isBlue\?|isHot\?|renderBlueBoard\(\)|renderHotBoard\(\)/.test(code));
 ok('蓝海内嵌卡片渲染函数含看依据', /class="blueOpen" data-bd=/.test(code) && /id="bdet-/.test(code));
-ok('蓝海看依据含五维原始值与误差标注', /r\.parts\.map\(p=>/.test(code) && /卖家精灵 A- 估算，误差未知/.test(code));
+ok('蓝海看依据含五维原始值', /r\.parts\.map\(p=>/.test(code) && /关键字段/.test(code) && /数据来源/.test(code));
+ok('蓝海看依据已删重复理由与固定说明', !/为什么是蓝海<\/span>/.test(code) && !/数据说明<\/span>/.test(code));
+// 蓝海入选理由：逐条门槛对照，与 blueRejectReasons 同一套判断（当前 0 款入榜，用构造品验证逻辑）
+ok('蓝海入选理由标题措辞', /为什么入选蓝海潜力品/.test(code) && !/为什么推荐|推荐这个品/.test(code));
+ok('蓝海对照置于五维评分之前', /blueWhyHtml\(r\)\+/.test(code) && code.indexOf('blueWhyHtml(r)+')<code.indexOf('r.parts.map(p=>'));
+const blueOkItem=run('(()=>{const st=catPct().serum;return {cat:"serum",days:60,reviews:Math.floor(st.rev50),sales:Math.ceil(st.sales50)+1,grow:0.3,trend:"起量"};})()');
+const blueGateRows=run('blueWhyEvidence('+JSON.stringify(blueOkItem)+')');
+ok('蓝海逐条覆盖五条门槛', blueGateRows.length===5 && /上架天数/.test(blueGateRows[0].label) && /评论数/.test(blueGateRows[1].label) && /月销量/.test(blueGateRows[2].label) && blueGateRows[3].label==='趋势' && /起量证据/.test(blueGateRows[4].label), JSON.stringify(blueGateRows.map(x=>x.label)));
+ok('蓝海达标品每条都满足', blueGateRows.every(x=>x.pass===true), JSON.stringify(blueGateRows));
+const blueFailRows=run('blueWhyEvidence({cat:"serum",days:237,reviews:999999,sales:1,grow:-0.2,trend:"下滑"})');
+ok('蓝海不达标品如实标不满足', blueFailRows.every(x=>x.pass===false) && /不满足/.test(run('blueWhyHtml({cat:"serum",days:237,reviews:999999,sales:1,grow:-0.2,trend:"下滑"})')), JSON.stringify(blueFailRows.map(x=>x.pass)));
+ok('蓝海门槛值同源BLUE_GATE与catPct', /BLUE_GATE\.maxDays/.test(code) && /BLUE_GATE\.minGrow/.test(code) && /st\.rev50/.test(code) && /st\.sales50/.test(code));
+ok('蓝海脚注声明估算与不赚钱口径', /入选不代表一定赚钱/.test(code) && /月销为估算（误差未知），只作相对排序/.test(code));
+ok('蓝海0款清空逻辑仍保留（当前非0款）', /0 款时只清空空状态文案/.test(code) && run('blueItems().length')>0);
 ok('蓝海与热销A档并存', /上架优先级（A\/B\/C）/.test(html) && /priorityItem/.test(code));
 ok('提示估算非利润预测', /非利润预测|不代表一定赚钱/.test(el('blueInlineCards').innerHTML+html));
 ok('源码含0款只清空B段逻辑', /0 款时只清空空状态文案/.test(code) && !/wrap\.style\.display='none'/.test(code));
 
-// ---- 热卖标杆：类目内分位硬门槛 + 最多3款 + 可为0 ----
+// ---- 热卖标杆：类目内分位硬门槛 + 每类目1款 + 可为0 ----
 const hot = run('hotItems()'), hotAll = run('hotQualifiedAll()');
-ok('热卖门槛=本类P75+1万底线+本类P25排名+最多5', run('HOT_GATE.minAbsSales')===10000 && run('HOT_GATE.maxItems')===5 && !('minSales' in run('HOT_GATE')) && !('maxBsr' in run('HOT_GATE')));
-ok('热卖数量≤5（宁缺毋滥）', hot.length >= 1 && hot.length <= 5, '实际 ' + hot.length);
+ok('热卖门槛=本类P75+趋势+增长+本类P25排名（无绝对线）', run('typeof HOT_GATE')==='undefined' && !/HOT_GATE|hotAbsLine|minAbsSales|maxItems/.test(code));
+ok('绝对线函数已删除', run('typeof hotAbsLine')==='undefined');
+ok('全库热卖每入榜类目1款（内联数据7类）', hot.length === 7 && new Set(hot.map(r=>r.cat)).size === 7 && hot.length === new Set(hotAll.map(r=>r.cat)).size, '实际 ' + hot.length);
 ok('热卖按销量降序', hot.every((r,i)=>i===0||hot[i-1].sales>=r.sales));
-ok('热卖全部月销≥本类P75且≥1万', hotAll.every(r=>{const s=pcts[r.cat];return s&&r.sales>=s.sales75&&r.sales>=10000;}));
+ok('热卖全部月销≥本类P75', hotAll.every(r=>{const s=pcts[r.cat];return s&&r.sales>=s.sales75;}));
 ok('热卖全部趋势起量/稳定', hotAll.every(r=>r.trend==='起量'||r.trend==='稳定'));
 ok('热卖全部增长有值且≥0', hotAll.every(r=>r.grow!==null&&isFinite(r.grow)&&r.grow>=0));
 ok('热卖全部二级排名≤本类P25且有值', hotAll.every(r=>{const s=pcts[r.cat];return s&&r.bsrSmall!==null&&isFinite(r.bsrSmall)&&r.bsrSmall<=s.bsr25;}));
-ok('热卖覆盖多类目(市场标杆参考)', new Set(hotAll.map(r=>r.cat)).size >= 5);
-ok('绝对底线淘汰小市场低销量品', !hotAll.some(r=>r.sales<10000));
+ok('热卖全库展示覆盖全部入榜类目', new Set(hot.map(r=>r.cat)).size === new Set(hotAll.map(r=>r.cat)).size && new Set(hot.map(r=>r.cat)).size >= 7);
+ok('绝对线删除后低销小类目仅由P75判定', run(`hotQualify({cat:'lipmask',sales:1000,trend:'起量',grow:0.5,bsrSmall:5})`)===false);
 const hb="cat:'bodylotion'";
 ok('hotQualify拒绝低于本类P75', run(`hotQualify({${hb},sales:50000,trend:'起量',grow:0.5,bsrSmall:1})`)===false);
-ok('hotQualify拒绝低于1万绝对底线', run(`hotQualify({cat:'lipmask',sales:5000,trend:'起量',grow:0.5,bsrSmall:5})`)===false);
 ok('hotQualify拒绝下滑趋势', run(`hotQualify({${hb},sales:99999,trend:'下滑',grow:0.5,bsrSmall:1})`)===false);
 ok('hotQualify拒绝增长缺失', run(`hotQualify({${hb},sales:99999,trend:'起量',grow:null,bsrSmall:1})`)===false);
 ok('hotQualify拒绝负增长', run(`hotQualify({${hb},sales:99999,trend:'起量',grow:-0.1,bsrSmall:1})`)===false);
@@ -226,10 +240,20 @@ ok('热卖卡片有为什么是热卖', /为什么是热卖/.test(el('hotInlineC
 ok('热卖卡片有商品链接', /href="https/.test(el('hotInlineCards').innerHTML));
 ok('热卖卡片标注销量估算', /（估）/.test(el('hotInlineCards').innerHTML));
 ok('热卖卡片实际渲染看依据按钮', (el('hotInlineCards').innerHTML.match(/class="blueOpen" data-hd=/g)||[]).length===hot.length);
-ok('热卖卡片实际渲染看依据详情区', (el('hotInlineCards').innerHTML.match(/class="blueDetail" id="hdet-/g)||[]).length===hot.length && /卖家精灵 A-，误差未知/.test(el('hotInlineCards').innerHTML));
+ok('热卖卡片实际渲染看依据详情区', (el('hotInlineCards').innerHTML.match(/class="blueDetail" id="hdet-/g)||[]).length===hot.length && /市场标杆，供对标；非适合切入/.test(el('hotInlineCards').innerHTML));
 const hoBtn=el('ho_0'); if(hoBtn&&hoBtn.onclick){hoBtn.onclick();ok('热卖看依据点击可展开详情', el('hdet-0').classList.contains('show'));}
 ok('热卖内嵌卡片渲染函数含看依据', /class="blueOpen" data-hd=/.test(code) && /id="hdet-/.test(code));
-ok('热卖看依据含月销误差标注与准入门槛', /卖家精灵 A-，误差未知/.test(code) && /准入门槛<\/span><b>'\+hotGateText\(\)/.test(code));
+ok('热卖看依据含口径+入选理由+风险原文+来源', /口径<\/span><b>月销为卖家精灵估算（误差未知）；市场标杆，供对标；非适合切入/.test(code) && /hotWhyHtml\(r\)/.test(code) && /准入门槛<\/span>/.test(code)===false && /定位提醒<\/span>/.test(code)===false);
+// 入选理由：逐条门槛对照，与 hotQualify 同一套判断
+ok('入选理由标题为为什么入选热卖标杆', /为什么入选热卖标杆/.test(code) && !/为什么推荐|推荐这个品/.test(code));
+const hotR=run('hotItems()[0]');
+const wRows=run('hotWhyEvidence(hotItems()[0])');
+ok('入选理由逐条覆盖四条门槛', wRows.length===4 && /月销量（估）/.test(wRows[0].label) && wRows[1].label==='趋势' && /增长率/.test(wRows[2].label) && /二级类目排名/.test(wRows[3].label), JSON.stringify(wRows.map(x=>x.label)));
+ok('入榜商品每条门槛都满足', wRows.every(x=>x.pass===true), JSON.stringify(wRows));
+ok('逐条门槛值与catPct口径一致且无绝对线', /st\.sales75/.test(code) && !/HOT_GATE\.minAbsSales/.test(code) && !/hotAbsLine/.test(code) && /st\.bsr25/.test(code) && /isFinite\(r\.grow\)/.test(code));
+ok('理由展示实测值vs门槛值', /vs '/.test(code) && /x\.pass\?'满足':'不满足'/.test(code) && /whyPass':'whyFail/.test(code));
+ok('理由脚注声明估算与不入替入口径', /入选不等于适合切入/.test(code) && /月销为估算（误差未知），只作相对排序/.test(code));
+ok('入选理由已插入看依据详情区', /hotWhyHtml\(r\)\+/.test(code) && /hotWhyHtml\(r\)\+/.test(el('hotInlineCards').innerHTML)===false);
 ok('热卖明确热卖≠适合切入', /热卖 ≠ 适合切入/.test(el('hotInlineCards').innerHTML+el('hotInline').innerHTML+html));
 ok('热卖0款时保留A段删B段', /hotInlineCards/.test(code) && /0 款时只清空空状态文案/.test(code) && !/暂无符合热卖标杆硬门槛/.test(code));
 
@@ -237,30 +261,30 @@ ok('热卖0款时保留A段删B段', /hotInlineCards/.test(code) && /0 款时只
 ok('顶部全局卡片已移除', !/id="blueHome"|id="hotHome"/.test(html));
 ok('内嵌板块位于judge之后、竞品与销量之前', html.indexOf('id="insightSections"')>html.indexOf('id="judge"') && html.indexOf('id="insightSections"')<html.indexOf('<h3>竞品与销量'));
 run("state.cat='waxstrip'; render();");
-ok('切到脱毛贴:蓝海归零保留A段删B段(原2款因无增长证据被淘汰)', el('blueInlineHead').innerHTML.includes('找到 0 款') && el('blueInlineCards').innerHTML==='' && !/class=\"blueCard\"/.test(el('blueInlineCards').innerHTML));
+ok('切到脱毛贴:蓝海2款均有值且为本类新品', el('blueInlineHead').innerHTML.includes('找到 2 款') && (el('blueInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length===2 && /当前类目/.test(el('blueInlineScope').textContent));
 ok('切到脱毛贴:蓝海标注当前类目', /当前类目 · 脱毛贴/.test(el('blueInlineScope').textContent));
-ok('切到脱毛贴:热卖保留A段删B段', el('hotInlineHead').innerHTML.includes('0 款') && el('hotInlineCards').innerHTML==='');
+ok('切到脱毛贴:分档后本类热卖正常展示', /款/.test(el('hotInlineHead').innerHTML) && (el('hotInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length===run("hotQualifiedAll().filter(r=>r.cat==='waxstrip').length"));
 ok('隐藏后无筛选结果文案占版面', !/这是筛选结果，不是数据缺失/.test(el('hotInlineCards').innerHTML));
 run("state.cat='bodylotion'; render();");
-ok('切到身体乳:热卖最多5款且均为本类目', (el('hotInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length===Math.min(5,run("hotQualifiedAll().filter(r=>r.cat==='bodylotion').length")) && !/爽肤水|洁面乳|唇膜/.test(el('hotInlineCards').innerHTML));
+ok('切到身体乳:热卖显示全部本类目入榜品', (el('hotInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length===run("hotQualifiedAll().filter(r=>r.cat==='bodylotion').length") && !/爽肤水|洁面乳|唇膜/.test(el('hotInlineCards').innerHTML));
 ok('切到身体乳:蓝海保留A段删B段', /蓝海潜力品/.test(el('blueInlineHead').innerHTML) && el('blueInlineCards').innerHTML==='');
 run("state.cat='cleanser'; render();");
 ok('切到洁面乳:热卖按分位展示本类目品', (el('hotInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length===hotAll.filter(r=>r.cat==='cleanser').length && /洁面乳/.test(el('hotInlineCards').innerHTML));
 run("state.cat='all'; render();");
 ok('分组视图保留全库汇总(内嵌板块常显)', /全库汇总/.test(el('hotInlineScope').textContent) && /全库汇总/.test(el('blueInlineScope').textContent));
-ok('分组视图内嵌热卖取全库前5', (el('hotInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length===Math.min(5,run('hotQualifiedAll().length')));
+ok('分组视图内嵌热卖每入榜类目1款', (el('hotInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length===run('hotItems().length'));
 ok('无独立tab后不再有隐藏内嵌逻辑', !/wrap\.style\.display=rec/.test(code));
 
 // ---- 类目内分位口径专项（本次改动核心） ----
 ok('分位门槛文案统一函数存在', typeof run('blueGateText')==='function' && typeof run('hotGateText')==='function');
 ok('蓝海文案声明绝对90天不变', /上架 ≤90 天（绝对线，不变）|上架 ≤'+BLUE_GATE.maxDays+' 天（绝对线/.test(run('blueGateText()')) && /≤90 天/.test(html));
-ok('热卖文案声明P75与1万底线与P25', /P75/.test(run('hotGateText()')) && /1万|10,000/.test(run('hotGateText()')) && /P25/.test(run('hotGateText()')));
+ok('热卖文案声明P75与P25且说明绝对线已删', /P75/.test(run('hotGateText()')) && /P25/.test(run('hotGateText()')) && /删除原月销绝对线/.test(run('hotGateText()')));
 ok('大小类目月销中位确实不同(分位必要性)', pcts['bodylotion'].sales50 > pcts['waxstrip'].sales50 * 10 && pcts['bodylotion'].rev50 > pcts['lipmask'].rev50 * 10);
 ok('热卖小类目绝对销量提示已展示', /小类目入选品的绝对月销可能只有几千/.test(el('blueInlineCards').innerHTML+el('hotInlineCards').innerHTML+html));
 ok('蓝海理由函数标注本类中位', /本类中位/.test(run("blueWhy({cat:'waxstrip',days:30,reviews:100,sales:5000,trend:'起量',grow:0.5,kw:2})")));
 ok('蓝海理由函数用月度起量措辞(非新品)', /月度趋势起量/.test(run("blueWhy({cat:'waxstrip',days:30,reviews:100,sales:5000,trend:'起量',grow:0.5,kw:2})")));
 ok('热卖理由标注本类P75/P25', /本类 P75/.test(run('hotItems()[0].why')) && /本类 P25/.test(run('hotItems()[0].why')));
-ok('脱毛贴与精华液热卖为空(宁缺毋滥)', ['waxstrip','serum'].every(k=>hotAll.filter(r=>r.cat===k).length===0));
+ok('分档后脱毛贴热卖入榜、精华液仍为空', hotAll.filter(r=>r.cat==='waxstrip').length>0 && hotAll.filter(r=>r.cat==='serum').length===0);
 ok('打分基准按类目归一(源码含本类中位归一口径)', /本类中位/.test(code) && /st\.sales50/.test(code) && /st\.rev50/.test(code));
 
 // ---- 核心原则落地 ----
@@ -272,20 +296,20 @@ ok('核心原则写入项目记忆', fs.existsSync(path.join(ROOT,'.workbuddy/me
 
 // ---- 1.0 版本专项：删板块 + 恢复1688 + 热卖5款 + 版本号 ----
 ok('1.1 无开发参考板块', !/devRef|devTrendDist|开发新品参考/.test(html));
-ok('1.2 源文件版本为1.2', /<title>跨境护肤品选品决策看板 1\.2<\/title>/.test(html) && /1\.2 选品决策版/.test(html));
+ok('1.4 源文件版本为1.4', /<title>跨境护肤品选品决策看板 1\.4<\/title>/.test(html) && /1\.4 选品决策版/.test(html));
 ok('1.1 源码无V16/1.0标识', !/V16/.test(html) && !/1\\.0 选品决策版/.test(html));
 ok('1.1 恢复1688表述', /1688 询盘数据未纳入/.test(html));
 ok('1.1 蓝海/热卖0款只删B段保留A段', /0 款时只清空空状态文案/.test(code) && !/暂无同时满足全部硬门槛的蓝海产品/.test(html) && !/暂无符合热卖标杆硬门槛/.test(html) && /口径＝<b>潜力新品<\/b>/.test(html) && /口径＝<b>市场标杆<\/b>/.test(html));
-ok('1.1 热卖上限=5', run('HOT_GATE.maxItems')===5);
+ok('热卖无全局上限（每类目1款）', !/maxItems/.test(code) && run('hotItems().length')===new Set(run('hotQualifiedAll()').map(r=>r.cat)).size);
 run("state.cat='bodylotion'; render();");
-ok('1.1 身体乳热卖最多5款实际渲染', (el('hotInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length===Math.min(5,run("hotQualifiedAll().filter(r=>r.cat==='bodylotion').length")));
+ok('身体乳热卖实际渲染本类全部入榜品', (el('hotInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length===run("hotQualifiedAll().filter(r=>r.cat==='bodylotion').length"));
 ok('1.1 未渲染开发参考容器', !/id="devRefBody"/.test(html) && !/renderDevRef\(/.test(code));
 ok('1.1 数据键未改(源码无新键)', !/wb_selection_profit_1/.test(html));
 const g10 = fs.readFileSync(path.join(ROOT,'publish/tool-guide-1.1.html'),'utf8');
 ok('1.1 使用说明版本为1.1', /1\.1 · 使用说明/.test(g10) && !/1\.0 · 使用说明/.test(g10));
 ok('1.1 使用说明无开发参考', !/开发新品参考/.test(g10));
 ok('1.1 使用说明恢复1688', /1688 询盘/.test(g10));
-ok('1.1 发布页已生成', fs.existsSync(path.join(ROOT,'publish/index-1.2.html')));
+ok('1.1 发布页已生成', fs.existsSync(path.join(ROOT,'publish/index-1.4.html')));
 
 // ---- 1.1 UI 微调：对齐/按钮统一/文案清理 ----
 ok('二级类目排名数字居中', /<td class="num numcol">'\+\(x\.bsrSmall/.test(code));
@@ -310,7 +334,7 @@ ok('趋势标签与迷你图垂直居中', /\.tag\{display:inline-block;vertical
 ok('商品列保持左对齐', /<th data-k="title">商品<\/th>/.test(code) && /<span class="pname">/.test(code));
 
 // ---- 当前账号显示登录手机号（账号模块在发布页 index-1.1.html，非源码）----
-const pubHtml = fs.readFileSync(path.join(ROOT,'publish/index-1.2.html'),'utf8');
+const pubHtml = fs.readFileSync(path.join(ROOT,'publish/index-1.4.html'),'utf8');
 const pubCode = pubHtml.match(/<script>([\s\S]*?)<\/script>/)[1];
 ok('手机号取数含 raw 兜底', /raw\.phone_number\|\|raw\.phone/.test(pubCode));
 ok('手机号取数含 getUser 权威兜底', /async function acctFetchPhone/.test(pubCode) && /cloud\.auth\.getUser\(\)/.test(pubCode));
@@ -350,20 +374,23 @@ try{
   } catch (err) { ok('profiles 兜底运行时测试', false, String(err)); }
 
 
-  // ===== 1.2 缩略图专项 =====
-  const src12 = fs.readFileSync(path.join(ROOT, 'overseas-selection-1.2.html'), 'utf8');
-  const pub12 = fs.readFileSync(path.join(ROOT, 'publish/index-1.2.html'), 'utf8');
-  const blob12 = fs.readFileSync(path.join(ROOT, 'data/_blob_1.2.b64'), 'utf8').trim();
-  ok('1.2 看板版本号正确', src12.includes('<title>跨境护肤品选品决策看板 1.2</title>'));
-  ok('1.2 发布页版本号正确', pub12.includes('<title>跨境护肤品选品决策看板 1.2</title>'));
-  ok('发布页密文与 1.2 专用底稿一致', pub12.includes("const __CIPHER__ = '" + blob12 + "'"));
+  // ===== 1.4 缩略图专项（承袭 1.3）=====
+  const src12 = fs.readFileSync(path.join(ROOT, 'overseas-selection-1.4.html'), 'utf8');
+  const pub12 = fs.readFileSync(path.join(ROOT, 'publish/index-1.4.html'), 'utf8');
+  // 2026-12-01 全量数据刷新后，发布页密文改用正式数据集；若存在则用新密文，
+  // 否则回退到 1.4 底稿（保持历史版本测试可跑）。
+  const NEW_BLOB = path.join(ROOT, 'data/_blob_all_formal_20261201.b64');
+  const blob12 = fs.readFileSync(fs.existsSync(NEW_BLOB) ? NEW_BLOB : path.join(ROOT, 'data/_blob_1.4.b64'), 'utf8').trim();
+  ok('1.4 看板版本号正确', src12.includes('<title>跨境护肤品选品决策看板 1.4</title>'));
+  ok('1.4 发布页版本号正确', pub12.includes('<title>跨境护肤品选品决策看板 1.4</title>'));
+  ok('发布页密文与正式数据集一致', pub12.includes("const __CIPHER__ = '" + blob12 + "'"));
   ok('发布页无明文 DATA', !pub12.includes('const DATA = {"depilatory"'));
   ok('竞品表有悬停浮层 UI', src12.includes('class="imgHover"') && src12.includes('thumbPop'));
   ok('无图时浮提示而非破图/假图', src12.includes('该品暂无主图') && !src12.includes('placeholder.jpg'));
   ok('浮层只作用于竞品表行', (src12.match(/class="imgHover"/g) || []).length === 1);
 
   const dm = src12.match(/const DATA = (\{[\s\S]*?\});\s*const ORDER/m);
-  ok('1.2 源码含 DATA 块', !!dm);
+  ok('1.4 源码含 DATA 块', !!dm);
   if (dm) {
     const D12 = JSON.parse(dm[1]);
     let withImg = 0, total = 0, badUrl = 0, serumImg = 0;
@@ -428,9 +455,9 @@ try{
   const strip = JSON.parse(JSON.stringify(P0));
   strip.ORDER.forEach(k => ['items', 'words'].forEach(b => (strip.DATA[k][b] || []).forEach(r => { delete r.img; delete r.source; delete r.asOf; })));
   ok('P0 数据：除新增字段外与线上基准逐字段一致', JSON.stringify(strip) === JSON.stringify(BASE));
-  ok('F-05 页头数据日期容器与如实文案', html.includes('id="dataAsOf"') && html.includes('采集日期未逐条记录'));
+  ok('F-05 页头数据日期容器与如实文案', html.includes('id="dataAsOf"') && html.includes('销量/趋势为 MCP 同口径刷新'));
   ok('F-03 门槛样本量 N 与小样本提示', html.includes('id="gateN"') && html.includes('id="gateWarning"') && html.includes('小样本，分位稳定性有限'));
-  ok('F-04 算法估算说明覆盖销量/销额/排名/搜索量', (html.match(/卖家精灵算法估算（A-）/g) || []).length === 7 && (html.match(/class="aMark"/g) || []).length === 1);
+  ok('F-04 算法估算说明覆盖销量/销额/排名/搜索量', (html.match(/卖家精灵算法估算（A-）/g) || []).length === 6 && (html.match(/class="aMark"/g) || []).length === 0);
   ok('F-02 字段缺失显式化与淘汰统计', typeof ctx.blueFieldTags === 'function' && html.includes('blueStat') && html.includes('关键数据缺失淘汰'));
   ok('F-06 未入榜样本视图存在且只展示不推荐', html.includes('id="blueRejectBox"') && html.includes('仅展示不推荐'));
   ok('F-01 看依据展示来源与日期', html.includes('数据来源') && html.includes('srcText(') && html.includes('w.asOf'));
@@ -452,12 +479,24 @@ try{
   ok('差评原文按文本去重（11 条示例→5 条唯一）', painDup.length === 5, painDup.length);
   ok('同一条原文合并多标签主题', painDup.some(x => x.themes.length > 1));
   ok('卡片摘要全中文且含证据条数', /差评切入点：/.test(painSum) && /本品采到 5 条差评原文/.test(painSum) && !/[A-Za-z]{4,}/.test(painSum), painSum);
-  ok('看依据保留完整原文不截断', painDet.includes(run('hEsc(hotPainEvidence({cat:"bodylotion",asin:"B07BRDVQ4B"})[0].text)')) && !/slice\(0,40\)/.test(run('hotPainText.toString()')), painDet.slice(0, 150));
-  ok('看依据含主题/评分/原文链接且不再重复摘要', /class="painEv"/.test(painDet) && painDet.includes('原文 →') && !painDet.includes('差评切入点：'));
+  ok('看依据不再展示英文原文正文', !painDet.includes(run('hEsc(hotPainEvidence({cat:"bodylotion",asin:"B07BRDVQ4B"})[0].text)')) && !/painEvTxt/.test(painDet), painDet.slice(0, 150));
+  ok('看依据按同名主题合并、无逐条原文按钮', /class="painEv"/.test(painDet) && !painDet.includes('原文 →') && !painDet.includes('差评切入点：') && /同名主题合并/.test(painDet));
+  ok('同名主题只列一次', (()=>{const n=[...painDet.matchAll(/class="painEvTh">([^<]+)</g)].map(m=>m[1]);return n.length>0&&new Set(n).size===n.length;})());
   ok('看依据含多标签说明', /多标签/.test(painDet));
+  ok('看依据指向下方差评原文摘录核对', /差评原文摘录/.test(painDet) && /按商品筛选/.test(painDet));
   ok('卡片正文与看依据不再同句重复', /hotPainDetailHtml\(r\)/.test(code) && !/<span>差评切入点<\/span><b>'\+hotPainText/.test(code));
   ok('未采到原文时如实提示并指向品类主题', /此品未单独采到差评原文/.test(run('hotPainText({cat:"bodylotion",asin:"B08KT2Z93D"})')));
   ok('原文含特殊字符时安全转义', /&amp;|&quot;|&#39;/.test(run('hEsc(\'a&b"c\\\'d\')')));
+  ok('热卖看依据差评板块标签改为可能存在风险', /<span>可能存在风险<\/span>/.test(painDet) && /条差评原文（已按文本去重），同名主题合并/.test(painDet));
+
+  // 蓝海卡片差评：与热卖同一口径——按文本去重、主题合并、不硬截断原文、指向下方摘录
+  const bluePainSum = run('bluePainText({cat:"bodylotion",asin:"B07BRDVQ4B"})');
+  const bluePainNone = run('bluePainText({cat:"bodylotion",asin:"B08KT2Z93D"})');
+  ok('蓝海卡片摘要按文本去重并给条数', /差评切入点：/.test(bluePainSum) && /本品采到 5 条差评原文/.test(bluePainSum), bluePainSum);
+  ok('蓝海卡片摘要全中文、无硬截断原文', !/[A-Za-z]{4,}/.test(bluePainSum) && !/…/.test(bluePainSum) && !/slice\(0,40\)/.test(run('bluePainText.toString()')), bluePainSum);
+  ok('蓝海卡片摘要同名主题合并且指向下方摘录', /、/.test(bluePainSum) && /差评原文摘录/.test(bluePainSum) && /按商品筛选/.test(bluePainSum), bluePainSum);
+  ok('蓝海卡未采到原文时如实提示', /此品未单独采到差评原文/.test(bluePainNone), bluePainNone);
+  ok('源码注释已承认新品为起量证据', /承认「新品」标签为起量证据/.test(code) && !/新品.*不等于在增长，不作为起量证据/.test(code));
 
   // 类目体检卡：类目层判断，先看样本/集中度/字段覆盖，再看单品
   ok('类目体检板块存在且位于蓝海之前', html.indexOf('id="catCheck"') > 0 && html.indexOf('id="catCheck"') < html.indexOf('id="blueInline"') && html.includes('id="catCheckBody"'));
@@ -467,21 +506,27 @@ try{
   ok('体检卡显示样本量', /样本量/.test(cc) && /15 款/.test(cc) && /小样本/.test(cc));
   ok('体检卡显示品牌集中度与头部品牌', /Top3 品牌份额/.test(cc) && /87\.7%/.test(cc) && /Nair/.test(cc));
   ok('体检卡显示字段覆盖', /字段覆盖/.test(cc) && /价 15/.test(cc));
+  ok('体检卡显示评论壁垒（评论中位）', /评论壁垒（评论中位）/.test(cc) && /3,600 条/.test(cc));
+  ok('中位 1000–10000 提示中等壁垒', /中等壁垒，核对头部评论数与新品节奏/.test(cc));
+  run("state.cat='serum'; render();");
+  const cseller = el('catCheckBody').innerHTML;
+  ok('精华液评论壁垒按中位 6368 显示不脑补', /评论壁垒（评论中位）/.test(cseller) && /6,368 条/.test(cseller) && /中等壁垒/.test(cseller));
   run("state.cat='waxstrip'; render();");
   const cw = el('catCheckBody').innerHTML;
   ok('趋势数据不足过半时显式提示', /趋势数据不足 8\/15/.test(cw) && /趋势分位不可靠/.test(cw));
   run("state.cat='all'; render();");
   const ca = el('catCheckBody').innerHTML;
   ok('全库视图列出 8 个类目', (ca.match(/<tr><td>/g) || []).length === 8 && /全库汇总/.test(el('catCheckScope').textContent));
-  ok('体检卡不改变任何门槛', run('HOT_GATE.maxItems') === 5 && run('BLUE_GATE.maxDays') === 90 && run('BLUE_GATE.minGrow') === 0.2);
+  ok('全库汇总表列改为评论中位且不再有自营占比', /<th>评论中位<\/th>/.test(ca) && /3,600 条/.test(ca) && !/<th>自营占比<\/th>/.test(ca));
+  ok('体检卡不改变任何门槛', !/maxItems/.test(code) && run('BLUE_GATE.maxDays') === 90 && run('BLUE_GATE.minGrow') === 0.2);
   ok('体检卡不引入利润推算', !/利润|毛利|供货价/.test(cc + cw + ca));
 
-  // —— 表头净化 + 单个排序箭头 + 统计卡还原（1.2 追加）——
+  // —— 表头净化 + 单个排序箭头 + 统计卡还原（1.3 实现，1.4 沿用）——
   run("state.cat='depilatory';state.sort='sales';state.desc=true;render();");
   const hh = el('headRow').innerHTML;
   ok('竞品表头不再出现 A- 角标', !/<span class="aMark"/.test(hh) && !/>A-</.test(hh), hh.slice(0, 160));
   ok('表头算法估算说明改为悬停 title', (hh.match(/title="卖家精灵算法估算（A-）/g) || []).length === 3);
-  ok('关键词区 A- 保留（本次不改）', code.split('>A-</span>').length - 1 === 1);
+  ok('关键词区 A- 评级角标已移除（顶部口径仍保留估算说明）', code.split('>A-</span>').length - 1 === 0 && !/class="aMark"/.test(code) && /卖家精灵算法估算（A-）/g.test(html));
   ok('默认仅当前排序列有单个箭头', (hh.match(/class="arrow"/g) || []).length === 1 && /data-k="sales"[^>]*>月销量<span class="arrow">↓<\/span>/.test(hh), hh.slice(0, 220));
   ok('箭头方向函数：降序↓升序↑且不显示其他列', run('sortArrow("sales")') === '<span class="arrow">↓</span>' && (run('state.desc=false'), run('sortArrow("sales")')) === '<span class="arrow">↑</span>' && run('sortArrow("grow")') === '', '箭头函数异常');
   el('th_grow').onclick();
@@ -491,8 +536,67 @@ try{
   ok('同一列再点箭头翻转为升序', /data-k="grow"[^>]*>增长<span class="arrow">↑<\/span>/.test(el('headRow').innerHTML));
   ok('分组视图品类列不参与排序也不带箭头', (run("state.cat='all';render();"), (el('headRow').innerHTML.match(/class="arrow"/g) || []).length === 1));
   run("state.cat='depilatory';state.sort='sales';state.desc=true;render();");
-  ok('统计卡显示近12月+趋势月份两行且字号不变', /<div class="n">近12月<\/div><div class="l">趋势月份<\/div>/.test(el('statline').innerHTML) && /\.stat \.n\{font-size:20px/.test(html) && /\.stat \.l\{color:var\(--mut\);font-size:11px/.test(html), el('statline').innerHTML.slice(0, 300));
+  ok('统计卡显示近12月+趋势月份两行', /<div class="n nTxt">近12月<\/div><div class="l">趋势月份<\/div>/.test(el('statline').innerHTML) && /\.stat \.l\{color:var\(--mut\);font-size:11px/.test(html), el('statline').innerHTML.slice(0, 300));
+  ok('近12月字号独立调小与左侧数字视觉齐平', /\.stat \.n\{font-size:20px/.test(html) && /\.stat \.nTxt\{font-size:17px;line-height:30px/.test(html) && (el('statline').innerHTML.match(/class="n nTxt"/g) || []).length === 1 && (el('statline').innerHTML.match(/class="n"/g) || []).length === 3);
   ok('表头箭头字号继承列头文字', /th \.arrow\{color:var\(--blue\);font-size:inherit/.test(html));
+
+  // —— 1.3 实现 1.4 沿用：差评按商品筛选 + 改良方向映射 ——
+  run("state.cat='depilatory';state.painAsin='';render();");
+  const painHtml=el('pain').innerHTML;
+  ok('差评面板新增 ASIN 筛选下拉', /id="painAsin"/.test(painHtml) && /按商品筛选/.test(painHtml));
+  ok('改良方向映射明确标注推断', /改良方向映射（推断，需自行验证）/.test(painHtml) && /需自行验证/.test(painHtml));
+  ok('改良映射不写成推荐理由或利润', !/推荐理由|一定赚钱|利润/.test(painHtml));
+  ok('全类目差评计数与数据一致', /74 条差评原文/.test(painHtml) && /多标签计数 105 次/.test(painHtml), painHtml.slice(0, 200));
+  run("state.painAsin='B0BG1T2DTZ';renderPain();");
+  const pOne=el('pain').innerHTML;
+  const oneNeg=run("DATA.depilatory.pain.allNegative.filter(e=>e.asin==='B0BG1T2DTZ').length");
+  ok('筛选后只显示该 ASIN 原文', pOne.indexOf('筛选后：'+oneNeg+' 条差评原文')>=0 && pOne.indexOf('全类目：')<0, pOne.slice(0, 200));
+  run("state.painAsin='B0DY2F9J8B';renderPain();");
+  ok('未覆盖商品如实提示无样本', /该品暂无差评样本/.test(el('pain').innerHTML) && /不编造/.test(el('pain').innerHTML));
+  run("state.painAsin='';render();");
+
+  // —— 1.3 实现 1.4 沿用：登录界面单个切换按钮 ——
+  const gateHtml = fs.readFileSync(path.join(ROOT, 'publish/index-1.4.html'), 'utf8');
+  ok('登录框只有单个切换按钮，无 tabLogin/tabSignup', /id="authToggle"/.test(gateHtml) && !/id="tabLogin"|id="tabSignup"/.test(gateHtml));
+  ok('切换按钮初始文案为注册引导', /还没有账号？注册账号/.test(gateHtml));
+  ok('setAuthMode 两种模式切换文案齐全', /m==='login'\?'还没有账号？注册账号':'已有账号？返回登录'/.test(gateHtml) && /m==='login'\?'登录':'注册账号'/.test(gateHtml));
+  ok('切换按钮绑定为 login/signup 互切', /authMode==='login'\?'signup':'login'/.test(gateHtml));
+  ok('提交按钮不再出现两个「登录」按钮', !/id="tabLogin"/.test(gateHtml));
+  ok('切换链接位于提交按钮下方', gateHtml.indexOf('id="authSubmit"') < gateHtml.indexOf('id="authToggle"'));
+
+  // —— 1.3 实现 1.4 沿用：竞品表窄屏滚动 + 空结果说明 ——
+  ok('竞品表套横向滚动容器', /<div class="tableScroll">\s*<table id="mainTable">/.test(html) && /\.tableScroll\{overflow-x:auto/.test(html));
+  ok('滚动容器内表格设最小宽度', /\.tableScroll table\{min-width:860px\}/.test(html));
+  run("state.cat='depilatory';state.q='不存在的词';state.trend='';renderTable();");
+  const emptyHtml=el('tbody').innerHTML;
+  ok('空结果说明列出当前筛选', /当前筛选：类目：/.test(emptyHtml) && /搜索词：不存在的词/.test(emptyHtml), emptyHtml.slice(0,200));
+  ok('空结果给出放宽建议且声明不放宽门槛', /可尝试：清除搜索词/.test(emptyHtml) && /未放宽标准凑数/.test(emptyHtml));
+  run("state.cat='waxstrip';state.q='';state.trend='起量';renderTable();");
+  const emptyTrend=el('tbody').innerHTML;
+  ok('趋势筛选空结果给对应建议', /趋势：起量/.test(emptyTrend) && /把趋势切回「全部趋势」/.test(emptyTrend));
+  run("state.cat='depilatory';state.trend='';state.q='';renderTable();");
+
+  // —— 新手友好 7 项（本地改动，未发布）——
+  // 1. CSV 估算标注
+  ok('CSV 月销量列头标注估算误差未知', /月销量（估算·误差未知）/.test(code) && /月销额（估算·误差未知）/.test(code) && /二级类目排名（估算·误差未知）/.test(code));
+  // 2. 术语悬停解释
+  ok('P75/P25 有悬停解释', (html.match(/title="同类目月销量从低到高排/g)||[]).length===2 && (html.match(/title="同类目二级类目排名从小到大排/g)||[]).length===2);
+  ok('分位有悬停解释', /title="分位＝同类目内按数值排序的相对位置/.test(html));
+  ok('AC/BS 有悬停解释', /title="Amazon&#39;s Choice，亚马逊算法推荐标识"/.test(code) && /title="Best Seller，类目畅销标识"/.test(code));
+  // 3. 首屏口径折叠
+  ok('首屏核心原则保留在摘要行', /<summary><b>核心原则：数据真实 · 实事求是 · 不弄虚作假 · 宁缺毋滥。/.test(html));
+  ok('首屏口径折叠且原文不删', /<details class="notice noticeFold">/.test(html) && /class="noticeBody"/.test(html) && /不倒推任何盈利数字/.test(html) && /只作相对排序/.test(html));
+  ok('折叠区有展开提示', /展开看口径与边界/.test(html));
+  // 4.（客户版简介已按用户要求移除，不留残留断言）
+  ok('客户版简介已移除', !/clientBriefText|clientBriefHtml|bindBriefCopy|客户版简介/.test(code+html));
+  // 5. 数据年龄提示
+  ok('数据年龄按整理日计算且标注下单前核对', /距整理日 '\+days\+' 天，下单前请核对最新行情/.test(code) && /整理于 '\+ORG/.test(code) && /销量\/趋势为 MCP 同口径刷新/.test(html));
+  // 6. 文档口径修正
+  const guide=fs.readFileSync(path.join(ROOT,'tool-guide-1.4.html'),'utf8');
+  const readme13=fs.readFileSync(path.join(ROOT,'README-1.4.md'),'utf8');
+  ok('指南不再写线上仍为 1.2 / v16 入口', !/线上仍为 1.2/.test(guide) && !/overseas-selection-v16\.html/.test(guide) && /overseas-selection-1\.4\.html/.test(guide));
+  ok('指南指向 1.4 测试集', /test_1\.4\.js/.test(guide) && !/test_v16\.js/.test(guide));
+  ok('README-1.4 标注线上已发布且保留上一版回退', !/线上仍是 1.2/.test(readme13) && /1\.4 已发布/.test(readme13) && /回退点/.test(readme13));
 
   console.log('\nTOTAL', pass, 'pass /', fail, 'fail');
   process.exit(fail ? 1 : 0);

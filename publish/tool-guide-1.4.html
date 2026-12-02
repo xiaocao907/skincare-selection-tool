@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>跨境护肤品选品决策看板 1.2 · 使用说明</title>
+<title>跨境护肤品选品决策看板 1.4 · 使用说明</title>
 <style>
 :root{--bg:#f4f6f9;--panel:#ffffff;--panel2:#f0f3f8;--line:#dfe4ec;--txt:#1f2733;--mut:#57606e;--dim:#8b95a5;--red:#d92d20;--green:#087443;--amber:#a15c00;--blue:#1f5fd6;--purple:#6d28d9}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -34,8 +34,8 @@ td{padding:8px 10px;border-bottom:1px solid rgba(95,105,120,.16);color:#374151;v
 a{color:var(--blue)}
 </style></head><body><div class="wrap">
 <header>
-  <h1>跨境护肤品选品决策看板 1.2 · 使用说明</h1>
-  <div class="sub">面向护肤品工厂（现货 + OEM）· 用于 1688 跨境流量专区的选品判断 · 数据日期见看板页头说明 · 本说明对应 overseas-selection-1.2.html</div>
+  <h1>跨境护肤品选品决策看板 1.4 · 使用说明</h1>
+  <div class="sub">面向护肤品工厂（现货 + OEM）· 用于 1688 跨境流量专区的选品判断 · 数据日期见看板页头说明 · 本说明对应 overseas-selection-1.4.html</div>
   <div class="toc">
     <a href="#s0">0 登录与邀请码</a><a href="#s1">1 工具定位</a><a href="#s2">2 数据可信度</a><a href="#s3">3 界面导览</a><a href="#s4">4 标准流程</a><a href="#s5">5 字段词典</a><a href="#s6">6 上架优先级</a><a href="#s7">7 全部商品视图</a><a href="#s8">8 导出</a><a href="#s8b">8.5 数据更新</a><a href="#s9new">9 品类数据导入</a><a href="#s97">9.7 数据可信度核对</a><a href="#s10">10 已知边界</a><a href="#s11">11 常见问题</a>
   </div>
@@ -212,8 +212,8 @@ a{color:var(--blue)}
 <b>Q：新品类没有历史数据怎么办？</b><br>A：跳过历史表即可，趋势显示为「历史未匹配」，后续补做历史导出再用「更新现有品类」刷新。</p>
 </div>
 
-<h3 id="s96">9.6 商品主图与缩略图展示（1.2 已实现 · 精华液待补）</h3>
-<div class="note"><b>功能状态：1.2 已实现。</b>竞品与销量表「查看商品」链接悬停时，在按钮旁浮出该商品在 Amazon 上的首张主图；无主图时浮「该品暂无主图」。不放占位图、不编造 URL，也不遮挡原链接点击。范围<b>仅限竞品表</b>（含「全部商品（分组）」视图），蓝海/热卖卡片与其他板块不加。</div>
+<h3 id="s96">9.6 商品主图与缩略图展示（1.2 已实现，1.3/1.4 沿用 · 精华液待补）</h3>
+<div class="note"><b>功能状态：1.2 已实现，1.3/1.4 沿用。</b>竞品与销量表「查看商品」链接悬停时，在按钮旁浮出该商品在 Amazon 上的首张主图；无主图时浮「该品暂无主图」。不放占位图、不编造 URL，也不遮挡原链接点击。范围<b>仅限竞品表</b>（含「全部商品（分组）」视图），蓝海/热卖卡片与其他板块不加。</div>
 <p><b>当前真实覆盖</b>：脱毛膏 15/15、去黑头鼻贴 15/15、身体乳 15/15、脱毛贴 15/15、洁面乳 15/15、爽肤水 15/15、唇膜 12/12，共 <b>102 / 160 款</b>有真实主图 URL，来源为当前综合数据 Excel 的「商品主图」列，均为 Amazon CDN 链接。<b>面部精华液 58 款暂无主图</b>——该表为历史格式、无此列；按 9.6.1 导出后走 9.6.3 补入即可自动显示。</p>
 
 <h3>9.6.1 导出商品主图数据（精华液及新类目）</h3>
@@ -231,7 +231,7 @@ a{color:var(--blue)}
 <li><b>导入内核</b>：<code>data/import_core.js</code> 已含可选第 ④ 份主图表解析（<code>parseImages</code>，带 Amazon CDN 白名单）；后台上传界面新增第 ④ 槽与预览「主图」列。</li>
 <li><b>看板渲染</b>：竞品表「查看商品」按钮加悬停浮层；有图显示首图缩略图，无图浮「该品暂无主图」。</li>
 <li><b>加密与同步</b>：主图字段随数据集一起做 AES-256-GCM 加密写入云端，与其他用户共享；数据键 <code>wb_selection_profit_v15</code> 不变。</li>
-<li><b>测试</b>：<code>data/test_1.2.js</code> 锁定「有图显示、无图提示、只影响竞品表、销量口径不变、URL 白名单」；8 套测试全部通过。</li>
+<li><b>测试</b>：<code>data/test_1.4.js</code> 锁定「有图显示、无图提示、只影响竞品表、销量口径不变、URL 白名单」；8 套测试全部通过。</li>
 </ol>
 
 <h3>9.6.3 后续导入新类目的固定流程</h3>
@@ -255,12 +255,20 @@ a{color:var(--blue)}
 <div class="note">口径不变说明：上述功能只增加「为什么没入榜」的透明度，没有放宽蓝海/热卖门槛、没有为凑数放宽标准。蓝海 0 款仍是真实筛选结果。</div>
 <p><b>热卖标杆的「差评切入点」怎么读</b>：卡片上写的是<b>中文痛点主题 + 本品采到的唯一原文条数</b>（已按原文文本去重，多标签合并）。点开「看依据」可见逐条英文/西语原评全文、星级、日期与原文链接——不翻译、不改写、不截断。同一句被归入多个主题时会标注「多标签」，不能当成多条证据；没有采到原文的商品会如实写明，改用本品类主题分布参考。</p>
 
+<h3 id="s98">9.8 1.3 新增 1.4 沿用：差评筛选、改良方向与导入预览</h3>
+<ul>
+<li><b>差评按商品筛选</b>：差评痛点证据板块新增「按商品筛选」下拉。选中某个 ASIN 后，主题计数与原文摘录都只统计该商品；下拉里带「（无差评样本）」的商品，点开后如实提示「该品暂无差评样本」，不编造评论。筛选后分母为该 ASIN 的差评，不是全类目。</li>
+<li><b>改良方向映射</b>：主题条形图下方新增可折叠「改良方向映射（推断，需自行验证）」。它把中文痛点主题翻译成改良方向，<b>属于推断建议，不是数据事实，也不是推荐理由</b>；「其他」主题只提示人工判断原文，不给自动建议。</li>
+<li><b>导入前预览校验</b>：后台「解析并预览」后先显示解析摘要：候选/有效商品数、关键词 TOP 数、主图与历史趋势命中数、关键列是否缺失、各字段缺失数，并明确「确认前不会写入云端」。点击「确认写入云端」会先弹二次确认，取消则不写入。</li>
+</ul>
+<div class="note">1.4 沿用 1.3 的展示与核对能力，数据、蓝海/热卖门槛、销量与趋势算法均未改动。线上 1.4 已发布（老链接，分享码 CMNEES6IX4）；新增加的「新手友好」展示项（CSV 估算标注、术语悬停、口径折叠、数据年龄提示）为本地改动，尚未发布。</div>
+
 <h2 id="s10">10 · 已知边界（页面显示「—」的原因）</h2>
 <ul>
 <li><b>无 1688 询盘/后台数据</b>：不做「海外热度 × 国内询盘」交叉判断，只做相对比较。</li>
 <li><b>无面霜品类</b>：早期清洗时为避免混入精华液/睡眠面膜而剔除；如需面霜要另采数据。</li>
 <li><b>精华液部分字段空缺</b>：历史表无销额、增长率数据（页面显示「—」），卖家份额列已从看板移除；销量取 2026-11 月列，58 款中 52 款有价格、14 款叠加 Amazon 页面真实价/评分/BSR。</li>
-<li><b>评分覆盖已扩样但仍非 100%</b>：脱毛膏 15/15、爽肤水 15/15、身体乳 14/15、精华液 58/58、鼻贴 13/15、洁面乳 15/15、唇膜 12/12、脱毛贴 13/15；未显示即未采到，不代表评分为 0。</li>
+<li><b>评分覆盖（2026-12-01 正式数据，8 类 160/160 款均有值）</b>：脱毛膏 15/15、爽肤水 15/15、身体乳 15/15、精华液 58/58、鼻贴 15/15、洁面乳 15/15、唇膜 12/12、脱毛贴 15/15；未显示即未采到，不代表评分为 0。</li>
 <li><b>欧洲/东南亚、欧洲站点数据未纳入</b>：当前只有 Amazon 美国站。</li>
 <li><b>数据截至 2026-11</b>，后续需重新导出卖家精灵表格才能更新。</li>
 </ul>
@@ -277,5 +285,5 @@ a{color:var(--blue)}
 <p><b>Q：新增的「全部商品」视图能合并份额/关键词/差评吗？</b><br>A：不能，这些分析按品类独立成立，合并没有意义。请切回具体品类查看。</p>
 </div>
 
-<div class="note" style="margin-top:26px">本说明对应看板 <code>overseas-selection-v16.html</code>。离线重建脚本：<code>data/build_v16.py</code> + <code>data/patch_data_v16.py</code>；在线导入核心：<code>data/import_core.js</code>（后台 <code>admin.html</code> 内联）。回归测试：<code>test_v16.js</code>（44 项）、<code>test_auth_v16.js</code>（10 项）、<code>test_admin_v16.js</code>（18 项）、<code>test_import_core.js</code>（25 项）、<code>test_admin_import.js</code>（14 项）、<code>test_cloud_load.js</code>（7 项）。</div>
+<div class="note" style="margin-top:26px">本说明对应看板 <code>overseas-selection-1.4.html</code>（对外名称「跨境护肤品选品决策看板 1.4」）。在线导入核心：<code>data/import_core.js</code>（后台 <code>admin.html</code> 内联）。回归测试共 9 套：<code>test_1.0.js</code>、<code>test_1.1.js</code>、<code>test_1.2.js</code>、<code>test_1.4.js</code>、<code>test_admin_1.1.js</code>、<code>test_admin_import.js</code>、<code>test_auth_1.1.js</code>、<code>test_cloud_load.js</code>、<code>test_import_core.js</code>。v16 及更早源文件与脚本仅为历史保留，不作为当前入口。</div>
 </div></body></html>

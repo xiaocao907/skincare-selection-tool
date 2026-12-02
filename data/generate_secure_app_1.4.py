@@ -4,8 +4,8 @@ import re, json, io
 from pathlib import Path
 
 ROOT = str(Path(__file__).resolve().parent.parent) + '/'
-src = open(ROOT + 'overseas-selection-1.1.html', encoding='utf-8').read()
-blob_b64 = open(ROOT + 'data/_blob.b64', encoding='utf-8').read().strip()
+src = open(ROOT + 'overseas-selection-1.4.html', encoding='utf-8').read()  # 含 1.4 前端改动
+blob_b64 = open(ROOT + 'data/_blob_all_formal_20261201.b64', encoding='utf-8').read().strip()
 
 PUBLIC_CONFIG = {
     "endpoint": "https://skincare-selection-tool.app.workbuddy.host",
@@ -44,9 +44,8 @@ login_css = """
 .authbox .linkbtn{background:transparent;color:#1f5fd6;padding:6px;margin-top:8px;font-weight:400}
 .authbox .msg{font-size:12px;margin-top:10px;min-height:16px;color:#d92d20}
 .authbox .msg.ok{color:#087443}
-.authbox .tabs{display:flex;gap:8px;margin-bottom:4px}
-.authbox .tabs button{margin:0;background:#f0f3f8;color:#57606e;padding:8px;font-size:13px}
-.authbox .tabs button.on{background:#1f5fd6;color:#fff}
+.authbox .switchmode{display:block;width:100%;text-align:center;margin:10px 0 4px;background:transparent;color:#1f5fd6;padding:6px;font-size:12.5px;font-weight:400}
+.authbox .switchmode:hover{text-decoration:underline}
 .authbox .code-row{display:flex;gap:8px}
 .authbox .code-row input{flex:1}
 .authbox .code-row button{width:auto;margin:0;white-space:nowrap;padding:0 12px;background:#eef1f5;color:#374151;font-size:12px}
@@ -95,10 +94,6 @@ auth_html = """
   <div class="authbox">
     <h1>跨境护肤品开品系统</h1>
     <div class="sub">本看板含专有选品数据，请登录后查看。<br>注册需邀请码，注册时请设置密码。</div>
-    <div class="tabs">
-      <button id="tabLogin" class="on" type="button">登录</button>
-      <button id="tabSignup" type="button">注册（需邀请码）</button>
-    </div>
     <label>手机号</label>
     <input id="authPhone" type="tel" inputmode="numeric" pattern="[0-9]*" placeholder="11 位手机号" maxlength="11">
 
@@ -118,7 +113,7 @@ auth_html = """
     </div>
 
     <div id="signupFields" style="display:none">
-      <label>邀请码 <button id="unlockInvite" class="linkbtn" type="button" style="display:none;font-size:11px">更换</button></label>
+      <label>邀请码</label>
       <input id="authInvite" type="text" placeholder="请输入邀请码" autocomplete="off">
       <label>验证码</label>
       <div class="code-row">
@@ -130,6 +125,7 @@ auth_html = """
     </div>
 
     <button id="authSubmit" type="button">登录</button>
+    <button id="authToggle" class="switchmode" type="button">还没有账号？注册账号</button>
     <button id="authLogout" class="linkbtn" type="button" style="display:none">退出登录</button>
     <div class="msg" id="authMsg"></div>
   </div>
@@ -177,12 +173,11 @@ function authMsg(t,ok){const e=document.getElementById('authMsg');if(e){e.textCo
 function showGate(show){const g=document.getElementById('authGate');const r=document.getElementById('appRoot');const c=document.getElementById('authChecking');if(g)g.className=show?'':'hidden';if(r){r.className=show?'blurred':'';r.style.display='';}if(c)c.className='hidden';}
 function setAuthMode(m){
   authMode=m;
-  const tl=document.getElementById('tabLogin'),ts=document.getElementById('tabSignup'),lf=document.getElementById('loginFields'),sf=document.getElementById('signupFields'),su=document.getElementById('authSubmit');
-  if(tl)tl.className=m==='login'?'on':'';
-  if(ts)ts.className=m==='signup'?'on':'';
+  const tg=document.getElementById('authToggle'),lf=document.getElementById('loginFields'),sf=document.getElementById('signupFields'),su=document.getElementById('authSubmit');
+  if(tg)tg.textContent=m==='login'?'还没有账号？注册账号':'已有账号？返回登录';
   if(lf)lf.style.display=m==='login'?'':'none';
   if(sf)sf.style.display=m==='signup'?'':'none';
-  if(su)su.textContent=m==='login'?'登录':'注册';
+  if(su)su.textContent=m==='login'?'登录':'注册账号';
   authMsg('');
 }
 function setLoginMethod(mm){
@@ -212,15 +207,6 @@ function applyInviteFromUrl(){
   if(el){
     el.value=code;el.readOnly=true;
     el.style.background='#f4f6f9';el.style.color='#57606e';
-  }
-  const un=document.getElementById('unlockInvite');
-  if(un){
-    un.style.display='';
-    un.onclick=()=>{
-      if(el){el.readOnly=false;el.style.background='';el.style.color='';el.value='';try{el.focus();}catch(_){}}
-      un.style.display='none';
-      authMsg('请手动输入邀请码');
-    };
   }
   window.__inviteFromLink=code;
   authMsg('已通过分享链接自动填入邀请码 '+code+'，请填写手机号、设置密码并获取短信验证码完成注册',true);
@@ -267,7 +253,7 @@ async function loadDataAndRender(){
   try{
     const {data:ds,error:de}=await cloud.database.from('app_data').select('payload').eq('key','dataset').single();
     if(!de&&ds&&ds.payload&&ds.payload.blob){
-      try{payload=await decryptData(keyHex,ds.payload.blob);usedCloud=true;window.__dsVersion=ds.payload.version||0;window.__dsUpdated=ds.payload.updated_at||'';}catch(_){}
+      try{payload=await decryptData(keyHex,ds.payload.blob);usedCloud=true;window.__dsVersion=ds.payload.version||0;window.__dsUpdated=ds.payload.updated_at||'';window.__dsSources=(ds.payload.sources)||null;window.__dsAsOf=ds.payload.asOf||'';}catch(_){}
     }
   }catch(_){}
   if(!payload)payload=await decryptData(keyHex);
@@ -385,9 +371,8 @@ async function logout(){
 }
 
 function bindAuth(){
-  const t1=document.getElementById('tabLogin'),t2=document.getElementById('tabSignup');
-  if(t1)t1.onclick=()=>setAuthMode('login');
-  if(t2)t2.onclick=()=>setAuthMode('signup');
+  const tg=document.getElementById('authToggle');
+  if(tg)tg.onclick=()=>setAuthMode(authMode==='login'?'signup':'login');
   const sw=document.getElementById('switchLoginMethod');if(sw)sw.onclick=()=>setLoginMethod(loginMethod==='password'?'otp':'password');
   const sc=document.getElementById('sendCode');if(sc)sc.onclick=sendCode;
   const ss=document.getElementById('sendSignupCode');if(ss)ss.onclick=sendCode;
@@ -533,8 +518,8 @@ pos = src2.rfind(old_init)
 assert pos > 0, '未找到初始化调用'
 src2 = src2[:pos] + "bootstrap();" + src2[pos+len(old_init):]
 
-open(ROOT + 'publish/index-1.1.html', 'w', encoding='utf-8').write(src2)
-print('生成 publish/index-1.1.html 成功')
+open(ROOT + 'publish/index-1.4.html', 'w', encoding='utf-8').write(src2)
+print('生成 publish/index-1.4.html 成功')
 print('大小', len(src2), '字符')
 print('明文 DATA 残留:', 'const DATA = {"depilatory"' in src2)
 print('密文常量存在:', '__CIPHER__' in src2)

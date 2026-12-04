@@ -24,6 +24,10 @@ data/rebuild_output.txt
 GitHub仓库文件检阅清单.md
 v16版本审核报告.md
 
+# 将军与参谋之间的沟通文档（私有，不上传 GitHub）
+协作模式-将军与参谋.md
+交接清单模板.md
+
 # 本地备份与临时预览（不进仓库）
 *.bak-*
 data/_preview_*.html

@@ -7,7 +7,7 @@
 **当前版本**：1.6（线上，2026-12-04 发布）　|　**基线版本**：1.5　|　更早版本：仓库按《版本保留规则》清理，本地保留作回归基准
 
 - **看板（分享链接）**：https://skincare-selection-tool.app.workbuddy.host/?sharecode=CMNEES6IX4
-- **后台入口**：https://skincare-selection-tool.app.workbuddy.host/admin.html?sharecode=CMNEES6IX4（须管理员账号）
+- 后台管理入口不对外公开，仅管理员掌握（须管理员账号登录）。
 
 ---
 
@@ -65,7 +65,7 @@
 
 ---
 
-## 五、版本更新说明（1.4 → 1.5）
+## 五、版本更新说明（1.5 → 1.6）
 
 1.4 把 1.3 期间的本地改动一次性上线，数据仍是 12-01 全量刷新版，未新增商品/评论数据。
 

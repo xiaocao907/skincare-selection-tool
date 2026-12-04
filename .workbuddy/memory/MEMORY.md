@@ -14,8 +14,9 @@
 ## 发布约定
 
 - **用户 2026-12-04 明确要求：以后每次更新都自动发布到线上，无需每次再问确认。** 发布前必须完成全量回归测试 + 密文三层结构校验 + 密文页运行时渲染验证；验证全过即直接发布并线上核验，不再等用户拍板。（花钱的采集动作仍需先问）
-- 当前源文件 `overseas-selection-1.5.html` → 注入密文生成 `publish/index-1.5.html` → 同步 `publish/index.html`；1.4.3 为回退点。
-- 分享码 `CMNEES6IX4` 不变。发布后必须 14 套 2588 项回归全过 + 线上密文 roundtrip 核验（旧「九套 1019 项」口径已失效）。
+- 当前源文件 `overseas-selection-1.6.html` → 注入密文生成 `publish/index-1.6.html` → 同步 `publish/index.html`；1.5 为回退点。1.6 新增候选清单（收藏≠入榜，非入榜品不可生成会议材料）与机会风险四象限，数据/门槛未改。
+- 分享码 `CMNEES6IX4` 不变。发布后必须 15 套 2930 项回归全过 + 线上密文 roundtrip 核验（旧「九套 1019 项」「14 套 2588 项」口径均已失效）。
+- **版本号文案替换禁全局 sed**：推荐页等文件里 `1.5` 也出现在数据数值（`bsr25:11.5`、`grow:1.5`）和第三方库（`line:1.55`），全局替换会毁数据。只精确替换版本号文案/路径，改完用 `diff` 确认改动行数极小。
 - **GitHub 推送通道应急（2026-12-04）**：git push 经代理可能 502 / TLS 握手失败（github.com 超时但 api.github.com 可达）。可用 `git credential fill` 取凭据 + GitHub REST API 写入；git 会做 CRLF→LF 规范化，API 需上传 LF 版本才能与本地 blob 一致；PATCH ref 必须用完整 SHA。API 生成的 commit hash 与 git 原生不同，只要 tree/blob 一致即可，网络恢复后 `git pull --rebase` 会自动对齐。
 - **密文 blob 必须封装 `{DATA, ORDER, LABEL}` 三层**，页面 `loadDataAndRender()` 读 `payload.DATA`。只塞 DATA 会导致动态内容全空（2026-12-04 踩坑）。发布前除了 roundtrip 比对 DATA 内容，还必须校验 payload 外层结构 + 用 `probe/verify_cipher_render.js` 跑密文页运行时渲染。
 - 改数据后同步更新所有 `asOf`、`PACK_DATE`、`ORG` 及页面硬编码日期，避免残留旧日期。

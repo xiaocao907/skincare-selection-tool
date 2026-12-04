@@ -631,13 +631,13 @@ try{
   // 8. 1.5 推荐页数据包与看板真实入榜一致（防数据倒退）
   try {
     const rp = JSON.parse(fs.readFileSync(path.join(ROOT,'data/recommend_payload.json'),'utf8'));
-    ok('推荐页数据包基于 286 款正式数据', rp.allIndex.length === 286 && rp.packDate === '2026-12-03');
+    ok('推荐页数据包基于 286 款正式数据', rp.allIndex.length === 286 && rp.packDate === '2026-12-04');
     const bSet = vm.runInContext('blueItems().map(x=>x.cat+"/"+x.asin).sort().join(",")', ctx);
     const hSet = vm.runInContext('hotItems().map(x=>x.cat+"/"+x.asin).sort().join(",")', ctx);
     ok('推荐页蓝海与看板逐条一致', bSet === rp.blue.map(x=>x.cat+'/'+x.asin).sort().join(','));
     ok('推荐页热卖与看板逐条一致', hSet === rp.hot.map(x=>x.cat+'/'+x.asin).sort().join(','));
     const recHtml = fs.readFileSync(path.join(ROOT,'recommend-1.5.html'),'utf8');
-    ok('推荐页内嵌 286 款数据包（自包含）', recHtml.includes('window.RECOMMEND_PAYLOAD =') && recHtml.includes('"packDate":"2026-12-03"'));
+    ok('推荐页内嵌 286 款数据包（自包含）', recHtml.includes('window.RECOMMEND_PAYLOAD =') && recHtml.includes('"packDate":"2026-12-04"'));
     ok('推荐页无外部脚本依赖（分享码门禁下必须自包含）', !/<script[^>]+src=/.test(recHtml));
   } catch(e) { ok('推荐页数据包一致性检查可运行', false, e.message); }
 

@@ -85,8 +85,12 @@ ok('旧手填面板已移除', !/仅手动填写 · 系统不推算/.test(html) 
 // ---- 1.5 新增：会议材料生成入口 ----
 ok('卡片内生成会议材料按钮（热卖+蓝海两处）', (html.match(/data-recasin="'\+r\.asin\+'"/g) || []).length === 2);
 ok('按钮点击带 ASIN 跳转推荐页', (html.match(/recommend-1\.6\.html\?asin='\+encodeURIComponent\(b\.dataset\.recasin\)/g) || []).length === 3);
-ok('页头兜底入口按钮存在', /id="recEntry">会议材料生成 →<\/button>/.test(html) && /window\.location\.href='recommend-1\.6\.html'/.test(html));
+ok('页头会议材料入口已移除（卡片入口保留）', !/recEntry/.test(html) && !/window\.location\.href='recommend-1\.6\.html'/.test(html));
 ok('推荐页存在且用 286 款数据包', fs.existsSync(path.join(ROOT,'recommend-1.6.html')) && fs.existsSync(path.join(ROOT,'data/recommend_payload.js')));
+// ---- 1.6 布局：长表内部滚动（补 3 项） ----
+ok('竞品表容器纵向滚动且表头吸顶', /\.tableScroll\{overflow-x:auto;overflow-y:auto;max-height:520px/.test(html) && /\.tableScroll th\{position:sticky;top:0/.test(html));
+ok('品牌/关键词/差评均为滚动容器', /id="brands"[\s\S]{0,80}class="foldbody scrollBox|class="foldbody scrollBox tall" id="brands"/.test(html) && /class="foldbody scrollBox" id="keywords"/.test(html) && /class="foldbody scrollBox" id="pain"/.test(html));
+ok('展开全部按钮与切换函数存在', (html.match(/class="expandBtn" data-expand=/g)||[]).length >= 4 && /const on=c\.classList\.toggle\('expanded'\)/.test(html));
 
 // ---- 公式计算 ----
 const order = run('ORDER'), data = run('DATA');
@@ -266,7 +270,7 @@ ok('热卖0款时保留A段删B段', /hotInlineCards/.test(code) && /0 款时只
 
 // ---- 内嵌板块：位置与类目联动 ----
 ok('顶部全局卡片已移除', !/id="blueHome"|id="hotHome"/.test(html));
-ok('内嵌板块位于judge之后、竞品与销量之前', html.indexOf('id="insightSections"')>html.indexOf('id="judge"') && html.indexOf('id="insightSections"')<html.indexOf('<h3>竞品与销量'));
+ok('内嵌板块位于judge之后、竞品与销量之前', html.indexOf('id="insightSections"')>html.indexOf('id="judge"') && html.indexOf('id="insightSections"')<html.indexOf('data-fold="mainTableCard">竞品与销量'));
 run("state.cat='waxstrip'; render();");
 const waxBlueN = (el('blueInlineHead').innerHTML.match(/找到 (\d+) 款/)||[])[1];
 ok('切到脱毛贴:蓝海均有值且为本类新品', !!waxBlueN && (el('blueInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length===Math.min(3,Number(waxBlueN)) && /当前类目/.test(el('blueInlineScope').textContent));
@@ -401,6 +405,17 @@ try{
   const PP = JSON.parse(Buffer.concat([DD.update(BB.slice(28)), DD.final()]).toString('utf8'));
   ok('密文 payload 含 DATA/ORDER/LABEL 三层结构', !!(PP.DATA && PP.ORDER && PP.LABEL));
   ok('密文 DATA 与正式数据一致', JSON.stringify(PP.DATA) === JSON.stringify(JSON.parse(fs.readFileSync(path.join(ROOT,'data/all_formal_20261203.json'),'utf8')).DATA));
+  ok('密文数据 asOf 全部统一为 2026-12-04', (function () {
+    let n = 0, all = true;
+    (function walk(o) {
+      if (Array.isArray(o)) o.forEach(walk);
+      else if (o && typeof o === 'object') for (const k in o) {
+        if (k === 'asOf') { n++; if (o[k] !== '2026-12-04') all = false; }
+        else walk(o[k]);
+      }
+    })(PP.DATA);
+    return n > 0 && all;
+  })());
   ok('竞品表有悬停浮层 UI', src12.includes('class="imgHover"') && src12.includes('thumbPop'));
   ok('无图时浮提示而非破图/假图', src12.includes('该品暂无主图') && !src12.includes('placeholder.jpg'));
   ok('浮层只作用于竞品表行', (src12.match(/class="imgHover"/g) || []).length === 1);
@@ -581,7 +596,7 @@ try{
   ok('切换链接位于提交按钮下方', gateHtml.indexOf('id="authSubmit"') < gateHtml.indexOf('id="authToggle"'));
 
   // —— 1.3 实现 1.4 沿用：竞品表窄屏滚动 + 空结果说明 ——
-  ok('竞品表套横向滚动容器', /<div class="tableScroll">\s*<table id="mainTable">/.test(html) && /\.tableScroll\{overflow-x:auto/.test(html));
+  ok('竞品表套横向滚动容器', /<div class="tableScroll foldbody">\s*<table id="mainTable">/.test(html) && /\.tableScroll\{overflow-x:auto/.test(html));
   ok('滚动容器内表格设最小宽度', /\.tableScroll table\{min-width:860px\}/.test(html));
   run("state.cat='depilatory';state.q='不存在的词';state.trend='';renderTable();");
   const emptyHtml=el('tbody').innerHTML;
@@ -631,19 +646,19 @@ try{
   // 8. 1.5 推荐页数据包与看板真实入榜一致（防数据倒退）
   try {
     const rp = JSON.parse(fs.readFileSync(path.join(ROOT,'data/recommend_payload.json'),'utf8'));
-    ok('推荐页数据包基于 286 款正式数据', rp.allIndex.length === 286 && rp.packDate === '2026-12-03');
+    ok('推荐页数据包基于 286 款正式数据', rp.allIndex.length === 286 && rp.packDate === '2026-12-04');
     const bSet = vm.runInContext('blueItems().map(x=>x.cat+"/"+x.asin).sort().join(",")', ctx);
     const hSet = vm.runInContext('hotItems().map(x=>x.cat+"/"+x.asin).sort().join(",")', ctx);
     ok('推荐页蓝海与看板逐条一致', bSet === rp.blue.map(x=>x.cat+'/'+x.asin).sort().join(','));
     ok('推荐页热卖与看板逐条一致', hSet === rp.hot.map(x=>x.cat+'/'+x.asin).sort().join(','));
     const recHtml = fs.readFileSync(path.join(ROOT,'recommend-1.6.html'),'utf8');
-    ok('推荐页内嵌 286 款数据包（自包含）', recHtml.includes('window.RECOMMEND_PAYLOAD =') && recHtml.includes('"packDate":"2026-12-03"'));
+    ok('推荐页内嵌 286 款数据包（自包含）', recHtml.includes('window.RECOMMEND_PAYLOAD =') && recHtml.includes('"packDate":"2026-12-04"'));
     ok('推荐页无外部脚本依赖（分享码门禁下必须自包含）', !/<script[^>]+src=/.test(recHtml));
   } catch(e) { ok('推荐页数据包一致性检查可运行', false, e.message); }
 
 
-  // ---- 1.6 新增：候选清单与四象限（补 20 项） ----
-  ok('候选清单函数已注入', typeof ctx.candAdd === 'function' && typeof ctx.renderCand === 'function' && typeof ctx.renderQuad === 'function');
+  // ---- 1.6 新增：候选清单（补 18 项） ----
+  ok('候选清单函数已注入', typeof ctx.candAdd === 'function' && typeof ctx.renderCand === 'function');
   const blueForCand = vm.runInContext('blueItems()', ctx);
   ok('蓝海榜非空（候选验证前提）', blueForCand.length > 0);
   const bAsin = blueForCand[0] && blueForCand[0].asin;
@@ -660,25 +675,55 @@ try{
   if (rejCand) {
     const g2 = vm.runInContext('candGate(' + JSON.stringify(rejCand.asin) + ')', ctx);
     ok('未入榜品门槛状态=非入榜', g2.ok === false);
+    ok('未入榜门槛文案统一为「未入榜」', g2.label === '未入榜');
     vm.runInContext('candAdd(' + JSON.stringify(rejCand.asin) + ')', ctx);
     ok('未入榜候选标记不可推荐', vm.runInContext('CAND[' + JSON.stringify(rejCand.asin) + '].gateOk', ctx) === false);
     ok('未入榜候选保留卡点原因', vm.runInContext('(CAND[' + JSON.stringify(rejCand.asin) + '].gateReasons||[]).length', ctx) > 0);
   }
+  ok('旧候选门槛文案迁移为未入榜', (function () {
+    const first = vm.runInContext('Object.keys(CAND)[0]', ctx);
+    if (!first) return false;
+    vm.runInContext('CAND[' + JSON.stringify(first) + '].gate="蓝海未入榜"', ctx);
+    vm.runInContext('candMigrateGates()', ctx);
+    return vm.runInContext('CAND[' + JSON.stringify(first) + '].gate', ctx) === '未入榜';
+  })());
   ctx.renderCand && ctx.renderCand();
   const candHtml = el('candTableWrap').innerHTML;
   ok('候选表已渲染', candHtml.indexOf('candTable') >= 0 && candHtml.indexOf('门槛状态') >= 0);
   ok('非入榜候选显示不可生成', candHtml.indexOf('不可生成') >= 0);
   ok('入榜候选显示生成会议材料', candHtml.indexOf('生成会议材料') >= 0);
-  ctx.renderQuad && ctx.renderQuad();
-  const qHtml = el('quadSvg').innerHTML;
-  ok('四象限 SVG 已渲染', qHtml.indexOf('<circle') >= 0 && qHtml.indexOf('高机会') >= 0);
-  ok('四象限散点数量充足', (qHtml.match(/<circle/g) || []).length > 100);
-  ok('候选面板 DOM 存在', html.indexOf('id="candPanel"') >= 0 && html.indexOf('id="quadPanel"') >= 0);
+  ok('候选面板 DOM 存在', html.indexOf('id="candPanel"') >= 0);
   ok('候选按钮覆盖卡片与竞品表', (html.match(/data-candasin/g) || []).length >= 4);
   ok('候选导出函数存在', typeof ctx.candExport === 'function');
   ok('候选状态不进入顶层 DATA', !/cand[A-Z]/.test('const DATA = {"depilatory"'));
   if (bAsin) { vm.runInContext('candRemove(' + JSON.stringify(bAsin) + ')', ctx); ok('候选移除生效', !vm.runInContext('CAND[' + JSON.stringify(bAsin) + ']', ctx)); }
   else ok('候选移除生效', false);
+
+  // 竞品与销量：点标题折叠（与其他 fcard 一致，不加回提示文字）
+  ok('竞品卡片可折叠', /class="card fcard" id="mainTableCard"/.test(html) && /class="foldhead" data-fold="mainTableCard">竞品与销量/.test(html));
+  ok('竞品内容受 foldbody 控制', /<div class="tableScroll foldbody">/.test(html));
+  ok('竞品折叠未加回提示文字', !/竞品与销量[^<]*点标题折叠/.test(html) && html.indexOf('点标题折叠')<0);
+
+  // ---- 1.6 B 方案：候选清单强化为批量对比会议材料 ----
+  ok('B方案 批量对比按钮存在', html.indexOf('id="candCompare"') >= 0 && html.indexOf('生成对比会议材料') >= 0);
+  ok('B方案 candCompare 函数已注入', typeof ctx.candCompare === 'function');
+  ok('B方案 candCompare 只指向入榜 asins 参数', /recommend-1\.6\.html\?asins=/.test(code) && /candList\(\)\.filter\(x=>x\.gateOk\)/.test(code));
+  ok('B方案 加入候选后自动展开面板', /getElementById\('candBody'\);if\(body&&!body\.classList\.contains\('show'\)\)body\.classList\.add\('show'\)/.test(code));
+  ok('B方案 折叠标题处常显计数', /id="candCount"/.test(html) && /candCount'\);if\(cnt\)cnt\.textContent=list\.length/.test(code));
+  // 批量跳转只纳入榜：构造一入榜+一未入榜，核对拼出的 asins 不含未入榜品
+  if (bAsin && rejCand) {
+    vm.runInContext('CAND={};candAdd('+JSON.stringify(bAsin)+');candAdd('+JSON.stringify(rejCand.asin)+');', ctx);
+    const url = (function(){ let u=''; const saved=ctx.window.location; try{ ctx.window.location={set href(v){u=v;},get href(){return u;}}; vm.runInContext('candCompare()',ctx);}finally{ctx.window.location=saved;} return u; })();
+    ok('B方案 批量只纳入榜 ASIN', url.indexOf('asins='+encodeURIComponent(bAsin)) >= 0 && url.indexOf(rejCand.asin) < 0);
+  } else ok('B方案 批量只纳入榜 ASIN', false, '缺少入榜/未入榜样本');
+  // 推荐页多品模式静态结构
+  const recHtmlB = fs.readFileSync(path.join(ROOT,'recommend-1.6.html'),'utf8');
+  ok('B方案 推荐页有多品 deck 构造', /function buildMultiDeck/.test(recHtmlB) && /function generateMulti/.test(recHtmlB) && /function multiComparePage/.test(recHtmlB));
+  ok('B方案 推荐页识别 asins 参数', /URLSearchParams\(location\.search\)\.get\('asins'\)/.test(recHtmlB));
+  ok('B方案 推荐页多品只纳入榜', /res=lookup\(a\);\s*if\(res\.ok\)\{items\.push\(res\);\}/.test(recHtmlB));
+  ok('B方案 推荐页多品跳过未入榜并列原因', /skipped\.push\(\{asin:a,res:res\}\)/.test(recHtmlB) && /未入榜，已跳过不混入材料/.test(recHtmlB));
+  ok('B方案 多品封面/对比总表/结论三页齐备', /multiCoverPage\(deck\),methodPage\(\),multiComparePage\(deck\)/.test(recHtmlB) && /multiConclusionPage\(deck\)/.test(recHtmlB));
+  ok('B方案 下载支持多品命名', /多品对比推荐-'\+deck\.items\.length\+'款/.test(recHtmlB));
 
   console.log('\nTOTAL', pass, 'pass /', fail, 'fail');
   process.exit(fail ? 1 : 0);

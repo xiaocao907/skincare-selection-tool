@@ -129,9 +129,7 @@ ctx.globalThis = ctx;
     console.log('关键词布局 HTML 长度:', keywords);
     console.log('差评痛点 HTML 长度:', pain);
     const candPanel = el('candPanel').innerHTML.length || el('candCount').textContent;
-    const quadPts = (el('quadSvg').innerHTML.match(/<circle/g)||[]).length;
     console.log('候选面板计数:', el('candCount').textContent || '(stub未渲染)');
-    console.log('四象限散点数:', quadPts);
     const pass = rows > 0 && tabs > 0 && brands > 0 && keywords > 0 && pain > 0
       && !el('authMsg').textContent.includes('初始化失败');
     console.log('渲染验证:', pass ? 'PASS' : 'FAIL');

@@ -92,6 +92,12 @@ ctx.__mockCloud = mockCloud;
 vm.runInContext(scriptRun, ctx);
 const ev = (e) => vm.runInContext(e, ctx);
 ok('admin 脚本执行无异常', typeof ev('saveImport') === 'function');
+async function runSave(){
+  const p=ev('saveImport()');
+  await new Promise(r=>setTimeout(r,0));
+  ev('closeConfirm(true)');
+  await p;
+}
 
 (async () => {
   // 1) 首次加载：云端空 -> fetch 回退内嵌
@@ -106,12 +112,17 @@ ok('admin 脚本执行无异常', typeof ev('saveImport') === 'function');
   ];
   const kwGrid = [['关键词', '月搜索量', '相关度', '需供比', '商品数', 'PPC价格', 'AC推荐词', '前十ASIN', '关键词翻译'], ['body oil', 100000, 100, 30, 5000, 1.2, 'Y', 'B0TEST0001,B0TEST0002', '身体油']];
   ctx.__cands = cands; ctx.__kwGrid = kwGrid;
-  ev('IMP={candidates:__cands,kwGrid:__kwGrid,kwSrc:"身体油",mode:"new",catKey:"bodyoil",catLabel:"身体油",histMap:{}}');
+  ctx.__stats = {candidateCount:2,validCount:2,wordCount:1,imgHit:0,histHit:2,missing:{sales:0,grow:2,days:2,price:0,stars:2,reviews:2,img:2},missingColumns:[]};
+  ev('IMP={candidates:__cands,kwGrid:__kwGrid,kwSrc:"身体油",mode:"new",catKey:"bodyoil",catLabel:"身体油",histMap:{},stats:__stats}');
+  ev('renderPreview(__cands)');
+  ok('导入预览摘要显示字段缺失', /解析摘要/.test(mkEl('impSummary').innerHTML) && /字段缺失/.test(mkEl('impSummary').innerHTML));
+  ok('摘要明确确认前不写入', /确认前不会写入云端/.test(mkEl('impSummary').innerHTML));
   mkEl('impPreview')._cks = cands.map((x, i) => ({ checked: true, dataset: { i: String(i) } }));
 
   // 3) 新增品类写入
-  await ev('saveImport()');
+  await runSave();
   ok('写入云端调用成功', !!savedBlob && savedVersion > 0);
+  ok('写入前二次确认按钮文案', /确认写入/.test(mkEl('confirmOk').textContent));
   ok('新增后品类数=9', ev('CORDERS.length') === 9, ev('CORDERS.length'));
   ok('新品类数据正确', ev('CURDATA.bodyoil&&CURDATA.bodyoil.items.length') === 2);
 
@@ -138,7 +149,7 @@ ok('admin 脚本执行无异常', typeof ev('saveImport') === 'function');
   ev('IMP={candidates:[__cands[0]],kwGrid:__kwGrid,kwSrc:"身体油",mode:"update",catKey:"bodyoil",catLabel:"身体油",histMap:{}}');
   mkEl('impPreview')._cks = [{ checked: true, dataset: { i: '0' } }];
   savedBlob = null;
-  await ev('saveImport()');
+  await runSave();
   ok('更新写入成功', !!savedBlob);
   ok('更新后仍9品类', ev('CORDERS.length') === 9, ev('CORDERS.length'));
   ok('更新后bodyoil=1款', ev('CURDATA.bodyoil.items.length') === 1);

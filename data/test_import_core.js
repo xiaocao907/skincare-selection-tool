@@ -51,6 +51,14 @@ ok('关键词首词按月搜索量', words[0].kw === 'hair removal cream' && wor
 ok('关键词降序', words.every((w, i) => i === 0 || words[i - 1].search >= w.search));
 ok('关键词topAsin提取', /\w{10}/.test(words[0].topAsin));
 
+// 导入前预览摘要（1.3）：只统计真实解析结果
+const pv = C.buildPreviewStats(usGrid, kwGrid, cands, hist, {});
+ok('预览摘要-候选数', pv.candidateCount === cands.length, pv.candidateCount);
+ok('预览摘要-有效数', pv.validCount === cands.filter(x => x.sales > 0 && x.title).length, pv.validCount);
+ok('预览摘要-关键词TOP20', pv.wordCount === 20, pv.wordCount);
+ok('预览摘要-字段缺失统计可用', typeof pv.missing.grow === 'number' && typeof pv.missing.img === 'number');
+ok('预览摘要-关键列齐全', pv.missingColumns.length === 0, pv.missingColumns.join(','));
+
 // 勾选模拟：保留有销量且标题非空的行
 const kept = cands.filter(x => x.sales > 0 && x.title);
 const shares = C.aggregateShares(kept);

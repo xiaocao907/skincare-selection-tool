@@ -36,3 +36,6 @@ data/serum_asins_for_export.txt
 # 系统文件
 .DS_Store
 Thumbs.db
+
+# 将军回复参谋等私有沟通回执
+将军回复-参谋协作模式反馈-20261204.md

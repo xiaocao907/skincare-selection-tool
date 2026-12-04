@@ -1,0 +1,234 @@
+{
+ "method": "标题关键词筛查 + 人工复核 + 项目既有口径校正；均为推断，需看商品页确认",
+ "scope": "看板160 + 新增138 = 298款",
+ "excluded": [
+  "多件装/套装（Pack of 2、Kit 等）：包装规格，看板本就有大量同类多件装，属已接受模式",
+  "鼻贴形态差异（水胶体/撕拉膜）：看板原本就含6款水胶体+1款撕拉膜，鼻贴=去黑头鼻部产品大类，涵盖多形态",
+  "Me Too/essence 命名：爽肤水标 Essence 属命名差异，实际同类"
+ ],
+ "total": 9,
+ "rows": [
+  {
+   "来源": "新增38",
+   "类目": "cleanser",
+   "asin": "B0CPDBW579",
+   "brand": "FULLY",
+   "title": "FULLY Green Tomato Pore Clay Mask Cleanser for Deep Cleansing, 4.05 fl oz",
+   "expect": [
+    "cleanser"
+   ],
+   "foreign": [
+    [
+     "面膜",
+     [
+      "clay mask"
+     ]
+    ]
+   ],
+   "bundle": [],
+   "level": "高",
+   "reason": "洁面乳类目，实际为 Green Tomato Pore Clay Mask Cleanser（清洁泥膜），停留式面膜形态",
+   "advice": "移入面膜类或剔除"
+  },
+  {
+   "来源": "新增38",
+   "类目": "lipmask",
+   "asin": "B0D8Q8BVGP",
+   "brand": "Miniling",
+   "title": "30 Pairs 24K Gold Eye Masks & Lip Masks, for Spa & Bachelorette Favors",
+   "expect": [
+    "lip mask",
+    "lip mask"
+   ],
+   "foreign": [
+    [
+     "唇膜/唇部",
+     [
+      "lip mask"
+     ]
+    ],
+    [
+     "眼膜/眼贴",
+     [
+      "eye mask"
+     ]
+    ]
+   ],
+   "bundle": [
+    "pairs",
+    "&"
+   ],
+   "level": "高",
+   "reason": "唇膜类目，实际为「24K金眼膜+唇膜」组合装，含眼膜/眼贴（跨到眼膜类）",
+   "advice": "拆出眼膜或整款移出唇膜"
+  },
+  {
+   "来源": "新增100",
+   "类目": "toner",
+   "asin": "B0HD6JF1FF",
+   "brand": "Phytomer",
+   "title": "Phytomer Rosée Visage Face Toning Cleansing Lotion (250 ml)",
+   "expect": [],
+   "foreign": [],
+   "bundle": [],
+   "level": "高",
+   "reason": "爽肤水类目，标题为 Face Toning Cleansing Lotion（洁面化妆水），主打洁面而非爽肤",
+   "advice": "移入洁面乳或剔除"
+  },
+  {
+   "来源": "新增38",
+   "类目": "lipmask",
+   "asin": "B07MC8NJ4F",
+   "brand": "Permotary",
+   "title": "30 PCS Moisturizing Collagen Lip Mask Crystal Mouth Care Pads Mask for Moisturizing & Reducing Chapped, Smoothing Fine Lines Lip Patches with Moisture Essence for Gifts",
+   "expect": [
+    "lip mask",
+    "lip patch",
+    "lip mask"
+   ],
+   "foreign": [
+    [
+     "精华",
+     [
+      "essence"
+     ]
+    ],
+    [
+     "唇膜/唇部",
+     [
+      "lip mask"
+     ]
+    ]
+   ],
+   "bundle": [
+    "pcs",
+    "&",
+    "with "
+   ],
+   "level": "中",
+   "reason": "唇膜类目，Lip Mask Crystal Mouth Care Pads 为贴片式唇贴，主流为膏状睡眠唇膜",
+   "advice": "确认贴片唇膜是否算同类"
+  },
+  {
+   "来源": "新增100",
+   "类目": "porestrip",
+   "asin": "B0F6NYKXDV",
+   "brand": "Bioré",
+   "title": "Biore Pore Refining Bubbling Nose Mask, Glycolic Acid Exfoliant, 8 ct",
+   "expect": [],
+   "foreign": [],
+   "bundle": [],
+   "level": "中",
+   "reason": "鼻贴类目首次出现 Bubbling Nose Mask（气泡鼻膜），涂抹起泡型；看板既有贴片/水胶体/撕拉膜，但未有用气泡型",
+   "advice": "确认是否保留在鼻贴大类"
+  },
+  {
+   "来源": "看板",
+   "类目": "serum",
+   "asin": "B0B1JRGGLF",
+   "brand": "SKIN1004",
+   "title": "SKIN1004 Madagascar Centella Poremizing Fresh Ampoule 3.38 fl. oz(100ml) | Soothing Hydration | Oily Combination Skin",
+   "expect": [],
+   "foreign": [],
+   "bundle": [],
+   "level": "低",
+   "reason": "精华液类目，标题为 Centella Fresh Ampoule（安瓶），同属精华大类命名不同",
+   "advice": "无需处理"
+  },
+  {
+   "来源": "新增100",
+   "类目": "toner",
+   "asin": "B01MT6ISVU",
+   "brand": "MAY COOP",
+   "title": "May Coop Raw Sauce Moisture Essence Toner | Hydrating Face Toner | Rice Toner for Dry, Sensitive & Acne-Prone Skin | Pore Refining Korean Skincare with Centella & Birch Sap 5.07 fl oz",
+   "expect": [
+    "toner"
+   ],
+   "foreign": [
+    [
+     "精华",
+     [
+      "essence"
+     ]
+    ],
+    [
+     "爽肤水",
+     [
+      "toner"
+     ]
+    ]
+   ],
+   "bundle": [
+    "&",
+    "with "
+   ],
+   "level": "低",
+   "reason": "爽肤水类目，Moisture Essence Toner，实际为爽肤水",
+   "advice": "无需处理"
+  },
+  {
+   "来源": "新增100",
+   "类目": "toner",
+   "asin": "B08DD6BFFM",
+   "brand": "EltaMD",
+   "title": "EltaMD Skin Recovery Essence Hydrating Face Toner, Alcohol-Free, 7.3 oz",
+   "expect": [
+    "toner"
+   ],
+   "foreign": [
+    [
+     "精华",
+     [
+      "essence"
+     ]
+    ],
+    [
+     "爽肤水",
+     [
+      "toner"
+     ]
+    ]
+   ],
+   "bundle": [],
+   "level": "低",
+   "reason": "爽肤水类目，Essence Hydrating Face Toner，实际为爽肤水",
+   "advice": "无需处理"
+  },
+  {
+   "来源": "新增100",
+   "类目": "toner",
+   "asin": "B0FPGGKFCH",
+   "brand": "Illiyoon",
+   "title": "Illiyoon Ceramide ATO Moisturizing Milky Toner | Lightweight Milky Essence, 2-in-1 Hydrating Facial Toner for Dry & Sensitive Skin, Barrier Repair, Fragrance-Free, Korean Skincare, 8.45 fl.oz.",
+   "expect": [
+    "toner"
+   ],
+   "foreign": [
+    [
+     "精华",
+     [
+      "essence"
+     ]
+    ],
+    [
+     "爽肤水",
+     [
+      "toner"
+     ]
+    ],
+    [
+     "香氛/香水",
+     [
+      "fragrance"
+     ]
+    ]
+   ],
+   "bundle": [
+    "&"
+   ],
+   "level": "低",
+   "reason": "爽肤水类目，Milky Toner 兼标 Milky Essence，实际 2-in-1 爽肤水",
+   "advice": "无需处理"
+  }
+ ]
+}

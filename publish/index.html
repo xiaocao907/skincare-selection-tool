@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<title>跨境护肤品选品决策看板 1.4.3</title>
+<title>跨境护肤品选品决策看板 1.5</title>
 <style>
 :root{--bg:#f4f6f9;--panel:#ffffff;--panel2:#f0f3f8;--line:#dfe4ec;--txt:#1f2733;--mut:#57606e;--dim:#8b95a5;
 --red:#d92d20;--green:#087443;--amber:#a15c00;--blue:#1f5fd6;--purple:#6d28d9}
@@ -338,9 +337,10 @@ summary:hover{color:var(--blue)}
 
 <div id="appRoot" style="display:none"><div class="wrap">
 <header>
-  <h1>跨境护肤品选品决策看板 <span class="badge b-purple">1.4.3 选品决策版</span></h1>
+  <h1>跨境护肤品选品决策看板 <span class="badge b-purple">1.5 选品决策版</span></h1>
   <div class="statline" id="statline"></div>
   <div class="dataAsOf" id="dataAsOf"></div>
+  <div style="margin-top:12px"><button class="btn" id="recEntry">会议材料生成 →</button></div>
 </header>
 <details class="notice noticeFold">
   <summary><b>核心原则：数据真实 · 实事求是 · 不弄虚作假 · 宁缺毋滥。</b>所有推荐均按硬门槛筛选，估算值一律标注。<span class="noticeMore">展开看口径与边界 <span class="caret">▸</span></span></summary>
@@ -1135,8 +1135,9 @@ function hotCardHtml(r,i){
         '<span class="d">评论 <strong>'+(r.reviews===null||r.reviews===undefined?'—':String(r.reviews))+'</strong></span>'+
       '</div>'+
       '<div class="bluePain">'+hotPainText(r)+'</div>'+
-      '<div style="display:flex;gap:8px;align-items:center;margin-top:9px">'+
+      '<div style="display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap">'+
         '<button class="blueOpen" data-hd="'+i+'">看依据</button>'+
+        '<button data-recasin="'+r.asin+'" style="display:inline-block;background:rgba(31,95,214,.06);border:1px solid rgba(31,95,214,.5);border-radius:6px;color:var(--blue);font-size:12px;padding:5px 12px;line-height:1.4;cursor:pointer">生成会议材料</button>'+
         '<a class="blueLink" href="'+r.url+'" target="_blank" rel="noopener">打开 Amazon 商品 →</a>'+
       '</div>'+
       '<div class="blueDetail" id="hdet-'+i+'">'+
@@ -1218,6 +1219,9 @@ function renderHotHome(){
   el.innerHTML=list.map(hotCardHtml).join('');
   el.querySelectorAll('.blueOpen').forEach(b=>b.onclick=()=>{
     const d=document.getElementById('hdet-'+b.dataset.hd); if(d)d.classList.toggle('show');
+  });
+  el.querySelectorAll('[data-recasin]').forEach(b=>b.onclick=()=>{
+    window.location.href='recommend-1.5.html?asin='+encodeURIComponent(b.dataset.recasin);
   });
 }
 function hEsc(v){return String(v===null||v===undefined?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -1303,8 +1307,9 @@ function blueCardHtml(r,i){
         '<span class="d">关键词 <strong>'+r.kw+'个</strong></span>'+
       '</div>'+
       '<div class="bluePain">'+bluePainText(r)+'</div>'+
-      '<div style="display:flex;gap:8px;align-items:center;margin-top:9px">'+
+      '<div style="display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap">'+
         '<button class="blueOpen" data-bd="'+i+'">看依据</button>'+
+        '<button data-recasin="'+r.asin+'" style="display:inline-block;background:rgba(31,95,214,.06);border:1px solid rgba(31,95,214,.5);border-radius:6px;color:var(--blue);font-size:12px;padding:5px 12px;line-height:1.4;cursor:pointer">生成会议材料</button>'+
         '<a class="blueLink" href="'+r.url+'" target="_blank" rel="noopener">打开 Amazon 商品 →</a>'+
       '</div>'+
       '<div class="blueDetail" id="bdet-'+i+'">'+
@@ -1345,6 +1350,9 @@ function renderBlueHome(){
   el.innerHTML=list.map(blueCardHtml).join('');
   el.querySelectorAll('.blueOpen').forEach(b=>b.onclick=()=>{
     const d=document.getElementById('bdet-'+b.dataset.bd); if(d)d.classList.toggle('show');
+  });
+  el.querySelectorAll('[data-recasin]').forEach(b=>b.onclick=()=>{
+    window.location.href='recommend-1.5.html?asin='+encodeURIComponent(b.dataset.recasin);
   });
 }
 // 未入榜样本：只展示「只差一条」的品，明确不构成推荐（F-06）
@@ -1575,6 +1583,9 @@ document.getElementById('search').oninput=e=>{state.q=e.target.value.trim();rend
 document.getElementById('sortBy').onchange=e=>{state.sort=e.target.value;state.desc=true;renderTable();};
 document.getElementById('trendFilter').onchange=e=>{state.trend=e.target.value;renderTable();};
 document.getElementById('reset').onclick=()=>{state.sort='sales';state.desc=true;state.q='';state.trend='';document.getElementById('search').value='';document.getElementById('sortBy').value='sales';document.getElementById('trendFilter').value='';renderTable();};
+document.getElementById('recEntry').onclick=()=>{
+  window.location.href='recommend-1.5.html';
+};
 document.getElementById('export').onclick=()=>{
   const rows=getRows();
   const isAll=state.cat==='all';

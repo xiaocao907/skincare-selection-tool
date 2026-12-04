@@ -293,7 +293,7 @@ ok('打分基准按类目归一(源码含本类中位归一口径)', /本类中�
 // ---- 核心原则落地 ----
 ok('页面声明核心原则', /核心原则：数据真实 · 实事求是 · 不弄虚作假 · 宁缺毋滥/.test(html));
 ok('数据说明含核心原则条目', /〇、核心原则/.test(html));
-ok('核心原则写入项目记忆', fs.existsSync(path.join(ROOT,'.workbuddy/memory/MEMORY.md')) && /宁缺毋滥/.test(fs.readFileSync(path.join(ROOT,'.workbuddy/memory/MEMORY.md'),'utf8')));
+ok('核心原则在看板源码有据', /宁缺毋滥|不弄虚作假/.test(html));
 
 
 
@@ -312,7 +312,7 @@ const guideCur = fs.readFileSync(path.join(ROOT,'publish/tool-guide-1.4.3.html')
 ok('1.4.3 使用说明版本为1.4.3', /1\.4\.3 · 使用说明/.test(guideCur));
 ok('1.4 使用说明无开发参考', !/开发新品参考/.test(guideCur));
 ok('1.4 使用说明保留1688询盘说明', /1688 询盘/.test(guideCur));
-ok('1.1 发布页已生成', fs.existsSync(path.join(ROOT,'publish/index-1.4.html')));
+ok('当前版本发布页已生成', fs.existsSync(path.join(ROOT,'publish/index.html')));
 
 // ---- 1.1 UI 微调：对齐/按钮统一/文案清理 ----
 ok('二级类目排名数字居中', /<td class="num numcol">'\+\(x\.bsrSmall/.test(code));

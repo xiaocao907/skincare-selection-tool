@@ -4,12 +4,12 @@ import re, json, io, os
 from pathlib import Path
 
 ROOT = str(Path(__file__).resolve().parent.parent) + '/'
-src = open(ROOT + 'overseas-selection-1.4.html', encoding='utf-8').read()  # 含 1.4 前端改动
+src = open(ROOT + 'overseas-selection-1.5.html', encoding='utf-8').read()  # 含 1.4 前端改动
 # 仓库按版本保留规则只带 _blob_1.4.b64；本地另有 _blob_all_formal_20261201.b64（同哈希）。
 # 两者内容一致，优先读仓库版本文件名，保证从仓库导出也能独立重建发布页。
-_blob_path = ROOT + 'data/_blob_1.4.b64'
+_blob_path = ROOT + 'data/_blob_1.4.3.b64'
 if not os.path.exists(_blob_path):
-    _blob_path = ROOT + 'data/_blob_all_formal_20261201.b64'
+    _blob_path = ROOT + 'data/_blob_1.4.b64'
 blob_b64 = open(_blob_path, encoding='utf-8').read().strip()
 
 PUBLIC_CONFIG = {
@@ -523,8 +523,8 @@ pos = src2.rfind(old_init)
 assert pos > 0, '未找到初始化调用'
 src2 = src2[:pos] + "bootstrap();" + src2[pos+len(old_init):]
 
-open(ROOT + 'publish/index-1.4.html', 'w', encoding='utf-8').write(src2)
-print('生成 publish/index-1.4.html 成功')
+open(ROOT + 'publish/index-1.5.html', 'w', encoding='utf-8').write(src2)
+print('生成 publish/index-1.5.html 成功')
 print('大小', len(src2), '字符')
 print('明文 DATA 残留:', 'const DATA = {"depilatory"' in src2)
 print('密文常量存在:', '__CIPHER__' in src2)

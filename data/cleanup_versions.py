@@ -11,21 +11,21 @@ KEEP = 2
 
 # 版本文件模式：捕获组 1 = 版本号 X.Y；匹配到的文件按版本分组
 VERSION_PATTERNS = [
-    r'^overseas-selection-(\d+\.\d+)\.html(?:\.bak-.*)?$',
-    r'^tool-guide-(\d+\.\d+)\.html(?:\.bak-.*)?$',
-    r'^README-(\d+\.\d+)\.md$',
-    r'^(\d+\.\d+)-更新说明\.md$',
-    r'^publish/index-(\d+\.\d+)\.html(?:\.bak-.*)?$',
-    r'^publish/tool-guide-(\d+\.\d+)\.html(?:\.bak-.*)?$',
-    r'^data/test_(\d+\.\d+)\.js(?:\.bak-.*)?$',
-    r'^data/generate_secure_app_(\d+\.\d+)\.py(?:\.bak-.*)?$',
-    r'^data/build_(\d+\.\d+)_.*\.py$',
-    r'^data/_blob_(\d+\.\d+)\.b64(?:\.bak-.*)?$',
-    r'^data/image_map_(\d+\.\d+)\.json$',
-    r'^data/index-(\d+\.\d+)-ready\.html$',
-    r'^需求文档-(\d+\.\d+)\.md$',
-    r'^功能优化建议清单-(\d+\.\d+)\.md$',
-    r'^汇报-选品决策系统(\d+\.\d+)\.html$',
+    r'^overseas-selection-(\d+\.\d+(?:\.\d+)?)\.html(?:\.bak-.*)?$',
+    r'^tool-guide-(\d+\.\d+(?:\.\d+)?)\.html(?:\.bak-.*)?$',
+    r'^README-(\d+\.\d+(?:\.\d+)?)\.md$',
+    r'^(\d+\.\d+(?:\.\d+)?)-更新说明\.md$',
+    r'^publish/index-(\d+\.\d+(?:\.\d+)?)\.html(?:\.bak-.*)?$',
+    r'^publish/tool-guide-(\d+\.\d+(?:\.\d+)?)\.html(?:\.bak-.*)?$',
+    r'^data/test_(\d+\.\d+(?:\.\d+)?)\.js(?:\.bak-.*)?$',
+    r'^data/generate_secure_app_(\d+\.\d+(?:\.\d+)?)\.py(?:\.bak-.*)?$',
+    r'^data/build_(\d+\.\d+(?:\.\d+)?)_.*\.py$',
+    r'^data/_blob_(\d+\.\d+(?:\.\d+)?)\.b64(?:\.bak-.*)?$',
+    r'^data/image_map_(\d+\.\d+(?:\.\d+)?)\.json$',
+    r'^data/index-(\d+\.\d+(?:\.\d+)?)-ready\.html$',
+    r'^需求文档-(\d+\.\d+(?:\.\d+)?)\.md$',
+    r'^功能优化建议清单-(\d+\.\d+(?:\.\d+)?)\.md$',
+    r'^汇报-选品决策系统(\d+\.\d+(?:\.\d+)?)\.html$',
 ]
 
 # 早期遗留（vNN 系列，早于所有 X.Y 版本），一律视为最早，随旧版清理

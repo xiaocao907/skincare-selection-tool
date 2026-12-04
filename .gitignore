@@ -13,6 +13,7 @@ __pycache__/
 *.pyc
 
 # 临时调试与中间输出
+.slidep/
 _dbg.js
 _dump_data.js
 _v15_script.js

@@ -90,7 +90,7 @@
       "days": 83,
       "reviews": 18358,
       "source": "卖家精灵 MCP 采集",
-      "asOf": "2026-12-02 采集（卖家精灵 MCP 同口径）",
+      "asOf": "2026-12-04",
       "sales": 64248,
       "grow": 1.0352,
       "trend": "起量",
@@ -179,9 +179,9 @@
       "days": 28,
       "reviews": 87,
       "source": "脱毛贴-卖家精灵.xlsx",
-      "asOf": "2026-12-01 同口径刷新（销量/趋势：卖家精灵 MCP 估算）",
+      "asOf": "2026-12-04",
       "sales": 5538,
-      "grow": -0.03,
+      "grow": null,
       "trend": "新品",
       "kw": 0,
       "stars": 4.6,
@@ -280,9 +280,9 @@
       "days": 49,
       "reviews": 59,
       "source": "脱毛贴-卖家精灵.xlsx",
-      "asOf": "2026-12-01 同口径刷新（销量/趋势：卖家精灵 MCP 估算）",
+      "asOf": "2026-12-04",
       "sales": 3621,
-      "grow": -0.03,
+      "grow": null,
       "trend": "新品",
       "kw": 0,
       "stars": 3.2,
@@ -449,7 +449,7 @@
       "days": 61,
       "reviews": 97,
       "source": "脱毛贴-卖家精灵.xlsx",
-      "asOf": "2026-12-01 同口径刷新（销量/趋势：卖家精灵 MCP 估算）",
+      "asOf": "2026-12-04",
       "sales": 3427,
       "grow": null,
       "trend": "新品",
@@ -606,7 +606,7 @@
       "url": "https://www.amazon.com/dp/B08KT2Z93D",
       "img": "https://m.media-amazon.com/images/I/41bIyjkznyL._SS200_.jpg",
       "sales": 343156,
-      "grow": 0.87,
+      "grow": 0.5504,
       "trend": "起量",
       "bsrSmall": 1,
       "stars": 4.7,
@@ -614,9 +614,9 @@
       "price": 6.99,
       "days": 2255,
       "source": "身体乳-卖家精灵.xlsx",
-      "asOf": "2026-12-01 同口径刷新（销量/趋势：卖家精灵 MCP 估算）",
+      "asOf": "2026-12-04",
       "rev": 4372693,
-      "why": "月销 343,156（估算，本类 P75 63,940）、二级类目第 1 名（本类 P25 6.5）、趋势起量、增长 87.0%，本类目相对靠前",
+      "why": "月销 343,156（估算，本类 P75 63,940）、二级类目第 1 名（本类 P25 6.5）、趋势起量、增长 55.0%，本类目相对靠前",
       "board": "hot",
       "pain": {
         "count": 0,
@@ -685,114 +685,6 @@
       ]
     },
     {
-      "asin": "B071914GGL",
-      "cat": "toner",
-      "catLabel": "爽肤水",
-      "title": "The Ordinary Glycolic Acid 7% Exfoliating Toner, Brightening and Smoothing Daily Toner for More Even-Looking Skin Tone",
-      "brand": "The Ordinary",
-      "url": "https://www.amazon.com/dp/B071914GGL",
-      "img": "https://m.media-amazon.com/images/I/31Z0hCUU29L._SX200_SY200_CR,0,0,200,200_.jpg",
-      "sales": 168506,
-      "grow": 0.1,
-      "trend": "稳定",
-      "bsrSmall": 2,
-      "stars": 4.7,
-      "reviews": 71888,
-      "price": 13.5,
-      "days": 3424,
-      "source": "爽肤水-卖家精灵.xlsx",
-      "asOf": "2026-12-01 同口径刷新（销量/趋势：卖家精灵 MCP 估算）",
-      "rev": 2286995,
-      "why": "月销 168,506（估算，本类 P75 51,396）、二级类目第 2 名（本类 P25 9）、趋势稳定、增长 10.0%，本类目相对靠前",
-      "board": "hot",
-      "pain": {
-        "count": 2,
-        "themeCounts": {
-          "其他": 1,
-          "刺激/灼伤/过敏": 1
-        },
-        "catThemeCounts": {
-          "其他": 6,
-          "刺激/灼伤/过敏": 11,
-          "气味难闻": 2,
-          "效果不明显/无效": 6,
-          "包装/分量不足": 1
-        },
-        "catNegativeCount": 23,
-        "catCoveredAsins": 11,
-        "examples": [
-          {
-            "text": "I usually buy this at the Ulta store but decided to order on Amazon. Doesn’t exfoliate as it generally does, nor does it tingle. Feels like a dup.",
-            "rating": 2,
-            "date": "2026-11-20",
-            "url": "https://www.amazon.com/gp/customer-reviews/R2VCGRGJEQ7H7T",
-            "themes": [
-              "其他"
-            ]
-          },
-          {
-            "text": "It gave me chemical burn or something because after using it my skin would burn and peel",
-            "rating": 1,
-            "date": "2026-11-18",
-            "url": "https://www.amazon.com/gp/customer-reviews/R23G2RDM1QZLY4",
-            "themes": [
-              "刺激/灼伤/过敏"
-            ]
-          }
-        ]
-      },
-      "words": [
-        {
-          "kw": "toner",
-          "search": 218032,
-          "supply": 57898,
-          "ratio": 3.77,
-          "source": "关键词/爽肤水/（卖家精灵导出 2 份；未逐词记录具体文件）",
-          "asOf": "2026-11-30"
-        },
-        {
-          "kw": "thayers milky toner",
-          "search": 96480,
-          "supply": 278,
-          "ratio": 347.05,
-          "source": "关键词/爽肤水/（卖家精灵导出 2 份；未逐词记录具体文件）",
-          "asOf": "2026-11-30"
-        },
-        {
-          "kw": "toner for face",
-          "search": 80693,
-          "supply": 12830,
-          "ratio": 6.29,
-          "source": "关键词/爽肤水/（卖家精灵导出 2 份；未逐词记录具体文件）",
-          "asOf": "2026-11-30"
-        },
-        {
-          "kw": "face toner",
-          "search": 53263,
-          "supply": 11201,
-          "ratio": 4.76,
-          "source": "关键词/爽肤水/（卖家精灵导出 2 份；未逐词记录具体文件）",
-          "asOf": "2026-11-30"
-        },
-        {
-          "kw": "hydrating toner",
-          "search": 44313,
-          "supply": 10579,
-          "ratio": 4.19,
-          "source": "关键词/爽肤水/（卖家精灵导出 2 份；未逐词记录具体文件）",
-          "asOf": "2026-11-30"
-        },
-        {
-          "kw": "facial toner",
-          "search": 33861,
-          "supply": 11182,
-          "ratio": 3.03,
-          "source": "关键词/爽肤水/（卖家精灵导出 2 份；未逐词记录具体文件）",
-          "asOf": "2026-11-30"
-        }
-      ]
-    },
-    {
       "asin": "B081KL2QYJ",
       "cat": "cleanser",
       "catLabel": "洁面乳",
@@ -801,7 +693,7 @@
       "url": "https://www.amazon.com/dp/B081KL2QYJ",
       "img": "https://m.media-amazon.com/images/I/41VnmIwDk7L._SS200_.jpg",
       "sales": 164611,
-      "grow": 0.25,
+      "grow": 0.006,
       "trend": "稳定",
       "bsrSmall": 2,
       "stars": 4.6,
@@ -809,9 +701,9 @@
       "price": 6.92,
       "days": 2595,
       "source": "洁面乳-卖家精灵.xlsx",
-      "asOf": "2026-12-01 同口径刷新（销量/趋势：卖家精灵 MCP 估算）",
+      "asOf": "2026-12-04",
       "rev": 1707993,
-      "why": "月销 164,611（估算，本类 P75 96,801）、二级类目第 2 名（本类 P25 5.5）、趋势稳定、增长 25.0%，本类目相对靠前",
+      "why": "月销 164,611（估算，本类 P75 96,801）、二级类目第 2 名（本类 P25 5.5）、趋势稳定、增长 0.6%，本类目相对靠前",
       "board": "hot",
       "pain": {
         "count": 0,
@@ -888,7 +780,7 @@
       "url": "https://www.amazon.com/dp/B0DG1DQ2S7",
       "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/31JxVXMSBpL._SS200_.jpg",
       "sales": 140220,
-      "grow": 0.1616,
+      "grow": 0.1612,
       "trend": "稳定",
       "bsrSmall": 2,
       "stars": 4.6,
@@ -896,9 +788,9 @@
       "price": 15.4,
       "days": 818,
       "source": "面部精华液当前-卖家精灵.xlsx",
-      "asOf": "2026-12-01 同口径刷新（销量/趋势：卖家精灵 MCP 估算）",
+      "asOf": "2026-12-04",
       "rev": 2644307,
-      "why": "月销 140,220（估算，本类 P75 119,580）、二级类目第 2 名（本类 P25 4.3）、趋势稳定、增长 16.2%，本类目相对靠前",
+      "why": "月销 140,220（估算，本类 P75 119,580）、二级类目第 2 名（本类 P25 4.3）、趋势稳定、增长 16.1%，本类目相对靠前",
       "board": "hot",
       "pain": {
         "count": 99,
@@ -1055,7 +947,7 @@
       "url": "https://www.amazon.com/dp/B07XXPHQZK",
       "img": "https://m.media-amazon.com/images/I/31zm4e+eURL._SX200_SY200_CR,0,0,200,200_.jpg",
       "sales": 118961,
-      "grow": 2.19,
+      "grow": 3.1972,
       "trend": "起量",
       "bsrSmall": 5,
       "stars": 4.6,
@@ -1063,9 +955,9 @@
       "price": 16.65,
       "days": 2635,
       "source": "唇膜-卖家精灵.xlsx",
-      "asOf": "2026-12-01 同口径刷新（销量/趋势：卖家精灵 MCP 估算）",
+      "asOf": "2026-12-04",
       "rev": 1154232,
-      "why": "月销 118,961（估算，本类 P75 6,252）、二级类目第 5 名（本类 P25 110）、趋势起量、增长 219.0%，本类目相对靠前",
+      "why": "月销 118,961（估算，本类 P75 6,252）、二级类目第 5 名（本类 P25 110）、趋势起量、增长 319.7%，本类目相对靠前",
       "board": "hot",
       "pain": {
         "count": 1,
@@ -1146,6 +1038,123 @@
       ]
     },
     {
+      "asin": "B08CMS8P67",
+      "cat": "toner",
+      "catLabel": "爽肤水",
+      "title": "Anua Heartleaf 77 Soothing Toner, 8.45 fl.oz",
+      "brand": "ANUA",
+      "url": "https://www.amazon.com/dp/B08CMS8P67",
+      "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/31HrOtPBALL._AC_US200_.jpg",
+      "sales": 61532,
+      "grow": 2.3557,
+      "trend": "起量",
+      "bsrSmall": 4,
+      "stars": 4.5,
+      "reviews": 14873,
+      "price": 12.8,
+      "days": 2336,
+      "source": "爽肤水-卖家精灵.xlsx",
+      "asOf": "2026-12-04",
+      "rev": 449856,
+      "why": "月销 61,532（估算，本类 P75 51,396）、二级类目第 4 名（本类 P25 9）、趋势起量、增长 235.6%，本类目相对靠前",
+      "board": "hot",
+      "pain": {
+        "count": 3,
+        "themeCounts": {
+          "效果不明显/无效": 1,
+          "刺激/灼伤/过敏": 2
+        },
+        "catThemeCounts": {
+          "其他": 6,
+          "刺激/灼伤/过敏": 11,
+          "气味难闻": 2,
+          "效果不明显/无效": 6,
+          "包装/分量不足": 1
+        },
+        "catNegativeCount": 23,
+        "catCoveredAsins": 11,
+        "examples": [
+          {
+            "text": "I've used 3/1 of it, its just water, Didn't do anything for my skin.",
+            "rating": 2,
+            "date": "2026-10-30",
+            "url": "https://www.amazon.com/gp/customer-reviews/R1TU4CMBICXTF8",
+            "themes": [
+              "效果不明显/无效"
+            ]
+          },
+          {
+            "text": "I’ve been using this for a couple months because this is acne and sensitive prone skin friendly, but it dries your skin out and does not provide hydration. I treat this now as a makeup/sunscreen remover as this is basically no different than micellular water.",
+            "rating": 3,
+            "date": "2026-10-31",
+            "url": "https://www.amazon.com/gp/customer-reviews/R1JPV8DLEBSQSG",
+            "themes": [
+              "刺激/灼伤/过敏"
+            ]
+          },
+          {
+            "text": "Broke me out! May me its not for me. Searching for a new toner.",
+            "rating": 1,
+            "date": "2026-11-09",
+            "url": "https://www.amazon.com/gp/customer-reviews/R18THWXWS9UDB8",
+            "themes": [
+              "刺激/灼伤/过敏"
+            ]
+          }
+        ]
+      },
+      "words": [
+        {
+          "kw": "toner",
+          "search": 218032,
+          "supply": 57898,
+          "ratio": 3.77,
+          "source": "关键词/爽肤水/（卖家精灵导出 2 份；未逐词记录具体文件）",
+          "asOf": "2026-11-30"
+        },
+        {
+          "kw": "thayers milky toner",
+          "search": 96480,
+          "supply": 278,
+          "ratio": 347.05,
+          "source": "关键词/爽肤水/（卖家精灵导出 2 份；未逐词记录具体文件）",
+          "asOf": "2026-11-30"
+        },
+        {
+          "kw": "toner for face",
+          "search": 80693,
+          "supply": 12830,
+          "ratio": 6.29,
+          "source": "关键词/爽肤水/（卖家精灵导出 2 份；未逐词记录具体文件）",
+          "asOf": "2026-11-30"
+        },
+        {
+          "kw": "face toner",
+          "search": 53263,
+          "supply": 11201,
+          "ratio": 4.76,
+          "source": "关键词/爽肤水/（卖家精灵导出 2 份；未逐词记录具体文件）",
+          "asOf": "2026-11-30"
+        },
+        {
+          "kw": "hydrating toner",
+          "search": 44313,
+          "supply": 10579,
+          "ratio": 4.19,
+          "source": "关键词/爽肤水/（卖家精灵导出 2 份；未逐词记录具体文件）",
+          "asOf": "2026-11-30"
+        },
+        {
+          "kw": "facial toner",
+          "search": 33861,
+          "supply": 11182,
+          "ratio": 3.03,
+          "source": "关键词/爽肤水/（卖家精灵导出 2 份；未逐词记录具体文件）",
+          "asOf": "2026-11-30"
+        }
+      ]
+    },
+    {
       "asin": "B0BG1T2DTZ",
       "cat": "depilatory",
       "catLabel": "脱毛膏",
@@ -1154,7 +1163,7 @@
       "url": "https://www.amazon.com/dp/B0BG1T2DTZ",
       "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/31YvfHzMaYL._SS200_.jpg",
       "sales": 35537,
-      "grow": 0.75,
+      "grow": 0.1082,
       "trend": "稳定",
       "bsrSmall": 1,
       "stars": 4.3,
@@ -1162,9 +1171,9 @@
       "price": 9.58,
       "days": 518,
       "source": "脱毛膏-卖家精灵.xlsx",
-      "asOf": "2026-12-01 同口径刷新（销量/趋势：卖家精灵 MCP 估算）",
+      "asOf": "2026-12-04",
       "rev": 348537,
-      "why": "月销 35,537（估算，本类 P75 3,663）、二级类目第 1 名（本类 P25 19.5）、趋势稳定、增长 75.0%，本类目相对靠前",
+      "why": "月销 35,537（估算，本类 P75 3,663）、二级类目第 1 名（本类 P25 19.5）、趋势稳定、增长 10.8%，本类目相对靠前",
       "board": "hot",
       "pain": {
         "count": 2,
@@ -1259,145 +1268,6 @@
       ]
     },
     {
-      "asin": "B0009EILKS",
-      "cat": "porestrip",
-      "catLabel": "去黑头鼻贴",
-      "title": "Bioré Original Blackhead Remover Strips, Deep Cleansing Nose Strips With Instant Pore Unclogging, Features C-Bond Technology, Oil-Free, Non-Comedogenic Use, 14 Count",
-      "brand": "Bioré",
-      "url": "https://www.amazon.com/dp/B0009EILKS",
-      "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41NkwogJu8L._SS200_.jpg",
-      "sales": 28005,
-      "grow": 0.13,
-      "trend": "稳定",
-      "bsrSmall": 5,
-      "stars": 4.4,
-      "reviews": 49962,
-      "price": 10.97,
-      "days": 5230,
-      "source": "鼻贴-卖家精灵.xlsx",
-      "asOf": "2026-12-01 同口径刷新（销量/趋势：卖家精灵 MCP 估算）",
-      "rev": 249644,
-      "why": "月销 28,005（估算，本类 P75 8,480）、二级类目第 5 名（本类 P25 22）、趋势稳定、增长 13.0%，本类目相对靠前",
-      "board": "hot",
-      "pain": {
-        "count": 5,
-        "themeCounts": {
-          "效果不明显/无效": 4,
-          "贴合/使用不便": 2,
-          "刺激/灼伤/过敏": 1
-        },
-        "catThemeCounts": {
-          "效果不明显/无效": 72,
-          "贴合/使用不便": 16,
-          "刺激/灼伤/过敏": 40,
-          "包装/分量不足": 33,
-          "其他": 90,
-          "气味难闻": 13
-        },
-        "catNegativeCount": 214,
-        "catCoveredAsins": 14,
-        "examples": [
-          {
-            "text": "They're not as good as they advertise them to be.",
-            "rating": 3,
-            "date": "2026-11-14",
-            "url": "https://www.amazon.com/gp/customer-reviews/R3S12NF46VUXZ4",
-            "themes": [
-              "效果不明显/无效"
-            ]
-          },
-          {
-            "text": "Disappointed, nothing can off. Waste of money.",
-            "rating": 1,
-            "date": "2026-11-15",
-            "url": "https://www.amazon.com/gp/customer-reviews/R3QDLQA9MXD1KM",
-            "themes": [
-              "效果不明显/无效"
-            ]
-          },
-          {
-            "text": "These don’t work at all.",
-            "rating": 1,
-            "date": "2026-11-22",
-            "url": "https://www.amazon.com/gp/customer-reviews/R1WNSWYFUI1UYG",
-            "themes": [
-              "效果不明显/无效"
-            ]
-          },
-          {
-            "text": "Won’t stay on  junk",
-            "rating": 1,
-            "date": "2026-11-13",
-            "url": "https://www.amazon.com/gp/customer-reviews/R3HFULB2BL36M8",
-            "themes": [
-              "贴合/使用不便"
-            ]
-          },
-          {
-            "text": "Don’t waste your money. There is NO sticky . Tossed in trash",
-            "rating": 1,
-            "date": "2026-11-21",
-            "url": "https://www.amazon.com/gp/customer-reviews/R374OGVX8NDDIB",
-            "themes": [
-              "刺激/灼伤/过敏",
-              "效果不明显/无效",
-              "贴合/使用不便"
-            ]
-          }
-        ]
-      },
-      "words": [
-        {
-          "kw": "pore strips",
-          "search": 81188,
-          "supply": 3305,
-          "ratio": 24.57,
-          "source": "关键词/去黑头鼻贴/（卖家精灵导出 3 份；未逐词记录具体文件）",
-          "asOf": "2026-11-30"
-        },
-        {
-          "kw": "biore pore strips",
-          "search": 64553,
-          "supply": 244,
-          "ratio": 264.56,
-          "source": "关键词/去黑头鼻贴/（卖家精灵导出 3 份；未逐词记录具体文件）",
-          "asOf": "2026-11-30"
-        },
-        {
-          "kw": "blackhead remover strip",
-          "search": 49634,
-          "supply": 594,
-          "ratio": 83.56,
-          "source": "关键词/去黑头鼻贴/（卖家精灵导出 3 份；未逐词记录具体文件）",
-          "asOf": "2026-11-30"
-        },
-        {
-          "kw": "nose strips blackhead remover",
-          "search": 46876,
-          "supply": 377,
-          "ratio": 124.34,
-          "source": "关键词/去黑头鼻贴/（卖家精灵导出 3 份；未逐词记录具体文件）",
-          "asOf": "2026-11-30"
-        },
-        {
-          "kw": "nose pore strips",
-          "search": 38012,
-          "supply": 635,
-          "ratio": 59.86,
-          "source": "关键词/去黑头鼻贴/（卖家精灵导出 3 份；未逐词记录具体文件）",
-          "asOf": "2026-11-30"
-        },
-        {
-          "kw": "black head remover for nose",
-          "search": 33549,
-          "supply": 1460,
-          "ratio": 22.98,
-          "source": "关键词/去黑头鼻贴/（卖家精灵导出 3 份；未逐词记录具体文件）",
-          "asOf": "2026-11-30"
-        }
-      ]
-    },
-    {
       "asin": "B003JFJF4A",
       "cat": "waxstrip",
       "catLabel": "脱毛贴",
@@ -1414,7 +1284,7 @@
       "price": 4.47,
       "days": 4784,
       "source": "卖家精灵 MCP 采集",
-      "asOf": "2026-12-02 采集（卖家精灵 MCP 同口径）",
+      "asOf": "2026-12-04",
       "rev": 88037,
       "why": "月销 19,695（估算，本类 P75 3,524）、二级类目第 2 名（本类 P25 11.5）、趋势稳定、增长 0.3%，本类目相对靠前",
       "board": "hot",
@@ -1562,9 +1432,176 @@
           "asOf": "2026-11-30"
         }
       ]
+    },
+    {
+      "asin": "B0C1TZ73G3",
+      "cat": "porestrip",
+      "catLabel": "去黑头鼻贴",
+      "title": "Peach Slices - Nose Pore Patches (7 ct) - Overnight Blackhead Remover - Pore Strips - Absorbs Gunk - Thin, Flexible & Painless - Hydrocolloid Patches - Vegan & Cruelty Free - Korean Skin Care & Beauty",
+      "brand": "Peach Slices",
+      "url": "https://www.amazon.com/dp/B0C1TZ73G3",
+      "img": "https://m.media-amazon.com/images/I/416IiH8KVEL._SS200_.jpg",
+      "sales": 10292,
+      "grow": 0.0011,
+      "trend": "稳定",
+      "bsrSmall": 15,
+      "stars": 4.3,
+      "reviews": 3415,
+      "price": 6.49,
+      "days": 330,
+      "source": "鼻贴-卖家精灵.xlsx",
+      "asOf": "2026-12-04",
+      "rev": 39594,
+      "why": "月销 10,292（估算，本类 P75 8,480）、二级类目第 15 名（本类 P25 22）、趋势稳定、增长 0.1%，本类目相对靠前",
+      "board": "hot",
+      "pain": {
+        "count": 9,
+        "themeCounts": {
+          "效果不明显/无效": 5,
+          "贴合/使用不便": 2,
+          "包装/分量不足": 2,
+          "其他": 2
+        },
+        "catThemeCounts": {
+          "效果不明显/无效": 72,
+          "贴合/使用不便": 16,
+          "刺激/灼伤/过敏": 40,
+          "包装/分量不足": 33,
+          "其他": 90,
+          "气味难闻": 13
+        },
+        "catNegativeCount": 214,
+        "catCoveredAsins": 14,
+        "examples": [
+          {
+            "text": "These do not work as well at the Vue brand and the adhesive is so strong that it leaves a residue for multiple days despite scrubbing. I will never use this again",
+            "rating": 1,
+            "date": "2026-11-02",
+            "url": "https://www.amazon.com/gp/customer-reviews/R3KP9W0B0B5SZL",
+            "themes": [
+              "效果不明显/无效"
+            ]
+          },
+          {
+            "text": "Purchased based off of reviews. I wasn’t completely disappointed, but I also don’t think they were as great as they could be. They are extremely sticky and I feel like they shouldn’t be as hard to get off your face as they were. I noticed some difference but not sure if it was because the patch actually worked or if it was so adhered to my skin, then it literally just changed to white in some places as that was the only real visible difference. Of course your skin is smoother when you take it off because it is soo sticky. I won’t be purchasing again.",
+            "rating": 3,
+            "date": "2026-11-04",
+            "url": "https://www.amazon.com/gp/customer-reviews/RCW7ALKIGGNP3",
+            "themes": [
+              "贴合/使用不便"
+            ]
+          },
+          {
+            "text": "I find that the Biore strips work far better and much faster. I have very serious blackheads, and these didn't really do much for me. I was hoping they would be big enough to fit across my nice and cheeks because I have blackheads there as well, but they're about the same size as the Biore strips.",
+            "rating": 3,
+            "date": "2026-11-07",
+            "url": "https://www.amazon.com/gp/customer-reviews/R1L9DXDI3A975B",
+            "themes": [
+              "包装/分量不足"
+            ]
+          },
+          {
+            "text": "I did not get the results I read about.",
+            "rating": 1,
+            "date": "2026-11-15",
+            "url": "https://www.amazon.com/gp/customer-reviews/R2DDCLYZNTFISG",
+            "themes": [
+              "效果不明显/无效"
+            ]
+          },
+          {
+            "text": "Doesnt work not even 10%",
+            "rating": 1,
+            "date": "2026-10-17",
+            "url": "https://www.amazon.com/gp/customer-reviews/R3TPE71ATN7BDD",
+            "themes": [
+              "效果不明显/无效"
+            ]
+          },
+          {
+            "text": "If you are thinking they'd finally get rid of the blackheads, it is a wrong expectation. They would just sit there and soaked up some oil and that's it. The whole \"Overnight Blackhead Remover\" thing on the box is not a legitimate outcome. These patches absorb liquid, not the actual blackhead stuck in your pore. They make your skin less oily. But the adhesive don't pull anything out. Waste of money if you have real blackheads. Not effective.",
+            "rating": 1,
+            "date": "2026-10-24",
+            "url": "https://www.amazon.com/gp/customer-reviews/R3AOBTG1ZYWQXB",
+            "themes": [
+              "效果不明显/无效",
+              "贴合/使用不便",
+              "包装/分量不足"
+            ]
+          },
+          {
+            "text": "Not very impressed",
+            "rating": 2,
+            "date": "2026-10-24",
+            "url": "https://www.amazon.com/gp/customer-reviews/R3TB3JPP6BSJI3",
+            "themes": [
+              "其他"
+            ]
+          },
+          {
+            "text": "They seem okay I didn’t really notice any difference after using them",
+            "rating": 3,
+            "date": "2026-10-04",
+            "url": "https://www.amazon.com/gp/customer-reviews/R1KPIQMXJMPIBY",
+            "themes": [
+              "其他"
+            ]
+          }
+        ]
+      },
+      "words": [
+        {
+          "kw": "pore strips",
+          "search": 81188,
+          "supply": 3305,
+          "ratio": 24.57,
+          "source": "关键词/去黑头鼻贴/（卖家精灵导出 3 份；未逐词记录具体文件）",
+          "asOf": "2026-11-30"
+        },
+        {
+          "kw": "biore pore strips",
+          "search": 64553,
+          "supply": 244,
+          "ratio": 264.56,
+          "source": "关键词/去黑头鼻贴/（卖家精灵导出 3 份；未逐词记录具体文件）",
+          "asOf": "2026-11-30"
+        },
+        {
+          "kw": "blackhead remover strip",
+          "search": 49634,
+          "supply": 594,
+          "ratio": 83.56,
+          "source": "关键词/去黑头鼻贴/（卖家精灵导出 3 份；未逐词记录具体文件）",
+          "asOf": "2026-11-30"
+        },
+        {
+          "kw": "nose strips blackhead remover",
+          "search": 46876,
+          "supply": 377,
+          "ratio": 124.34,
+          "source": "关键词/去黑头鼻贴/（卖家精灵导出 3 份；未逐词记录具体文件）",
+          "asOf": "2026-11-30"
+        },
+        {
+          "kw": "nose pore strips",
+          "search": 38012,
+          "supply": 635,
+          "ratio": 59.86,
+          "source": "关键词/去黑头鼻贴/（卖家精灵导出 3 份；未逐词记录具体文件）",
+          "asOf": "2026-11-30"
+        },
+        {
+          "kw": "black head remover for nose",
+          "search": 33549,
+          "supply": 1460,
+          "ratio": 22.98,
+          "source": "关键词/去黑头鼻贴/（卖家精灵导出 3 份；未逐词记录具体文件）",
+          "asOf": "2026-11-30"
+        }
+      ]
     }
   ],
-  "hotTotalQualified": 42,
+  "hotTotalQualified": 33,
   "allIndex": [
     {
       "asin": "B0BG1T2DTZ",
@@ -1574,7 +1611,7 @@
       "sales": 35537,
       "reviews": 10531,
       "days": 518,
-      "grow": 0.75,
+      "grow": 0.1082,
       "trend": "稳定",
       "bsrSmall": 1
     },
@@ -1586,7 +1623,7 @@
       "sales": 18033,
       "reviews": 18115,
       "days": 2248,
-      "grow": 0.29,
+      "grow": 0.3675,
       "trend": "起量",
       "bsrSmall": 2
     },
@@ -1598,7 +1635,7 @@
       "sales": 14744,
       "reviews": 5140,
       "days": 816,
-      "grow": 0.3,
+      "grow": -0.1871,
       "trend": "稳定",
       "bsrSmall": 3
     },
@@ -1610,7 +1647,7 @@
       "sales": 11066,
       "reviews": 4420,
       "days": 945,
-      "grow": 0.16,
+      "grow": -0.184,
       "trend": "稳定",
       "bsrSmall": 5
     },
@@ -1622,7 +1659,7 @@
       "sales": 10355,
       "reviews": 5157,
       "days": 1463,
-      "grow": 0.18,
+      "grow": 0.4167,
       "trend": "起量",
       "bsrSmall": 7
     },
@@ -1634,7 +1671,7 @@
       "sales": 7284,
       "reviews": 1785,
       "days": 365,
-      "grow": -0.12,
+      "grow": -0.4256,
       "trend": "下滑",
       "bsrSmall": 8
     },
@@ -1646,7 +1683,7 @@
       "sales": 4381,
       "reviews": 4610,
       "days": 3108,
-      "grow": -0.05,
+      "grow": -0.3534,
       "trend": "下滑",
       "bsrSmall": 12
     },
@@ -1658,7 +1695,7 @@
       "sales": 4253,
       "reviews": 1360,
       "days": 541,
-      "grow": 0.07,
+      "grow": -0.2961,
       "trend": "稳定",
       "bsrSmall": 9
     },
@@ -1670,7 +1707,7 @@
       "sales": 3815,
       "reviews": 854,
       "days": 466,
-      "grow": 0.13,
+      "grow": -0.0569,
       "trend": "稳定",
       "bsrSmall": 12
     },
@@ -1682,7 +1719,7 @@
       "sales": 1761,
       "reviews": 11185,
       "days": 4195,
-      "grow": -0.15,
+      "grow": -0.3576,
       "trend": "下滑",
       "bsrSmall": 22
     },
@@ -1694,7 +1731,7 @@
       "sales": 1658,
       "reviews": 2054,
       "days": 664,
-      "grow": -0.15,
+      "grow": -0.1804,
       "trend": "稳定",
       "bsrSmall": 24
     },
@@ -1706,7 +1743,7 @@
       "sales": 1869,
       "reviews": 1708,
       "days": 996,
-      "grow": 0.14,
+      "grow": -0.1594,
       "trend": "稳定",
       "bsrSmall": 19
     },
@@ -1718,7 +1755,7 @@
       "sales": 1590,
       "reviews": 784,
       "days": 259,
-      "grow": 0.22,
+      "grow": -0.4741,
       "trend": "下滑",
       "bsrSmall": 23
     },
@@ -1730,7 +1767,7 @@
       "sales": 1315,
       "reviews": 3680,
       "days": 4517,
-      "grow": -0.06,
+      "grow": 0.1648,
       "trend": "稳定",
       "bsrSmall": 27
     },
@@ -1742,7 +1779,7 @@
       "sales": 927,
       "reviews": 256,
       "days": 250,
-      "grow": 0.12,
+      "grow": 0.8753,
       "trend": "起量",
       "bsrSmall": 34
     },
@@ -2078,7 +2115,7 @@
       "sales": 28005,
       "reviews": 49962,
       "days": 5230,
-      "grow": 0.13,
+      "grow": -0.1886,
       "trend": "稳定",
       "bsrSmall": 5
     },
@@ -2090,7 +2127,7 @@
       "sales": 8444,
       "reviews": 33902,
       "days": 4683,
-      "grow": -0.18,
+      "grow": -0.5217,
       "trend": "下滑",
       "bsrSmall": null
     },
@@ -2102,7 +2139,7 @@
       "sales": 10292,
       "reviews": 3415,
       "days": 330,
-      "grow": 0.16,
+      "grow": 0.0011,
       "trend": "稳定",
       "bsrSmall": 15
     },
@@ -2114,7 +2151,7 @@
       "sales": 6393,
       "reviews": 3773,
       "days": 2275,
-      "grow": -0.07,
+      "grow": 0.4844,
       "trend": "起量",
       "bsrSmall": 41
     },
@@ -2126,7 +2163,7 @@
       "sales": 8543,
       "reviews": 99,
       "days": 165,
-      "grow": 0.58,
+      "grow": 1.4541,
       "trend": "起量",
       "bsrSmall": 22
     },
@@ -2138,7 +2175,7 @@
       "sales": 5974,
       "reviews": 5524,
       "days": 1821,
-      "grow": 0.08,
+      "grow": -0.0276,
       "trend": "稳定",
       "bsrSmall": 28
     },
@@ -2150,7 +2187,7 @@
       "sales": 4653,
       "reviews": 170,
       "days": 259,
-      "grow": 0.5,
+      "grow": 1.0386,
       "trend": "起量",
       "bsrSmall": 47
     },
@@ -2162,7 +2199,7 @@
       "sales": 5154,
       "reviews": 7930,
       "days": 567,
-      "grow": 0.01,
+      "grow": -0.2025,
       "trend": "稳定",
       "bsrSmall": 43
     },
@@ -2174,7 +2211,7 @@
       "sales": 3867,
       "reviews": 1453,
       "days": 387,
-      "grow": 0.7,
+      "grow": 0.1002,
       "trend": "稳定",
       "bsrSmall": 41
     },
@@ -2186,7 +2223,7 @@
       "sales": 3420,
       "reviews": 15831,
       "days": 2312,
-      "grow": -0.13,
+      "grow": -0.033,
       "trend": "稳定",
       "bsrSmall": 51
     },
@@ -2198,7 +2235,7 @@
       "sales": 1220,
       "reviews": 223,
       "days": 430,
-      "grow": 0.31,
+      "grow": -0.1109,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -2210,7 +2247,7 @@
       "sales": 1309,
       "reviews": 506,
       "days": 1561,
-      "grow": 0.11,
+      "grow": 0.2653,
       "trend": "稳定",
       "bsrSmall": 81
     },
@@ -2222,7 +2259,7 @@
       "sales": 1086,
       "reviews": 438,
       "days": 1129,
-      "grow": 0.8,
+      "grow": -0.5446,
       "trend": "下滑",
       "bsrSmall": 77
     },
@@ -2234,7 +2271,7 @@
       "sales": 708,
       "reviews": 29,
       "days": 179,
-      "grow": 0.52,
+      "grow": 1.7778,
       "trend": "起量",
       "bsrSmall": 112
     },
@@ -2246,7 +2283,7 @@
       "sales": 598,
       "reviews": 894,
       "days": 1570,
-      "grow": -0.03,
+      "grow": -0.1717,
       "trend": "稳定",
       "bsrSmall": 137
     },
@@ -2354,7 +2391,7 @@
       "sales": 343156,
       "reviews": 95302,
       "days": 2255,
-      "grow": 0.87,
+      "grow": 0.5504,
       "trend": "起量",
       "bsrSmall": 1
     },
@@ -2366,7 +2403,7 @@
       "sales": 133653,
       "reviews": 155477,
       "days": 2726,
-      "grow": 0.9,
+      "grow": -0.1855,
       "trend": "稳定",
       "bsrSmall": 2
     },
@@ -2378,7 +2415,7 @@
       "sales": 87281,
       "reviews": 43223,
       "days": 254,
-      "grow": 0.37,
+      "grow": 0.3077,
       "trend": "起量",
       "bsrSmall": 4
     },
@@ -2390,7 +2427,7 @@
       "sales": 93443,
       "reviews": 38435,
       "days": 3145,
-      "grow": 0.23,
+      "grow": -0.0334,
       "trend": "稳定",
       "bsrSmall": 3
     },
@@ -2402,7 +2439,7 @@
       "sales": 70395,
       "reviews": 60172,
       "days": 1483,
-      "grow": 0.4388,
+      "grow": -0.0288,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -2414,7 +2451,7 @@
       "sales": 64174,
       "reviews": 18333,
       "days": 185,
-      "grow": 0.1,
+      "grow": null,
       "trend": "新品",
       "bsrSmall": 5
     },
@@ -2426,7 +2463,7 @@
       "sales": 62360,
       "reviews": 53159,
       "days": 5230,
-      "grow": 0.39,
+      "grow": 0.0616,
       "trend": "稳定",
       "bsrSmall": 14
     },
@@ -2438,7 +2475,7 @@
       "sales": 51202,
       "reviews": 14052,
       "days": 1296,
-      "grow": 0.28,
+      "grow": -0.0302,
       "trend": "稳定",
       "bsrSmall": 11
     },
@@ -2450,7 +2487,7 @@
       "sales": 50473,
       "reviews": 46747,
       "days": 6147,
-      "grow": 0.17,
+      "grow": 0.0272,
       "trend": "稳定",
       "bsrSmall": 7
     },
@@ -2462,7 +2499,7 @@
       "sales": 42916,
       "reviews": 52475,
       "days": 1680,
-      "grow": 0.18,
+      "grow": -0.1407,
       "trend": "稳定",
       "bsrSmall": 14
     },
@@ -2474,7 +2511,7 @@
       "sales": 44523,
       "reviews": 31141,
       "days": 4913,
-      "grow": 1.13,
+      "grow": 0.7126,
       "trend": "起量",
       "bsrSmall": 15
     },
@@ -2486,7 +2523,7 @@
       "sales": 39472,
       "reviews": 18754,
       "days": 362,
-      "grow": 0.3,
+      "grow": -0.1139,
       "trend": "稳定",
       "bsrSmall": 16
     },
@@ -2498,7 +2535,7 @@
       "sales": 38487,
       "reviews": 6458,
       "days": 324,
-      "grow": 0.08,
+      "grow": 1.2535,
       "trend": "起量",
       "bsrSmall": 12
     },
@@ -2510,7 +2547,7 @@
       "sales": 28751,
       "reviews": 23593,
       "days": 4913,
-      "grow": 1.5,
+      "grow": 1.0714,
       "trend": "起量",
       "bsrSmall": 20
     },
@@ -2522,7 +2559,7 @@
       "sales": 42580,
       "reviews": 5982,
       "days": 396,
-      "grow": 0.52,
+      "grow": -0.1169,
       "trend": "稳定",
       "bsrSmall": 8
     },
@@ -2846,7 +2883,7 @@
       "sales": 11057,
       "reviews": 1001,
       "days": 641,
-      "grow": 0.48,
+      "grow": 0.1545,
       "trend": "稳定",
       "bsrSmall": 1
     },
@@ -2858,7 +2895,7 @@
       "sales": 6856,
       "reviews": 2154,
       "days": 603,
-      "grow": 0.07,
+      "grow": -0.0871,
       "trend": "稳定",
       "bsrSmall": 6
     },
@@ -2870,7 +2907,7 @@
       "sales": 5625,
       "reviews": 8880,
       "days": 5226,
-      "grow": 0.02,
+      "grow": 0.05,
       "trend": "稳定",
       "bsrSmall": 3
     },
@@ -2882,7 +2919,7 @@
       "sales": 3621,
       "reviews": 59,
       "days": 49,
-      "grow": -0.03,
+      "grow": null,
       "trend": "新品",
       "bsrSmall": 35
     },
@@ -2894,7 +2931,7 @@
       "sales": 5538,
       "reviews": 87,
       "days": 28,
-      "grow": -0.03,
+      "grow": null,
       "trend": "新品",
       "bsrSmall": 10
     },
@@ -2918,7 +2955,7 @@
       "sales": 2704,
       "reviews": 8119,
       "days": 5230,
-      "grow": 0.1,
+      "grow": -0.1682,
       "trend": "稳定",
       "bsrSmall": 16
     },
@@ -2930,7 +2967,7 @@
       "sales": 982,
       "reviews": 184,
       "days": 206,
-      "grow": 0.34,
+      "grow": 0.0675,
       "trend": "稳定",
       "bsrSmall": 28
     },
@@ -2942,7 +2979,7 @@
       "sales": 538,
       "reviews": 2112,
       "days": 77,
-      "grow": 0.38,
+      "grow": null,
       "trend": "新品",
       "bsrSmall": 65
     },
@@ -2954,7 +2991,7 @@
       "sales": 631,
       "reviews": 189,
       "days": 258,
-      "grow": 0,
+      "grow": 0.1427,
       "trend": "稳定",
       "bsrSmall": 53
     },
@@ -2978,7 +3015,7 @@
       "sales": 418,
       "reviews": 185,
       "days": 203,
-      "grow": -0.28,
+      "grow": null,
       "trend": "新品",
       "bsrSmall": 59
     },
@@ -2990,7 +3027,7 @@
       "sales": 359,
       "reviews": 1600,
       "days": 2969,
-      "grow": -0.42,
+      "grow": 0.1478,
       "trend": "稳定",
       "bsrSmall": 63
     },
@@ -3002,7 +3039,7 @@
       "sales": 144,
       "reviews": 23,
       "days": 103,
-      "grow": -0.14,
+      "grow": null,
       "trend": "新品",
       "bsrSmall": 120
     },
@@ -3014,7 +3051,7 @@
       "sales": 168,
       "reviews": 61,
       "days": 319,
-      "grow": -0.3,
+      "grow": 0.3929,
       "trend": "起量",
       "bsrSmall": 83
     },
@@ -3322,7 +3359,7 @@
       "sales": 123270,
       "reviews": 72256,
       "days": 3452,
-      "grow": 0.0061,
+      "grow": 0.006,
       "trend": "稳定",
       "bsrSmall": 11
     },
@@ -3334,7 +3371,7 @@
       "sales": 163410,
       "reviews": 28312,
       "days": 692,
-      "grow": -0.0666,
+      "grow": -0.0651,
       "trend": "稳定",
       "bsrSmall": 1
     },
@@ -3382,7 +3419,7 @@
       "sales": 140220,
       "reviews": 8426,
       "days": 818,
-      "grow": 0.1616,
+      "grow": 0.1612,
       "trend": "稳定",
       "bsrSmall": 2
     },
@@ -3454,7 +3491,7 @@
       "sales": 108090,
       "reviews": 16030,
       "days": 243,
-      "grow": -0.347,
+      "grow": -0.3471,
       "trend": "下滑",
       "bsrSmall": 5
     },
@@ -3466,7 +3503,7 @@
       "sales": 98490,
       "reviews": 5938,
       "days": 342,
-      "grow": 0.6392,
+      "grow": 0.6449,
       "trend": "起量",
       "bsrSmall": null
     },
@@ -3478,7 +3515,7 @@
       "sales": 102690,
       "reviews": 109367,
       "days": 4252,
-      "grow": 0.2194,
+      "grow": 0.2195,
       "trend": "稳定",
       "bsrSmall": 4
     },
@@ -3502,7 +3539,7 @@
       "sales": 79200,
       "reviews": 8292,
       "days": 440,
-      "grow": 0.2771,
+      "grow": 0.2774,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3538,7 +3575,7 @@
       "sales": 64020,
       "reviews": 18998,
       "days": 300,
-      "grow": 0.0849,
+      "grow": 0.085,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3550,7 +3587,7 @@
       "sales": 64020,
       "reviews": 19069,
       "days": 2140,
-      "grow": 0.2375,
+      "grow": 0.2376,
       "trend": "稳定",
       "bsrSmall": 17
     },
@@ -3562,7 +3599,7 @@
       "sales": 64020,
       "reviews": 18986,
       "days": 300,
-      "grow": 0.0807,
+      "grow": 0.0808,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3574,7 +3611,7 @@
       "sales": 64020,
       "reviews": 19057,
       "days": 300,
-      "grow": 0.0851,
+      "grow": 0.085,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3586,7 +3623,7 @@
       "sales": 63990,
       "reviews": 19069,
       "days": 2164,
-      "grow": 0.2373,
+      "grow": 0.2374,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3598,7 +3635,7 @@
       "sales": 64050,
       "reviews": 19057,
       "days": 273,
-      "grow": 0.0851,
+      "grow": 0.0852,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3610,7 +3647,7 @@
       "sales": 74910,
       "reviews": 6064,
       "days": 381,
-      "grow": 0.152,
+      "grow": 0.1521,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3622,7 +3659,7 @@
       "sales": 75060,
       "reviews": 727,
       "days": 333,
-      "grow": 0.136,
+      "grow": 0.1383,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3634,7 +3671,7 @@
       "sales": 74670,
       "reviews": 153,
       "days": 381,
-      "grow": 0.1357,
+      "grow": 0.1358,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3646,7 +3683,7 @@
       "sales": 74430,
       "reviews": 175,
       "days": 238,
-      "grow": 0.1344,
+      "grow": 0.1343,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3658,7 +3695,7 @@
       "sales": 74700,
       "reviews": 6064,
       "days": 260,
-      "grow": 0.1359,
+      "grow": 0.136,
       "trend": "稳定",
       "bsrSmall": 6
     },
@@ -3670,7 +3707,7 @@
       "sales": 74880,
       "reviews": 102,
       "days": null,
-      "grow": 0.137,
+      "grow": 0.1371,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3706,7 +3743,7 @@
       "sales": 55350,
       "reviews": 11453,
       "days": 352,
-      "grow": -0.1807,
+      "grow": -0.1806,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3730,7 +3767,7 @@
       "sales": 55260,
       "reviews": 6408,
       "days": 1359,
-      "grow": -0.1681,
+      "grow": -0.1682,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3754,7 +3791,7 @@
       "sales": 55530,
       "reviews": 4825,
       "days": 1142,
-      "grow": -0.1837,
+      "grow": -0.183,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3766,7 +3803,7 @@
       "sales": 55290,
       "reviews": 15244,
       "days": 2462,
-      "grow": -0.1495,
+      "grow": -0.1494,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3790,7 +3827,7 @@
       "sales": 55230,
       "reviews": 477,
       "days": 304,
-      "grow": -0.1683,
+      "grow": -0.1684,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3802,7 +3839,7 @@
       "sales": 65160,
       "reviews": 3108,
       "days": 563,
-      "grow": 0.4648,
+      "grow": 0.4659,
       "trend": "起量",
       "bsrSmall": null
     },
@@ -3850,7 +3887,7 @@
       "sales": 55380,
       "reviews": 197,
       "days": 238,
-      "grow": -0.1975,
+      "grow": -0.1974,
       "trend": "稳定",
       "bsrSmall": null
     },
@@ -3910,7 +3947,7 @@
       "sales": 65070,
       "reviews": 6412,
       "days": 939,
-      "grow": 0.4412,
+      "grow": 0.4435,
       "trend": "起量",
       "bsrSmall": null
     },
@@ -3934,7 +3971,7 @@
       "sales": 65160,
       "reviews": 405,
       "days": 397,
-      "grow": 0.4388,
+      "grow": 0.4389,
       "trend": "起量",
       "bsrSmall": null
     },
@@ -3946,7 +3983,7 @@
       "sales": 65250,
       "reviews": 353,
       "days": 394,
-      "grow": 0.4373,
+      "grow": 0.4372,
       "trend": "起量",
       "bsrSmall": null
     },
@@ -3958,7 +3995,7 @@
       "sales": 164611,
       "reviews": 85112,
       "days": 2595,
-      "grow": 0.25,
+      "grow": 0.006,
       "trend": "稳定",
       "bsrSmall": 2
     },
@@ -3970,7 +4007,7 @@
       "sales": 145537,
       "reviews": 47140,
       "days": 3622,
-      "grow": 0.35,
+      "grow": 0.3723,
       "trend": "起量",
       "bsrSmall": 5
     },
@@ -3982,7 +4019,7 @@
       "sales": 133767,
       "reviews": 133844,
       "days": 355,
-      "grow": 0.21,
+      "grow": 0.199,
       "trend": "稳定",
       "bsrSmall": 11
     },
@@ -3994,7 +4031,7 @@
       "sales": 111945,
       "reviews": 36179,
       "days": 332,
-      "grow": 0.52,
+      "grow": -0.2449,
       "trend": "稳定",
       "bsrSmall": 7
     },
@@ -4006,7 +4043,7 @@
       "sales": 129275,
       "reviews": 105662,
       "days": 265,
-      "grow": -0.49,
+      "grow": -0.1465,
       "trend": "稳定",
       "bsrSmall": 6
     },
@@ -4018,7 +4055,7 @@
       "sales": 114376,
       "reviews": 40558,
       "days": 3622,
-      "grow": 0.59,
+      "grow": 0.3697,
       "trend": "起量",
       "bsrSmall": 6
     },
@@ -4030,7 +4067,7 @@
       "sales": 140451,
       "reviews": 5299,
       "days": 576,
-      "grow": 0.65,
+      "grow": 0.1169,
       "trend": "稳定",
       "bsrSmall": 1
     },
@@ -4042,7 +4079,7 @@
       "sales": 81656,
       "reviews": 22633,
       "days": 1141,
-      "grow": 0.3,
+      "grow": -0.0091,
       "trend": "稳定",
       "bsrSmall": 4
     },
@@ -4054,7 +4091,7 @@
       "sales": 63470,
       "reviews": 14158,
       "days": 2683,
-      "grow": 0.33,
+      "grow": 0.0947,
       "trend": "稳定",
       "bsrSmall": 8
     },
@@ -4066,7 +4103,7 @@
       "sales": 51193,
       "reviews": 16240,
       "days": 1956,
-      "grow": 0.28,
+      "grow": 0.074,
       "trend": "稳定",
       "bsrSmall": 16
     },
@@ -4078,7 +4115,7 @@
       "sales": 43467,
       "reviews": 36149,
       "days": 1594,
-      "grow": 0.19,
+      "grow": 0.111,
       "trend": "稳定",
       "bsrSmall": 18
     },
@@ -4090,7 +4127,7 @@
       "sales": 43833,
       "reviews": 27020,
       "days": 2337,
-      "grow": 0.38,
+      "grow": 0.2088,
       "trend": "稳定",
       "bsrSmall": 21
     },
@@ -4102,7 +4139,7 @@
       "sales": 38800,
       "reviews": 19844,
       "days": 4527,
-      "grow": 0.18,
+      "grow": 0.0207,
       "trend": "稳定",
       "bsrSmall": 2
     },
@@ -4114,7 +4151,7 @@
       "sales": 38909,
       "reviews": 23746,
       "days": 1958,
-      "grow": -0.01,
+      "grow": -0.0573,
       "trend": "稳定",
       "bsrSmall": 21
     },
@@ -4126,7 +4163,7 @@
       "sales": 31504,
       "reviews": 12769,
       "days": 1690,
-      "grow": 0.29,
+      "grow": -0.0366,
       "trend": "稳定",
       "bsrSmall": 25
     },
@@ -4330,7 +4367,7 @@
       "sales": 168506,
       "reviews": 71888,
       "days": 3424,
-      "grow": 0.1,
+      "grow": -0.259,
       "trend": "稳定",
       "bsrSmall": 2
     },
@@ -4342,7 +4379,7 @@
       "sales": 51396,
       "reviews": 153109,
       "days": 1019,
-      "grow": 1,
+      "grow": 0.0476,
       "trend": "稳定",
       "bsrSmall": 9
     },
@@ -4354,7 +4391,7 @@
       "sales": 61532,
       "reviews": 14873,
       "days": 2336,
-      "grow": 0.86,
+      "grow": 2.3557,
       "trend": "起量",
       "bsrSmall": 4
     },
@@ -4366,7 +4403,7 @@
       "sales": 44311,
       "reviews": 6892,
       "days": 1000,
-      "grow": 0.14,
+      "grow": 0.0501,
       "trend": "稳定",
       "bsrSmall": 5
     },
@@ -4378,7 +4415,7 @@
       "sales": 26188,
       "reviews": 7927,
       "days": 1462,
-      "grow": 0.37,
+      "grow": 0.0613,
       "trend": "稳定",
       "bsrSmall": 19
     },
@@ -4390,7 +4427,7 @@
       "sales": 35183,
       "reviews": 7373,
       "days": 1643,
-      "grow": 0.58,
+      "grow": 0.3078,
       "trend": "起量",
       "bsrSmall": 6
     },
@@ -4402,7 +4439,7 @@
       "sales": 22616,
       "reviews": 13521,
       "days": 1888,
-      "grow": 0.09,
+      "grow": 0.0737,
       "trend": "稳定",
       "bsrSmall": 20
     },
@@ -4414,7 +4451,7 @@
       "sales": 30088,
       "reviews": 884,
       "days": 382,
-      "grow": 0.58,
+      "grow": 10.1884,
       "trend": "起量",
       "bsrSmall": 7
     },
@@ -4426,7 +4463,7 @@
       "sales": 18255,
       "reviews": 11320,
       "days": 2309,
-      "grow": -0.06,
+      "grow": -0.0751,
       "trend": "稳定",
       "bsrSmall": 17
     },
@@ -4438,7 +4475,7 @@
       "sales": 11048,
       "reviews": 22002,
       "days": 3866,
-      "grow": -0.26,
+      "grow": 0.0515,
       "trend": "稳定",
       "bsrSmall": 29
     },
@@ -4450,7 +4487,7 @@
       "sales": 11108,
       "reviews": 36129,
       "days": 232,
-      "grow": -0.16,
+      "grow": -0.01,
       "trend": "稳定",
       "bsrSmall": 29
     },
@@ -4462,7 +4499,7 @@
       "sales": 13544,
       "reviews": 3402,
       "days": 3723,
-      "grow": 0.73,
+      "grow": 0.3233,
       "trend": "起量",
       "bsrSmall": 21
     },
@@ -4474,7 +4511,7 @@
       "sales": 10268,
       "reviews": 8558,
       "days": 4505,
-      "grow": 0.22,
+      "grow": 0.0646,
       "trend": "稳定",
       "bsrSmall": 42
     },
@@ -4486,7 +4523,7 @@
       "sales": 9174,
       "reviews": 4092,
       "days": 1468,
-      "grow": 0.07,
+      "grow": -0.0378,
       "trend": "稳定",
       "bsrSmall": 41
     },
@@ -4498,7 +4535,7 @@
       "sales": 9048,
       "reviews": 10593,
       "days": 4915,
-      "grow": 0.29,
+      "grow": -0.1211,
       "trend": "稳定",
       "bsrSmall": 34
     },
@@ -4774,7 +4811,7 @@
       "sales": 118961,
       "reviews": 37940,
       "days": 2635,
-      "grow": 2.19,
+      "grow": 3.1972,
       "trend": "起量",
       "bsrSmall": 5
     },
@@ -4786,7 +4823,7 @@
       "sales": 9087,
       "reviews": 2118,
       "days": 1042,
-      "grow": 0.78,
+      "grow": 0.3286,
       "trend": "起量",
       "bsrSmall": 76
     },
@@ -4798,7 +4835,7 @@
       "sales": 5832,
       "reviews": 4235,
       "days": 2330,
-      "grow": 2.05,
+      "grow": 0.6352,
       "trend": "起量",
       "bsrSmall": 162
     },
@@ -4810,7 +4847,7 @@
       "sales": 6672,
       "reviews": 1541,
       "days": 358,
-      "grow": 1.09,
+      "grow": 0.3622,
       "trend": "起量",
       "bsrSmall": 110
     },
@@ -4822,7 +4859,7 @@
       "sales": 5364,
       "reviews": 5757,
       "days": 1094,
-      "grow": 0.08,
+      "grow": 0.1358,
       "trend": "稳定",
       "bsrSmall": 143
     },
@@ -4834,7 +4871,7 @@
       "sales": 1294,
       "reviews": 1074,
       "days": 364,
-      "grow": 0.12,
+      "grow": 0.0165,
       "trend": "稳定",
       "bsrSmall": 415
     },
@@ -4846,7 +4883,7 @@
       "sales": 1325,
       "reviews": 391,
       "days": 880,
-      "grow": 0.1,
+      "grow": 0.3294,
       "trend": "起量",
       "bsrSmall": 316
     },
@@ -4858,7 +4895,7 @@
       "sales": 1297,
       "reviews": 436,
       "days": 1492,
-      "grow": 0.33,
+      "grow": 0.5965,
       "trend": "起量",
       "bsrSmall": 262
     },
@@ -4870,7 +4907,7 @@
       "sales": 1064,
       "reviews": 632,
       "days": 508,
-      "grow": 0.4,
+      "grow": 0.0295,
       "trend": "稳定",
       "bsrSmall": 431
     },
@@ -4882,7 +4919,7 @@
       "sales": 557,
       "reviews": 1144,
       "days": 1968,
-      "grow": 0.05,
+      "grow": 0.0717,
       "trend": "稳定",
       "bsrSmall": 716
     },
@@ -4894,7 +4931,7 @@
       "sales": 387,
       "reviews": 220,
       "days": 467,
-      "grow": 0.12,
+      "grow": -0.1927,
       "trend": "稳定",
       "bsrSmall": 1101
     },
@@ -4906,7 +4943,7 @@
       "sales": 283,
       "reviews": 546,
       "days": 1850,
-      "grow": 0.58,
+      "grow": null,
       "trend": "起量",
       "bsrSmall": 838
     },

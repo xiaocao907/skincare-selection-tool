@@ -43,6 +43,7 @@ const ctx = {
     querySelectorAll(sel) {
       if (sel === '.tab') return Array.from(el('tabs').innerHTML.matchAll(/data-c="([^"]+)"/g)).map(m => { const o = el('tab_' + m[1]); o.dataset = { c: m[1] }; return o; });
       if (sel === '#mainTable th') return Array.from(el('headRow').innerHTML.matchAll(/<th[^>]*data-k="([^"]+)"/g)).map(m => { const o = el('th_' + m[1]); o.dataset = { k: m[1] }; return o; });
+      if (sel === '#cmpTable th') return Array.from(el('cmpTable').innerHTML.matchAll(/<th[^>]*data-k="([^"]+)"/g)).map(m => { const o = el('cmpth_' + m[1]); o.dataset = { k: m[1] }; return o; });
       if (sel === '.grouprow') return Array.from(el('tbody').innerHTML.matchAll(/class="grouprow" data-toggle="([^"]+)"/g)).map(m => { const o = el('grp_' + m[1]); o.dataset = { toggle: m[1] }; return o; });
       if (sel === '.grid2') return [el('grid2_0'), el('grid2_1')];
       if (sel === '.blueOpen') return el('blueInlineCards').querySelectorAll('.blueOpen').concat(el('hotInlineCards').querySelectorAll('.blueOpen'));
@@ -645,7 +646,7 @@ try{
 
   // 8. 1.5 推荐页数据包与看板真实入榜一致（防数据倒退）
   try {
-    const rp = JSON.parse(fs.readFileSync(path.join(ROOT,'data/recommend_payload.json'),'utf8'));
+    const rp = JSON.parse(fs.readFileSync(path.join(ROOT,'data/recommend_payload_1.6.json'),'utf8'));
     ok('推荐页数据包基于 286 款正式数据', rp.allIndex.length === 286 && rp.packDate === '2026-12-04');
     const bSet = vm.runInContext('blueItems().map(x=>x.cat+"/"+x.asin).sort().join(",")', ctx);
     const hSet = vm.runInContext('hotItems().map(x=>x.cat+"/"+x.asin).sort().join(",")', ctx);
@@ -724,6 +725,45 @@ try{
   ok('B方案 推荐页多品跳过未入榜并列原因', /skipped\.push\(\{asin:a,res:res\}\)/.test(recHtmlB) && /未入榜，已跳过不混入材料/.test(recHtmlB));
   ok('B方案 多品封面/对比总表/结论三页齐备', /multiCoverPage\(deck\),methodPage\(\),multiComparePage\(deck\)/.test(recHtmlB) && /multiConclusionPage\(deck\)/.test(recHtmlB));
   ok('B方案 下载支持多品命名', /多品对比推荐-'\+deck\.items\.length\+'款/.test(recHtmlB));
+
+  // ---- 1.6 新增：品类横向对比（覆盖层，不常驻占版面）----
+  ok('品类对比 入口按钮在标签栏', /id="cmpOpen"/.test(html) && /tab tabCmp/.test(html) && /品类对比/.test(html));
+  ok('品类对比 覆盖层DOM齐备', /id="cmpMask"/.test(html) && /id="cmpPanel"/.test(html) && /id="cmpTable"/.test(html) && /id="cmpClose"/.test(html));
+  ok('品类对比 不占常驻版面（默认隐藏）', /\.cmpMask\{[^}]*display:none/.test(html) && /\.cmpPanel\{[^}]*display:none/.test(html) && /\.cmpPanel\.open\{display:block\}/.test(html));
+  ok('品类对比 计算/渲染函数已注入', typeof ctx.catCompareRows==='function' && typeof ctx.renderCmpTable==='function' && typeof ctx.openCmp==='function' && typeof ctx.closeCmp==='function');
+  // 计算口径：8 行、字段完整、默认按蓝海款数降序
+  const cmpRows=run('catCompareRows()');
+  ok('品类对比 恰好8个品类行', Array.isArray(cmpRows)&&cmpRows.length===8, cmpRows&&cmpRows.length);
+  ok('品类对比 每行字段完整', cmpRows.every(r=>'label n sales50 grow50 rev50 blue hot top1'.split(' ').every(k=>k in r)));
+  ok('品类对比 商品数合计286', cmpRows.reduce((s,r)=>s+r.n,0)===286, cmpRows.reduce((s,r)=>s+r.n,0));
+  const byBlue=cmpRows.slice().sort((a,b)=>b.blue-a.blue);
+  ok('品类对比 默认排序键=蓝海款数且降序', run('CMP_SORT.key')==='blue'&&run('CMP_SORT.desc')===true);
+  const render1=run('cmpInvalidate();renderCmpTable();catCompareRows().slice().sort((a,b)=>CMP_SORT.desc?b.blue-a.blue:a.blue-b.blue)[0].label');
+  ok('品类对比 渲染首行=蓝海最多品类', render1===byBlue[0].label, render1+' vs '+byBlue[0].label);
+  // 差评Top1集中度口径 = Top1主题标签数 / 主题标签总数（用 serum 实测数校验）
+  const serum=cmpRows.find(r=>r.key==='serum');
+  ok('品类对比 差评Top1口径正确', serum && Math.abs(serum.top1-314/1033)<0.0005, serum&&serum.top1);
+  ok('品类对比 Top1不超过1且非负', cmpRows.every(r=>r.top1===null||(r.top1>=0&&r.top1<=1)));
+  // 增长率缺失显示 — 而不是补 0：验证 cell 分支与文档说明
+  ok('品类对比 增长率缺失不补0', /增长率缺失的品类显示「—」，不补 0/.test(html) && /if\(v===null\|\|v===undefined\)return '<td class="na"/.test(code));
+  // 不新增数据源、不改门槛：蓝海/热卖款数直接取自现有函数结果
+  ok('品类对比 复用现有门槛函数计数', /blueItems\(\)\.forEach/.test(code) && /hotQualifiedAll\(\)\.forEach/.test(code));
+  // 渲染：表头8列、可排序；点击表头切换排序键
+  run('cmpInvalidate();renderCmpTable()');
+  const cmpHead=el('cmpTable').innerHTML;
+  ok('品类对比 表头8列', (cmpHead.match(/<th /g)||[]).length===8);
+  const thBlue=el('cmpth_blue');
+  if(thBlue&&typeof thBlue.onclick==='function'){
+    thBlue.onclick(); // 再次点击同列 → 切升序
+    ok('品类对比 点击表头切换升降序', run('CMP_SORT.desc')===false);
+    run('CMP_SORT={key:"blue",desc:true}'); // 复位
+  }else ok('品类对比 点击表头切换升降序',false,'蓝色表头未绑定 onclick');
+  // 开关覆盖层：classList.open 切换
+  run('openCmp()');
+  ok('品类对比 打开覆盖层', el('cmpPanel').classList.contains('open')&&el('cmpMask').classList.contains('open'));
+  run('closeCmp()');
+  ok('品类对比 关闭覆盖层', !el('cmpPanel').classList.contains('open')&&!el('cmpMask').classList.contains('open'));
+  ok('品类对比 ESC关闭已绑定', /e\.key==='Escape'\)closeCmp\(\)/.test(code));
 
   console.log('\nTOTAL', pass, 'pass /', fail, 'fail');
   process.exit(fail ? 1 : 0);

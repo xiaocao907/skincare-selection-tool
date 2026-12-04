@@ -630,7 +630,7 @@ try{
 
   // 8. 1.5 推荐页数据包与看板真实入榜一致（防数据倒退）
   try {
-    const rp = JSON.parse(fs.readFileSync(path.join(ROOT,'data/recommend_payload.json'),'utf8'));
+    const rp = JSON.parse(fs.readFileSync(path.join(ROOT,'data/recommend_payload_1.6.json'),'utf8'));
     ok('推荐页数据包基于 286 款正式数据', rp.allIndex.length === 286 && rp.packDate === '2026-12-04');
     const bSet = vm.runInContext('blueItems().map(x=>x.cat+"/"+x.asin).sort().join(",")', ctx);
     const hSet = vm.runInContext('hotItems().map(x=>x.cat+"/"+x.asin).sort().join(",")', ctx);

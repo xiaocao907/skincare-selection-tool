@@ -1,0 +1,18 @@
+{
+ "asOf": "2026-12-04",
+ "source": "E:/QY\\data\\all_formal_20261203.json",
+ "output": "E:/QY\\data\\all_formal_20261204.json",
+ "method": "trend.pts(mcp.asin_sales_trend.parentSales) 近3月均(pts[9:12])/前3月均(pts[6:9])-1",
+ "zeroQuota": true,
+ "stat": {
+  "total": 286,
+  "changed": 129,
+  "same": 157,
+  "toNull": 7,
+  "nullReasonUpdated": 0,
+  "nullReasonAdded": 21,
+  "cross20": 35,
+  "cross0": 32,
+  "growNonNull": 247
+ }
+}

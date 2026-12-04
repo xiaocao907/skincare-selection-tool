@@ -5,14 +5,14 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRC = path.join(ROOT, 'data', 'all_formal_20261203.json');
+const SRC = path.join(ROOT, 'data', 'all_formal_20261204.json');
 const OUT = path.join(ROOT, 'data', 'recommend_payload.json');
 
 const d = JSON.parse(fs.readFileSync(SRC, 'utf8'));
 const DATA = d.DATA;
 const ORDER = d.ORDER;
 const LABEL = d.LABEL;
-const PACK_DATE = '2026-12-03';
+const PACK_DATE = '2026-12-04';
 const BLUE_GATE = { maxDays: 90, minGrow: 0.2 };
 
 function pctile(arr, p) {

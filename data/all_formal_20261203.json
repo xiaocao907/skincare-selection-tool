@@ -81639,7 +81639,7 @@
         "classifyMethod": "关键词规则多标签归类（推断，需点开原文自行判断）",
         "source": "mcp.asin_review_list（2026-12-01 抓取；MCP 未返回直链，url 由真实 reviewId 按 Amazon 公开格式 gp/customer-reviews/<reviewId> 拼接，可点开核对）",
         "asOf": "2026-12-04",
-        "coverage": "27 个 ASIN，每款最多 100 条近期评论（2026-03 至 2026-11 区间，以各 ASIN 返回为准）"
+        "coverage": "9 个 ASIN，每款最多 100 条近期评论（2026-03 至 2026-11 区间，以各 ASIN 返回为准）"
       },
       "_formalMeta": {
         "asOf": "2026-12-04",

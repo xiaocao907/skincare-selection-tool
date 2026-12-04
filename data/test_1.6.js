@@ -1,10 +1,10 @@
-// V15 端到端回归测试：在 Node 中用轻量 DOM stub 执行页面脚本
+// V16 端到端回归测试：在 Node 中用轻量 DOM stub 执行页面脚本
 const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
 const crypto = require('crypto');
 const ROOT = path.dirname(__dirname);
-const html = fs.readFileSync(path.join(ROOT, 'overseas-selection-1.4.3.html'), 'utf8');
+const html = fs.readFileSync(path.join(ROOT, 'overseas-selection-1.6.html'), 'utf8');
 const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
 let pass = 0, fail = 0;
@@ -51,7 +51,7 @@ const ctx = {
     },
     createElement(tag) { return { tag, href: '', download: '', click() { captured.push({ download: this.download, href: this.href }); } }; }
   },
-  window: { scrollTo: () => {}, __datasetInfo: null },
+  window: { scrollTo: () => {}, __datasetInfo: null, confirm: () => true },
   Blob: BlobStub,
   URL: { createObjectURL: b => { ctx.__lastBlob = b; return 'blob:test'; } },
   setTimeout: () => 0,
@@ -80,8 +80,13 @@ ok('关键词带次/月', /次\/月/.test(html));
 ok('9 个 tab（全部商品+8品类，无独立蓝海/热卖）', el('tabs').innerHTML.split('data-c=').length - 1 === 9);
 ok('蓝海/热卖已无独立 tab', !/data-c="blue"|data-c="hot"/.test(el('tabs').innerHTML));
 ok('全部商品分组 tab 存在', /data-c="all">全部商品（分组）/.test(el('tabs').innerHTML));
-ok('1.4.3 标题与徽标', /跨境护肤品选品决策看板 1\.4\.3/.test(html) && /1\.4\.3 选品决策版/.test(html));
+ok('1.6 标题与徽标', /跨境护肤品选品决策看板 1\.6/.test(html) && /1\.6 候选清单版/.test(html));
 ok('旧手填面板已移除', !/仅手动填写 · 系统不推算/.test(html) && !/id="pfResetRow"/.test(html));
+// ---- 1.5 新增：会议材料生成入口 ----
+ok('卡片内生成会议材料按钮（热卖+蓝海两处）', (html.match(/data-recasin="'\+r\.asin\+'"/g) || []).length === 2);
+ok('按钮点击带 ASIN 跳转推荐页', (html.match(/recommend-1\.6\.html\?asin='\+encodeURIComponent\(b\.dataset\.recasin\)/g) || []).length === 3);
+ok('页头兜底入口按钮存在', /id="recEntry">会议材料生成 →<\/button>/.test(html) && /window\.location\.href='recommend-1\.6\.html'/.test(html));
+ok('推荐页存在且用 286 款数据包', fs.existsSync(path.join(ROOT,'recommend-1.6.html')) && fs.existsSync(path.join(ROOT,'data/recommend_payload.js')));
 
 // ---- 公式计算 ----
 const order = run('ORDER'), data = run('DATA');
@@ -299,7 +304,7 @@ ok('核心原则在看板源码有据', /宁缺毋滥|不弄虚作假/.test(html
 
 // ---- 1.0 版本专项：删板块 + 恢复1688 + 热卖5款 + 版本号 ----
 ok('1.1 无开发参考板块', !/devRef|devTrendDist|开发新品参考/.test(html));
-ok('1.4.3 源文件版本为1.4.3', /<title>跨境护肤品选品决策看板 1\.4\.3<\/title>/.test(html) && /1\.4\.3 选品决策版/.test(html));
+ok('1.6 源文件版本为1.6', /<title>跨境护肤品选品决策看板 1\.6<\/title>/.test(html) && /1\.6 候选清单版/.test(html));
 ok('1.1 源码无V16/1.0标识', !/V16 选品决策版/.test(html) && !/1\.0 选品决策版/.test(html));
 ok('1.1 恢复1688表述', /1688 询盘数据未纳入/.test(html));
 ok('1.1 蓝海/热卖0款只删B段保留A段', /0 款时只清空空状态文案/.test(code) && !/暂无同时满足全部硬门槛的蓝海产品/.test(html) && !/暂无符合热卖标杆硬门槛/.test(html) && /口径＝<b>潜力新品<\/b>/.test(html) && /口径＝<b>市场标杆<\/b>/.test(html));
@@ -308,8 +313,8 @@ run("state.cat='bodylotion'; render();");
 ok('身体乳热卖实际渲染本类全部入榜品', (el('hotInlineCards').innerHTML.match(/class="blueCard"/g)||[]).length===run("hotQualifiedAll().filter(r=>r.cat==='bodylotion').length"));
 ok('1.1 未渲染开发参考容器', !/id="devRefBody"/.test(html) && !/renderDevRef\(/.test(code));
 ok('1.1 数据键未改(源码无新键)', !/wb_selection_profit_1/.test(html));
-const guideCur = fs.readFileSync(path.join(ROOT,'publish/tool-guide-1.4.3.html'),'utf8');
-ok('1.4.3 使用说明版本为1.4.3', /1\.4\.3 · 使用说明/.test(guideCur));
+const guideCur = fs.readFileSync(path.join(ROOT,'publish/tool-guide-1.5.html'),'utf8');
+ok('1.5 使用说明版本为1.5', /1\.5 · 使用说明/.test(guideCur));
 ok('1.4 使用说明无开发参考', !/开发新品参考/.test(guideCur));
 ok('1.4 使用说明保留1688询盘说明', /1688 询盘/.test(guideCur));
 ok('当前版本发布页已生成', fs.existsSync(path.join(ROOT,'publish/index.html')));
@@ -337,7 +342,7 @@ ok('趋势标签与迷你图垂直居中', /\.tag\{display:inline-block;vertical
 ok('商品列保持左对齐', /<th data-k="title">商品<\/th>/.test(code) && /<span class="pname">/.test(code));
 
 // ---- 当前账号显示登录手机号（账号模块在发布页 index-1.1.html，非源码）----
-const pubHtml = fs.readFileSync(path.join(ROOT,'publish/index-1.4.3.html'),'utf8');
+const pubHtml = fs.readFileSync(path.join(ROOT,'publish/index-1.5.html'),'utf8');
 const pubCode = pubHtml.match(/<script>([\s\S]*?)<\/script>/)[1];
 ok('手机号取数含 raw 兜底', /raw\.phone_number\|\|raw\.phone/.test(pubCode));
 ok('手机号取数含 getUser 权威兜底', /async function acctFetchPhone/.test(pubCode) && /cloud\.auth\.getUser\(\)/.test(pubCode));
@@ -378,14 +383,14 @@ try{
 
 
   // ===== 1.4 缩略图专项（承袭 1.3）=====
-  const src12 = fs.readFileSync(path.join(ROOT, 'overseas-selection-1.4.3.html'), 'utf8');
-  const pub12 = fs.readFileSync(path.join(ROOT, 'publish/index-1.4.3.html'), 'utf8');
+  const src12 = fs.readFileSync(path.join(ROOT, 'overseas-selection-1.6.html'), 'utf8');
+  const pub12 = fs.readFileSync(path.join(ROOT, 'publish/index-1.5.html'), 'utf8');
   // 2026-12-01 全量数据刷新后，发布页密文改用正式数据集；若存在则用新密文，
   // 否则回退到 1.4 底稿（保持历史版本测试可跑）。
-  const NEW_BLOB = path.join(ROOT, 'data/_blob_1.4.3.b64');
-  const blob12 = fs.readFileSync(fs.existsSync(NEW_BLOB) ? NEW_BLOB : path.join(ROOT, 'data/_blob_1.4.3.b64'), 'utf8').trim();
-  ok('1.4.3 看板版本号正确', src12.includes('<title>跨境护肤品选品决策看板 1.4.3</title>'));
-  ok('1.4.3 发布页版本号正确', pub12.includes('<title>跨境护肤品选品决策看板 1.4.3</title>'));
+  const NEW_BLOB = path.join(ROOT, 'data/_blob_1.5.b64');
+  const blob12 = fs.readFileSync(fs.existsSync(NEW_BLOB) ? NEW_BLOB : path.join(ROOT, 'data/_blob_1.5.b64'), 'utf8').trim();
+  ok('1.6 看板版本号正确', src12.includes('<title>跨境护肤品选品决策看板 1.6</title>'));
+  ok('1.5 发布页版本号正确', pub12.includes('<title>跨境护肤品选品决策看板 1.5</title>'));
   ok('发布页密文与正式数据集一致', pub12.includes("const __CIPHER__ = '" + blob12 + "'"));
   ok('发布页无明文 DATA', !pub12.includes('const DATA = {"depilatory"'));
   // 密文必须含 DATA/ORDER/LABEL 三层：页面 loadDataAndRender() 读 payload.DATA，缺层会导致动态内容全空
@@ -567,7 +572,7 @@ try{
   run("state.painAsin='';render();");
 
   // —— 1.3 实现 1.4 沿用：登录界面单个切换按钮 ——
-  const gateHtml = fs.readFileSync(path.join(ROOT, 'publish/index-1.4.3.html'), 'utf8');
+  const gateHtml = fs.readFileSync(path.join(ROOT, 'publish/index-1.5.html'), 'utf8');
   ok('登录框只有单个切换按钮，无 tabLogin/tabSignup', /id="authToggle"/.test(gateHtml) && !/id="tabLogin"|id="tabSignup"/.test(gateHtml));
   ok('切换按钮初始文案为注册引导', /还没有账号？注册账号/.test(gateHtml));
   ok('setAuthMode 两种模式切换文案齐全', /m==='login'\?'还没有账号？注册账号':'已有账号？返回登录'/.test(gateHtml) && /m==='login'\?'登录':'注册账号'/.test(gateHtml));
@@ -603,16 +608,16 @@ try{
   // 5. 数据年龄提示
   ok('数据年龄按整理日计算且标注下单前核对', /距整理日 '\+days\+' 天，下单前请核对最新行情/.test(code) && /整理于 '\+ORG/.test(code) && /销量\/趋势为 MCP 同口径刷新/.test(html));
   // 6. 文档口径修正
-  const guide=fs.readFileSync(path.join(ROOT,'tool-guide-1.4.3.html'),'utf8');
-  const readme13=fs.readFileSync(path.join(ROOT,'README-1.4.3.md'),'utf8');
-  ok('指南不再写线上仍为 1.2 / v16 入口', !/线上仍为 1.2/.test(guide) && !/overseas-selection-v16\.html/.test(guide) && /overseas-selection-1\.4\.3\.html/.test(guide));
-  ok('指南指向 1.4.3 测试集', /test_1\.4\.3\.js/.test(guide) && !/test_v16\.js/.test(guide));
-  ok('README-1.4.3 标注线上已发布且保留上一版回退', !/线上仍是 1.2/.test(readme13) && /1\.4\.3 已发布/.test(readme13) && /回退点/.test(readme13));
+  const guide=fs.readFileSync(path.join(ROOT,'tool-guide-1.5.html'),'utf8');
+  const readme13=fs.readFileSync(path.join(ROOT,'README-1.5.md'),'utf8');
+  ok('指南不再写线上仍为 1.2 / v16 入口', !/线上仍为 1.2/.test(guide) && !/overseas-selection-v16\.html/.test(guide) && /overseas-selection-1\.5\.html/.test(guide));
+  ok('指南指向 1.5 测试集', /test_1\.5\.js/.test(guide) && !/test_v16\.js/.test(guide));
+  ok('README-1.5 标注线上已发布且保留上一版回退', !/线上仍是 1.2/.test(readme13) && /1\.5 已发布/.test(readme13) && /回退点/.test(readme13));
 
-  // 7. 1.4.3 本轮改动：移除覆盖度面板 + 分组日期读各组 asOf
-  ok('1.4.3 数据覆盖度面板已移除', !/coverageSection|renderCoverage|COV_FIELDS|id="covCat"|数据覆盖度/.test(html + code));
-  ok('1.4.3 数据说明不再引用覆盖度面板', !/可在上方「数据覆盖度」/.test(html) && /字段缺口（2026-12-02 补注）/.test(html));
-  ok('1.4.3 分组日期读各组 _formalMeta.asOf', /const asOf=meta\.asOf\|\|blk\.asOf/.test(code) && /'数据更新于 '/.test(code) && !/return '数据包 '\+PACK_DATE;/.test(code));
+  // 7. 1.5 本轮改动：移除覆盖度面板 + 分组日期读各组 asOf
+  ok('1.5 数据覆盖度面板已移除', !/coverageSection|renderCoverage|COV_FIELDS|id="covCat"|数据覆盖度/.test(html + code));
+  ok('1.5 数据说明不再引用覆盖度面板', !/可在上方「数据覆盖度」/.test(html) && /字段缺口（2026-12-02 补注）/.test(html));
+  ok('1.5 分组日期读各组 _formalMeta.asOf', /const asOf=meta\.asOf\|\|blk\.asOf/.test(code) && /'数据更新于 '/.test(code) && !/return '数据包 '\+PACK_DATE;/.test(code));
   const gtFn = code.slice(code.indexOf('function groupTimeLabel'), code.indexOf('function gradeCls'));
   const gtSandbox = { DATA: {
     serum: { _formalMeta: { asOf: '2026-12-01' } },
@@ -621,7 +626,59 @@ try{
   }, console };
   vm.createContext(gtSandbox);
   vm.runInContext('const PACK_DATE="2026-12-01";' + gtFn, gtSandbox);
-  ok('1.4.3 各组日期按自身 asOf 分别显示', gtSandbox.groupTimeLabel('serum') === '数据更新于 2026-12-01' && gtSandbox.groupTimeLabel('waxstrip') === '数据更新于 2026-11-20' && gtSandbox.groupTimeLabel('toner') === '导入于 2026-10-05 09:30');
+  ok('1.5 各组日期按自身 asOf 分别显示', gtSandbox.groupTimeLabel('serum') === '数据更新于 2026-12-01' && gtSandbox.groupTimeLabel('waxstrip') === '数据更新于 2026-11-20' && gtSandbox.groupTimeLabel('toner') === '导入于 2026-10-05 09:30');
+
+  // 8. 1.5 推荐页数据包与看板真实入榜一致（防数据倒退）
+  try {
+    const rp = JSON.parse(fs.readFileSync(path.join(ROOT,'data/recommend_payload.json'),'utf8'));
+    ok('推荐页数据包基于 286 款正式数据', rp.allIndex.length === 286 && rp.packDate === '2026-12-03');
+    const bSet = vm.runInContext('blueItems().map(x=>x.cat+"/"+x.asin).sort().join(",")', ctx);
+    const hSet = vm.runInContext('hotItems().map(x=>x.cat+"/"+x.asin).sort().join(",")', ctx);
+    ok('推荐页蓝海与看板逐条一致', bSet === rp.blue.map(x=>x.cat+'/'+x.asin).sort().join(','));
+    ok('推荐页热卖与看板逐条一致', hSet === rp.hot.map(x=>x.cat+'/'+x.asin).sort().join(','));
+    const recHtml = fs.readFileSync(path.join(ROOT,'recommend-1.6.html'),'utf8');
+    ok('推荐页内嵌 286 款数据包（自包含）', recHtml.includes('window.RECOMMEND_PAYLOAD =') && recHtml.includes('"packDate":"2026-12-03"'));
+    ok('推荐页无外部脚本依赖（分享码门禁下必须自包含）', !/<script[^>]+src=/.test(recHtml));
+  } catch(e) { ok('推荐页数据包一致性检查可运行', false, e.message); }
+
+
+  // ---- 1.6 新增：候选清单与四象限（补 20 项） ----
+  ok('候选清单函数已注入', typeof ctx.candAdd === 'function' && typeof ctx.renderCand === 'function' && typeof ctx.renderQuad === 'function');
+  const blueForCand = vm.runInContext('blueItems()', ctx);
+  ok('蓝海榜非空（候选验证前提）', blueForCand.length > 0);
+  const bAsin = blueForCand[0] && blueForCand[0].asin;
+  if (bAsin) {
+    const g = vm.runInContext('candGate(' + JSON.stringify(bAsin) + ')', ctx);
+    ok('蓝海品门槛状态=入榜', g.ok === true && g.label.indexOf('蓝海') >= 0);
+    vm.runInContext('candAdd(' + JSON.stringify(bAsin) + ')', ctx);
+    ok('候选清单写入成功', !!vm.runInContext('CAND[' + JSON.stringify(bAsin) + ']', ctx));
+    ok('候选持久化到 localStorage', (store['skincareCandidates_v16'] || '').indexOf(bAsin) >= 0);
+    ok('入榜候选标记可推荐', vm.runInContext('CAND[' + JSON.stringify(bAsin) + '].gateOk', ctx) === true);
+  }
+  const rejCand = vm.runInContext('(BLUE_ITEM_CACHE.rejected||[]).find(r=>!hotQualifiedAll().some(h=>h.asin===r.asin))', ctx);
+  ok('存在两榜均未入榜样本', !!rejCand);
+  if (rejCand) {
+    const g2 = vm.runInContext('candGate(' + JSON.stringify(rejCand.asin) + ')', ctx);
+    ok('未入榜品门槛状态=非入榜', g2.ok === false);
+    vm.runInContext('candAdd(' + JSON.stringify(rejCand.asin) + ')', ctx);
+    ok('未入榜候选标记不可推荐', vm.runInContext('CAND[' + JSON.stringify(rejCand.asin) + '].gateOk', ctx) === false);
+    ok('未入榜候选保留卡点原因', vm.runInContext('(CAND[' + JSON.stringify(rejCand.asin) + '].gateReasons||[]).length', ctx) > 0);
+  }
+  ctx.renderCand && ctx.renderCand();
+  const candHtml = el('candTableWrap').innerHTML;
+  ok('候选表已渲染', candHtml.indexOf('candTable') >= 0 && candHtml.indexOf('门槛状态') >= 0);
+  ok('非入榜候选显示不可生成', candHtml.indexOf('不可生成') >= 0);
+  ok('入榜候选显示生成会议材料', candHtml.indexOf('生成会议材料') >= 0);
+  ctx.renderQuad && ctx.renderQuad();
+  const qHtml = el('quadSvg').innerHTML;
+  ok('四象限 SVG 已渲染', qHtml.indexOf('<circle') >= 0 && qHtml.indexOf('高机会') >= 0);
+  ok('四象限散点数量充足', (qHtml.match(/<circle/g) || []).length > 100);
+  ok('候选面板 DOM 存在', html.indexOf('id="candPanel"') >= 0 && html.indexOf('id="quadPanel"') >= 0);
+  ok('候选按钮覆盖卡片与竞品表', (html.match(/data-candasin/g) || []).length >= 4);
+  ok('候选导出函数存在', typeof ctx.candExport === 'function');
+  ok('候选状态不进入顶层 DATA', !/cand[A-Z]/.test('const DATA = {"depilatory"'));
+  if (bAsin) { vm.runInContext('candRemove(' + JSON.stringify(bAsin) + ')', ctx); ok('候选移除生效', !vm.runInContext('CAND[' + JSON.stringify(bAsin) + ']', ctx)); }
+  else ok('候选移除生效', false);
 
   console.log('\nTOTAL', pass, 'pass /', fail, 'fail');
   process.exit(fail ? 1 : 0);

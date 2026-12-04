@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>跨境护肤品选品决策看板 1.4.3</title>
+<title>跨境护肤品选品决策看板 1.6</title>
 <style>
 :root{--bg:#f4f6f9;--panel:#ffffff;--panel2:#f0f3f8;--line:#dfe4ec;--txt:#1f2733;--mut:#57606e;--dim:#8b95a5;
 --red:#d92d20;--green:#087443;--amber:#a15c00;--blue:#1f5fd6;--purple:#6d28d9}
@@ -207,6 +207,36 @@ summary:hover{color:var(--blue)}
 .missTag.no{color:var(--red);border-color:rgba(217,45,32,.35)}
 .missTag.yes{color:var(--green);border-color:rgba(8,116,67,.35)}
 
+/* ==== 1.6 候选清单与横向对比 ==== */
+.candPanel{margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.candHead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;flex-wrap:wrap}
+.candHead h2{margin:0;font-size:14px}
+.candHead .cue{font-size:11px;color:var(--mut)}
+.candBody{padding:0 14px 14px;display:none}
+.candBody.show{display:block}
+.candEmpty{padding:18px;text-align:center;color:var(--mut);font-size:12px;line-height:1.7}
+.candTools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.candTable{width:100%;border-collapse:collapse;font-size:11.5px}
+.candTable th,.candTable td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.candTable th{color:var(--mut);font-weight:500;white-space:nowrap}
+.candTable .num{text-align:right;font-variant-numeric:tabular-nums}
+.candTable tr.over{border-left:3px solid var(--red)}
+.candTable tr.ok{border-left:3px solid var(--green)}
+.candGate{display:inline-block;font-size:10px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.candGate.in{color:var(--green);border-color:rgba(8,116,67,.4);background:rgba(8,116,67,.08)}
+.candGate.out{color:var(--red);border-color:rgba(217,45,32,.4);background:rgba(217,45,32,.08)}
+.candBtn{border:1px solid rgba(31,95,214,.5);background:rgba(31,95,214,.06);color:var(--blue);border-radius:6px;font-size:11px;padding:4px 9px;cursor:pointer;line-height:1.4}
+.candBtn.added{border-color:var(--green);color:var(--green);background:rgba(8,116,67,.08)}
+.candBtn.warn{border-color:var(--amber);color:var(--amber);background:rgba(161,92,0,.08)}
+.candBtn.danger{border-color:rgba(217,45,32,.4);color:var(--red);background:rgba(217,45,32,.06)}
+.candNote{font-size:11px;color:var(--mut);line-height:1.7;margin-top:10px;padding:9px 11px;border-left:3px solid var(--line);background:var(--panel)}
+.quadPanel{margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.quadBody{padding:0 14px 14px;display:none}
+.quadBody.show{display:block}
+.quadWrap{overflow-x:auto}
+.quadSvg{width:100%;height:auto;min-width:600px;display:block}
+.quadLegend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--mut);margin-top:8px}
+.quadLegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
 
 /* ==== 登录门禁 ==== */
 #authGate{position:fixed;inset:0;z-index:9999;background:rgba(241,245,249,.95);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
@@ -337,9 +367,10 @@ summary:hover{color:var(--blue)}
 
 <div id="appRoot" style="display:none"><div class="wrap">
 <header>
-  <h1>跨境护肤品选品决策看板 <span class="badge b-purple">1.4.3 选品决策版</span></h1>
+  <h1>跨境护肤品选品决策看板 <span class="badge b-purple">1.6 候选清单版</span></h1>
   <div class="statline" id="statline"></div>
   <div class="dataAsOf" id="dataAsOf"></div>
+  <div style="margin-top:12px"><button class="btn" id="recEntry">会议材料生成 →</button></div>
 </header>
 <details class="notice noticeFold">
   <summary><b>核心原则：数据真实 · 实事求是 · 不弄虚作假 · 宁缺毋滥。</b>所有推荐均按硬门槛筛选，估算值一律标注。<span class="noticeMore">展开看口径与边界 <span class="caret">▸</span></span></summary>
@@ -393,6 +424,36 @@ summary:hover{color:var(--blue)}
   <button class="btn" id="export">导出 CSV</button>
   <button class="btn" id="reset">重置</button>
 </div>
+
+<div class="candPanel" id="candPanel">
+  <div class="candHead" id="candHead">
+    <h2>候选清单 <span id="candCount" class="cue">0 款</span><span class="cue"> · 收藏不看门槛，只作对比；推荐仍以入榜为准</span></h2>
+    <span class="cue" id="candToggle">展开 ▾</span>
+  </div>
+  <div class="candBody" id="candBody">
+    <div class="candEmpty" id="candEmpty">还没有候选品。在蓝海/热卖卡片或竞品表点「加入候选」，可跨类目收藏对比。</div>
+    <div class="candTools" id="candTools" style="display:none">
+      <button class="btn" id="candExportCsv">导出候选 CSV</button>
+      <button class="btn" id="candClear">清空候选</button>
+      <span class="cue">候选状态保存在本机浏览器，换设备不共享</span>
+    </div>
+    <div id="candTableWrap"></div>
+    <div class="candNote" id="candNote"></div>
+  </div>
+</div>
+
+<div class="quadPanel" id="quadPanel">
+  <div class="candHead" id="quadHead">
+    <h2>机会–风险四象限 <span class="cue"> · 仅作导航，不替代硬门槛</span></h2>
+    <span class="cue" id="quadToggle">展开 ▾</span>
+  </div>
+  <div class="quadBody" id="quadBody">
+    <div class="quadWrap"><svg class="quadSvg" id="quadSvg" viewBox="0 0 680 420" role="img" aria-label="按类目分位的月销量与评论壁垒散点图"></svg></div>
+    <div class="quadLegend" id="quadLegend"></div>
+    <div class="candNote">横轴＝月销量在本类目的相对位置（机会，右侧更高），纵轴＝评论数在本类目的相对位置（壁垒，上侧更高）。<b>右下＝高机会低壁垒</b>，仅作浏览定位；是否入榜仍按蓝海/热卖的硬门槛逐条判断。点为 A- 算法估算，只作相对排序。</div>
+  </div>
+</div>
+
 <div class="grid2">
   <div class="card">
     <h3>竞品与销量 <span class="hint">点击表头可排序（当前列显示 ↑/↓） · 已按同剂型过滤并按父体/ASIN 去重 · 窄屏可左右滑动查看全部列</span></h3>
@@ -1134,8 +1195,10 @@ function hotCardHtml(r,i){
         '<span class="d">评论 <strong>'+(r.reviews===null||r.reviews===undefined?'—':String(r.reviews))+'</strong></span>'+
       '</div>'+
       '<div class="bluePain">'+hotPainText(r)+'</div>'+
-      '<div style="display:flex;gap:8px;align-items:center;margin-top:9px">'+
+      '<div style="display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap">'+
         '<button class="blueOpen" data-hd="'+i+'">看依据</button>'+
+        '<button data-recasin="'+r.asin+'" style="display:inline-block;background:rgba(31,95,214,.06);border:1px solid rgba(31,95,214,.5);border-radius:6px;color:var(--blue);font-size:12px;padding:5px 12px;line-height:1.4;cursor:pointer">生成会议材料</button>'+
+        '<button class="candBtn" data-candasin="'+r.asin+'">加入候选</button>'+
         '<a class="blueLink" href="'+r.url+'" target="_blank" rel="noopener">打开 Amazon 商品 →</a>'+
       '</div>'+
       '<div class="blueDetail" id="hdet-'+i+'">'+
@@ -1217,6 +1280,9 @@ function renderHotHome(){
   el.innerHTML=list.map(hotCardHtml).join('');
   el.querySelectorAll('.blueOpen').forEach(b=>b.onclick=()=>{
     const d=document.getElementById('hdet-'+b.dataset.hd); if(d)d.classList.toggle('show');
+  });
+  el.querySelectorAll('[data-recasin]').forEach(b=>b.onclick=()=>{
+    window.location.href='recommend-1.6.html?asin='+encodeURIComponent(b.dataset.recasin);
   });
 }
 function hEsc(v){return String(v===null||v===undefined?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -1302,8 +1368,10 @@ function blueCardHtml(r,i){
         '<span class="d">关键词 <strong>'+r.kw+'个</strong></span>'+
       '</div>'+
       '<div class="bluePain">'+bluePainText(r)+'</div>'+
-      '<div style="display:flex;gap:8px;align-items:center;margin-top:9px">'+
+      '<div style="display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap">'+
         '<button class="blueOpen" data-bd="'+i+'">看依据</button>'+
+        '<button data-recasin="'+r.asin+'" style="display:inline-block;background:rgba(31,95,214,.06);border:1px solid rgba(31,95,214,.5);border-radius:6px;color:var(--blue);font-size:12px;padding:5px 12px;line-height:1.4;cursor:pointer">生成会议材料</button>'+
+        '<button class="candBtn" data-candasin="'+r.asin+'">加入候选</button>'+
         '<a class="blueLink" href="'+r.url+'" target="_blank" rel="noopener">打开 Amazon 商品 →</a>'+
       '</div>'+
       '<div class="blueDetail" id="bdet-'+i+'">'+
@@ -1344,6 +1412,9 @@ function renderBlueHome(){
   el.innerHTML=list.map(blueCardHtml).join('');
   el.querySelectorAll('.blueOpen').forEach(b=>b.onclick=()=>{
     const d=document.getElementById('bdet-'+b.dataset.bd); if(d)d.classList.toggle('show');
+  });
+  el.querySelectorAll('[data-recasin]').forEach(b=>b.onclick=()=>{
+    window.location.href='recommend-1.6.html?asin='+encodeURIComponent(b.dataset.recasin);
   });
 }
 // 未入榜样本：只展示「只差一条」的品，明确不构成推荐（F-06）
@@ -1447,7 +1518,7 @@ function bindHeadClicks(){
 function rowHtml(x,isAll){
   return '<tr'+(isAll?' data-group="'+x._cat+'"':'')+'>'+
     (isAll?'<td><span class="pmeta">'+x._catLabel+'</span></td>':'')+
-    '<td><span class="pname">'+(x.title||'（标题缺失）')+'</span><span class="pmeta">'+(x.brand||'—')+' · ASIN '+x.asin+(x.ac?' · <span title="Amazon&#39;s Choice，亚马逊算法推荐标识">AC</span>':'')+(x.best?' · <span title="Best Seller，类目畅销标识">BS</span>':'')+' · <span class="imgHover"><a href="'+x.url+'" target="_blank" rel="noopener">查看商品</a><span class="thumbPop">'+(x.img?'<img src="'+x.img+'" alt="商品主图" loading="lazy" referrerpolicy="no-referrer">':'<span class="thumbNone">该品暂无主图</span>')+'</span></span></span></td>'+
+    '<td><span class="pname">'+(x.title||'（标题缺失）')+'</span><span class="pmeta">'+(x.brand||'—')+' · ASIN '+x.asin+(x.ac?' · <span title="Amazon&#39;s Choice，亚马逊算法推荐标识">AC</span>':'')+(x.best?' · <span title="Best Seller，类目畅销标识">BS</span>':'')+' · <span class="imgHover"><a href="'+x.url+'" target="_blank" rel="noopener">查看商品</a><span class="thumbPop">'+(x.img?'<img src="'+x.img+'" alt="商品主图" loading="lazy" referrerpolicy="no-referrer">':'<span class="thumbNone">该品暂无主图</span>')+'</span></span></span> <button class="candBtn" data-candasin="'+x.asin+'">加入候选</button></td>'+
     '<td class="num numcol hi">'+fmt(x.sales)+'</td>'+
     '<td class="num numcol">'+(x.grow!==null&&x.grow!==undefined?(x.grow>=0?'<span style="color:var(--green)">+':'<span style="color:var(--red)">')+pct(x.grow)+'</span>':'—')+'</td>'+
     '<td class="num numcol">'+money(x.rev)+'</td>'+
@@ -1565,15 +1636,146 @@ function bindFoldHeads(){
   });
 }
 
+/* ==== 1.6 候选清单：只收纳与对比，不改变入榜判断 ==== */
+const CAND_KEY='skincareCandidates_v16';
+let CAND={};
+try{CAND=JSON.parse(localStorage.getItem(CAND_KEY)||'{}')||{};}catch(_){CAND={};}
+function candSave(){try{localStorage.setItem(CAND_KEY,JSON.stringify(CAND));}catch(_){}}
+// 门槛状态只从现有入榜函数派生，不另算、不放宽：入榜品才算「推荐候选」
+function candGate(asin){
+  const inBlue=blueItems().some(r=>r.asin===asin);
+  const inHot=hotQualifiedAll().some(r=>r.asin===asin);
+  if(inBlue||inHot)return {ok:true,label:inBlue&&inHot?'蓝海＋热卖入榜':(inBlue?'蓝海入榜':'热卖入榜')};
+  const rej=(BLUE_ITEM_CACHE.rejected||[]).find(r=>r.asin===asin);
+  if(rej)return {ok:false,label:'蓝海未入榜',reasons:rej.reasons||[]};
+  return {ok:false,label:'未入榜',reasons:[]};
+}
+function candAdd(asin){
+  const row=findItemByAsin(asin); if(!row)return;
+  const g=candGate(asin);
+  CAND[asin]={asin,cat:row._cat||row.cat,catLabel:row._catLabel||row.catLabel||LABEL[row._cat||row.cat]||(row.cat||'—'),
+    title:row.title,brand:row.brand,url:row.url,sales:row.sales,grow:row.grow,rev:row.rev,reviews:row.reviews,
+    bsrSmall:row.bsrSmall,price:row.price,days:row.days,trend:(row.trend&&row.trend.tag)||row.trend||'',
+    star:row.stars||row.star||null,gate:g.label,gateOk:g.ok,gateReasons:g.reasons||[],addedAt:Date.now()};
+  candSave();renderCand();renderCandButtons();
+}
+function candRemove(asin){delete CAND[asin];candSave();renderCand();renderCandButtons();}
+function findItemByAsin(asin){
+  for(const k of ORDER){const it=((DATA[k]&&DATA[k].items)||[]).find(x=>x.asin===asin);if(it)return Object.assign({},it,{_cat:k,_catLabel:LABEL[k]});}
+  const h=hotQualifiedAll().find(r=>r.asin===asin);return h||null;
+}
+function candList(){return Object.values(CAND).sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));}
+function renderCand(){
+  const list=candList();
+  const cnt=document.getElementById('candCount');if(cnt)cnt.textContent=list.length+' 款';
+  const empty=document.getElementById('candEmpty'),tools=document.getElementById('candTools'),wrap=document.getElementById('candTableWrap'),note=document.getElementById('candNote');
+  if(!wrap||!empty||!tools||!note)return;
+  if(!list.length){empty.style.display='';tools.style.display='none';wrap.innerHTML='';note.innerHTML='候选品仅作对比与留痕；<b>收藏不等于入榜</b>，未入榜品不得进入推荐结论页。';return;}
+  empty.style.display='none';tools.style.display='';
+  const inCount=list.filter(x=>x.gateOk).length,outCount=list.length-inCount;
+  let h='<table class="candTable"><thead><tr><th>商品 / ASIN</th><th>类目</th><th>门槛状态</th><th class="num">月销</th><th class="num">增长</th><th class="num">评论</th><th class="num">排名</th><th>趋势</th><th>操作</th></tr></thead><tbody>';
+  list.forEach(x=>{
+    h+='<tr class="'+(x.gateOk?'ok':'over')+'">'+
+      '<td><b>'+hEsc(String(x.title||'（标题缺失）').slice(0,46))+'</b><br><span class="pmeta">'+(x.brand||'—')+' · ASIN '+x.asin+'</span>'+(x.reasons&&x.reasons.length?'<br><span class="pmeta">卡点：'+hEsc(x.reasons.join('；'))+'</span>':'')+'</td>'+
+      '<td>'+hEsc(x.catLabel||'—')+'</td>'+
+      '<td><span class="candGate '+(x.gateOk?'in':'out')+'">'+hEsc(x.gate||'未入榜')+'</span></td>'+
+      '<td class="num">'+(x.sales===null||x.sales===undefined?'—':fmt(x.sales))+'</td>'+
+      '<td class="num">'+pct(x.grow)+'</td>'+
+      '<td class="num">'+(x.reviews===null||x.reviews===undefined?'—':fmt(typeof x.reviews==='number'?x.reviews:parseFloat(String(x.reviews).replace(/,/g,''))||null))+'</td>'+
+      '<td class="num">'+(x.bsrSmall?fmt(x.bsrSmall):'—')+'</td>'+
+      '<td>'+hEsc(x.trend||'—')+'</td>'+
+      '<td>'+(x.url?'<a class="blueLink" href="'+x.url+'" target="_blank" rel="noopener">核对商品</a> ':'')+
+        (x.gateOk?'<button class="candBtn" data-recasin="'+x.asin+'">生成会议材料</button> ':'<span class="pmeta" title="未入榜品不得进入推荐结论页">不可生成</span> ')+
+        '<button class="candBtn danger" data-candrm="'+x.asin+'">移除</button></td></tr>';
+  });
+  h+='</tbody></table>';
+  wrap.innerHTML=h;
+  note.innerHTML='共 '+list.length+' 款：入榜 '+inCount+' 款、非入榜 '+outCount+' 款。<b>非入榜品只保留作对比提醒，不进入推荐结论页</b>；点「核对商品」回到 Amazon 自行判断，不构成推荐。月销/增长为 A- 算法估算，只作相对排序。';
+  wrap.querySelectorAll('[data-candrm]').forEach(b=>b.onclick=()=>candRemove(b.dataset.candrm));
+  wrap.querySelectorAll('[data-recasin]').forEach(b=>b.onclick=()=>{window.location.href='recommend-1.6.html?asin='+encodeURIComponent(b.dataset.recasin);});
+}
+function renderCandButtons(){
+  const mark=(sel)=>document.querySelectorAll(sel).forEach(b=>{
+    const a=b.dataset.candasin;if(!a)return;
+    const has=!!CAND[a];const g=candGate(a);
+    b.className='candBtn'+(has?' added':(g.ok?'':' warn'));
+    b.textContent=has?'✓ 已候选':(g.ok?'加入候选':'加入对比（未入榜）');
+    b.title=has?'点击移除':(g.ok?'入榜品可加入候选并生成会议材料':'未入榜品只可加入对比，不进入推荐结论');
+    b.onclick=()=>has?candRemove(a):candAdd(a);
+  });
+  mark('[data-candasin]');
+}
+function candExport(){
+  const list=candList();if(!list.length)return;
+  const hdr=['商品名','品牌','ASIN','类目','门槛状态','月销量（估算·误差未知）','增长率','评论数','二级类目排名','趋势','加入时间','链接'];
+  const line=x=>[x.title,x.brand,x.asin,x.catLabel,x.gate,x.sales,pct(x.grow),x.reviews,x.bsrSmall,x.trend,new Date(x.addedAt||Date.now()).toISOString().slice(0,10),x.url]
+    .map(v=>'"'+String(v===null||v===undefined?'':v).replace(/"/g,'""')+'"').join(',');
+  const csv='\uFEFF'+hdr.join(',')+'\n'+list.map(line).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='候选清单-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+}
+
+/* ==== 1.6 机会-风险四象限（现有字段可视化，不作推荐依据） ==== */
+function renderQuad(){
+  const svg=document.getElementById('quadSvg');if(!svg||typeof ORDER==='undefined')return;
+  const W=680,H=420,L=56,R=20,T=18,B=52,pw=W-L-R,ph=H-T-B;
+  const cats=ORDER.filter(k=>DATA[k]&&DATA[k].items);
+  const pts=[];
+  cats.forEach((k,ci)=>{
+    const st=catPct()[k]||{};
+    ((DATA[k]&&DATA[k].items)||[]).forEach(x=>{
+      if(x.sales===null||x.sales===undefined||!isFinite(x.sales))return;
+      const rev=blueParseReviews(x.reviews);if(rev===null||rev===undefined||!isFinite(rev))return;
+      const sx=(st.sales50!==null&&st.sales50!==undefined&&isFinite(st.sales50))?bluePctRank(x.sales,0,st.sales50*2):0.5;
+      const sy=(st.rev50!==null&&st.rev50!==undefined&&isFinite(st.rev50))?bluePctRank(rev,0,st.rev50*2):0.5;
+      pts.push({asin:x.asin,cat:k,ci,x:sx,y:sy,title:x.title,brand:x.brand,sales:x.sales,rev:rev,url:x.url});
+    });
+  });
+  const gx=v=>L+v*pw, gy=v=>T+(1-v)*ph;
+  let s='<line x1="'+(L+pw/2)+'" y1="'+T+'" x2="'+(L+pw/2)+'" y2="'+(T+ph)+'" stroke="var(--line)" stroke-width="0.5" stroke-dasharray="4 3"/>'+
+        '<line x1="'+L+'" y1="'+(T+ph/2)+'" x2="'+(L+pw)+'" y2="'+(T+ph/2)+'" stroke="var(--line)" stroke-width="0.5" stroke-dasharray="4 3"/>'+
+        '<rect x="'+(L+pw/2)+'" y="'+(T+ph/2)+'" width="'+(pw/2)+'" height="'+(ph/2)+'" fill="rgba(8,116,67,.05)"/>'+
+        '<text x="'+(L+pw-8)+'" y="'+(T+ph/2-6)+'" text-anchor="end" font-size="11" fill="var(--green)">高机会 · 低壁垒（右下）</text>'+
+        '<text x="'+(L+pw/2)+'" y="'+(T+ph+18)+'" text-anchor="middle" font-size="11" fill="var(--mut)">月销相对位置 → 机会更高</text>'+
+        '<text x="'+(L-14)+'" y="'+(T+ph/2)+'" text-anchor="middle" font-size="11" fill="var(--mut)" transform="rotate(-90 '+(L-14)+' '+(T+ph/2)+')">评论相对位置 → 壁垒更高</text>';
+  const palette=['#1f5fd6','#0c8f6a','#a15c00','#b54708','#6b46c1','#0e7490','#b83280','#4b5563'];
+  pts.forEach(p=>{
+    const inList=!!CAND[p.asin];
+    s+='<circle cx="'+gx(p.x).toFixed(1)+'" cy="'+gy(p.y).toFixed(1)+'" r="'+(inList?5:3.4)+'" fill="'+palette[p.ci%palette.length]+'" fill-opacity="'+(inList?0.95:0.55)+'" stroke="var(--panel2)" stroke-width="0.5"><title>'+hEsc(String(p.title||'').slice(0,44))+' · '+hEsc(LABEL[p.cat]||p.cat)+' · ASIN '+p.asin+' · 月销 '+fmt(p.sales)+' · 评论 '+fmt(Math.round(p.rev))+'</title></circle>';
+  });
+  svg.innerHTML=s;
+  const lg=document.getElementById('quadLegend');
+  if(lg)lg.innerHTML=cats.map((k,i)=>'<span><i style="background:'+palette[i%palette.length]+'"></i>'+hEsc(LABEL[k]||k)+'</span>').join('')+'<span>共 '+pts.length+' 款（月销/评论齐全）</span>';
+}
+
 function render(){
   // 蓝海/热卖已无独立 tab：内嵌板块跟随类目显示，主表区始终可见
   renderTabs();renderJudge();renderCatCheck();renderBlueHome();renderHotHome();
   renderTable();renderShares();renderKeywords();renderPain();applyFold();
+  renderCand();renderCandButtons();renderQuad();
 }
 document.getElementById('search').oninput=e=>{state.q=e.target.value.trim();renderTable();};
 document.getElementById('sortBy').onchange=e=>{state.sort=e.target.value;state.desc=true;renderTable();};
 document.getElementById('trendFilter').onchange=e=>{state.trend=e.target.value;renderTable();};
 document.getElementById('reset').onclick=()=>{state.sort='sales';state.desc=true;state.q='';state.trend='';document.getElementById('search').value='';document.getElementById('sortBy').value='sales';document.getElementById('trendFilter').value='';renderTable();};
+document.getElementById('recEntry').onclick=()=>{
+  window.location.href='recommend-1.6.html';
+};
+// ==== 1.6 候选面板交互 ====
+document.getElementById('candHead').onclick=()=>{
+  const b=document.getElementById('candBody'),open=b.classList.toggle('show');
+  document.getElementById('candToggle').textContent=open?'收起 ▴':'展开 ▾';
+};
+document.getElementById('quadHead').onclick=()=>{
+  const b=document.getElementById('quadBody'),open=b.classList.toggle('show');
+  document.getElementById('quadToggle').textContent=open?'收起 ▴':'展开 ▾';
+};
+document.getElementById('candExportCsv').onclick=candExport;
+document.getElementById('candClear').onclick=()=>{
+  if(!Object.keys(CAND).length)return;
+  if(!window.confirm('清空全部候选品？此操作只清本机候选清单，不影响看板数据。'))return;
+  CAND={};candSave();renderCand();renderCandButtons();
+};
 document.getElementById('export').onclick=()=>{
   const rows=getRows();
   const isAll=state.cat==='all';

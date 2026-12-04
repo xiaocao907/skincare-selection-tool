@@ -1,13 +1,19 @@
 # -*- coding: utf-8 -*-
 """
 版本文件清理器（配合《版本保留规则.md》）
-规则：仓库版本文件只保留「最新版本 + 上一个版本」，最多两个；每次同步新版本后运行，
-超过两个则删除最早版本的版本文件。默认 dry-run，只有 --apply 才真正删除（走 git rm）。
+规则：仓库版本文件只保留「最新版本 + 上一个版本」，最多两个；另有被最新版本
+引用/共享/依赖的旧版本文件一律保留。
+每次 GitHub 仓库版本更新后自动执行，顺序固定：
+①检测最新版本必需文件及其依赖关系 → ②据此判断可删历史文件 →
+③删除前校验保留清单 → ④删除其余不必要的历史版本文件。
+默认 dry-run，只有 --apply 才真正删除（走 git rm）。
 不碰线上服务、构建与功能：版本文件之外的一切文件都不动。
 """
 import os, re, sys, subprocess
 
 KEEP = 2
+# 依赖扫描的文本类型（功能性引用：页面/脚本/生成器；.md 的历史链接不算运行依赖）
+TEXT_EXT = ('.html', '.js', '.py', '.json', '.css', '.txt')
 
 # 版本文件模式：捕获组 1 = 版本号 X.Y；匹配到的文件按版本分组
 VERSION_PATTERNS = [
@@ -67,6 +73,79 @@ def scan(root):
                 legacy.append(rel)
     return groups, legacy
 
+def detect_dependencies(root, groups, keep_versions):
+    """扫描最新版本文件里的功能性引用，找出被引用/共享/依赖、必须保留的旧版本文件。
+
+    返回 (deps, evidence)：deps 为必须保留的旧版本文件相对路径集合，
+    evidence 为 保留文件 -> 引用它的文件 的说明，便于删除前核对。
+    """
+    file_ver, by_base = {}, {}
+    for v, files in groups.items():
+        for rel in files:
+            file_ver[rel] = v
+            by_base.setdefault(os.path.basename(rel), []).append(rel)
+
+    keep_files = set()
+    for v in keep_versions:
+        keep_files.update(groups.get(v, []))
+    # 当前在用的非版本入口/内核也参与扫描（它们常引用共享旧文件）
+    scan = set(keep_files)
+    for rel in PROTECT:
+        if rel.lower().endswith(TEXT_EXT) and os.path.isfile(os.path.join(root, rel)):
+            scan.add(rel)
+
+    deps, evidence = set(), {}
+    todo = list(scan)
+    seen = set()
+    while todo:
+        rel = todo.pop()
+        if rel in seen:
+            continue
+        seen.add(rel)
+        full = os.path.join(root, rel)
+        if not os.path.isfile(full) or not rel.lower().endswith(TEXT_EXT):
+            continue
+        try:
+            with open(full, 'r', encoding='utf-8', errors='ignore') as fh:
+                text = fh.read()
+        except OSError:
+            continue
+        # 只认真正的运行/构建引用，排除 <code>/注释/说明文字里提到的文件名
+        stripped = re.sub(r'<!--.*?-->', '', text, flags=re.S)
+        stripped = re.sub(r'<code[^>]*>.*?</code>', '', stripped, flags=re.S)
+        stripped = re.sub(r'<pre[^>]*>.*?</pre>', '', stripped, flags=re.S)
+        stripped = re.sub(r'(?m)^\s*[#/]{1,2}\s.*$', '', stripped)
+        stripped = re.sub(r'/\*.*?\*/', '', stripped, flags=re.S)
+        refs = []
+        # HTML / JS / CSS 里的资源加载属性与路径字符串
+        for m in re.finditer(r'''(?:src|href|data-src|srcset)\s*=\s*["']([^"']+\.(?:html|js|css|json|md))["']''', stripped, re.I):
+            refs.append(m.group(1))
+        for m in re.finditer(r'''url\(\s*["']?([^"')]+\.(?:html|js|css|json|md))''', stripped, re.I):
+            refs.append(m.group(1))
+        # Python / JS 里拼接或打开的路径字符串：如 ROOT + 'data/_blob_1.4.b64'
+        for m in re.finditer(r'''["']([A-Za-z0-9_./\\-]+\.(?:html|md|js|py|b64|json|css|txt))["']''', stripped):
+            refs.append(m.group(1))
+        # Markdown 相对链接 [text](path)
+        if rel.lower().endswith('.md'):
+            for m in re.finditer(r'\]\(([^)]+\.(?:html|md|js|py|b64|json|css|txt))\)', stripped, re.I):
+                refs.append(m.group(1))
+
+        for cand in refs:
+            cand = cand.replace('\\', '/')
+            cand = re.sub(r'^(\./)+', '', cand)
+            matches = []
+            if cand in file_ver:
+                matches.append(cand)
+            for f in by_base.get(os.path.basename(cand), []):
+                if f not in matches:
+                    matches.append(f)
+            for f in matches:
+                if f in file_ver and file_ver[f] not in keep_versions and f not in deps:
+                    deps.add(f)
+                    evidence[f] = rel
+                    todo.append(f)  # 传递依赖：被保留旧文件引用的更旧文件也要保住
+    return deps, evidence
+
 def main():
     apply = '--apply' in sys.argv
     root = '.'
@@ -79,17 +158,43 @@ def main():
     if not versions:
         print('未识别到版本文件，无需清理。'); return
 
+    # ① 先定版本，再检测最新版本必需文件及其依赖关系
     keep = versions[:KEEP]
     drop_versions = versions[KEEP:]
+    deps, evidence = detect_dependencies(root, groups, keep)
+    keep_set = set()
+    for v in keep:
+        keep_set.update(groups[v])
+    keep_set.update(deps)
+
+    # ② 据此判断可删文件：被新版本引用/共享/依赖的旧文件一律保留
     to_delete = []
     for v in drop_versions:
-        to_delete += sorted(groups[v])
+        for f in sorted(groups[v]):
+            if f in deps:
+                continue
+            to_delete.append(f)
     to_delete += sorted(legacy)
+
+    # ③ 删除前校验保留清单：待删清单与保留清单不得交叉，保护清单不得出现在待删清单
+    conflicts = sorted(set(to_delete) & keep_set)
+    protected_in_delete = sorted(set(to_delete) & PROTECT)
+    if conflicts or protected_in_delete:
+        print('!! 保留清单校验失败，拒绝删除：')
+        for f in conflicts:
+            print('  与保留清单冲突:', f)
+        for f in protected_in_delete:
+            print('  命中保护清单:', f)
+        sys.exit(1)
 
     print('== 版本保留规则检查 ==')
     print('检测到的版本:', ', '.join(versions))
-    print('保留:', ', '.join(sorted(keep, key=ver_key)) + f'（共 {KEEP} 个）')
+    print('保留版本:', ', '.join(sorted(keep, key=ver_key)) + f'（共 {len(keep)} 个）')
     print('删除版本:', ', '.join(sorted(drop_versions, key=ver_key)) if drop_versions else '（无）')
+    print(f'依赖检测保留的旧版本文件 {len(deps)} 个:')
+    for f in sorted(deps):
+        print('  +', f, '(被', evidence[f], '引用)')
+    print(f'保留清单校验: PASS（保留 {len(keep_set)} 个版本文件 + {len(PROTECT)} 个保护文件，与待删清单无冲突）')
     print(f'待删除文件 {len(to_delete)} 个:')
     for f in to_delete:
         print('  -', f)

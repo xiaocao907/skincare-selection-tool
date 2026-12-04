@@ -14,10 +14,12 @@
 ## 发布约定
 
 - **用户 2026-12-04 明确要求：以后每次更新都自动发布到线上，无需每次再问确认。** 发布前必须完成全量回归测试 + 密文三层结构校验 + 密文页运行时渲染验证；验证全过即直接发布并线上核验，不再等用户拍板。（花钱的采集动作仍需先问）
-- 源文件 `overseas-selection-1.4.3.html` → 注入密文生成 `publish/index-1.4.3.html` → 同步 `publish/index.html`。
-- 分享码 `CMNEES6IX4` 不变。发布后必须九套回归测试（1019 项）全过 + 线上密文 roundtrip 核验。
+- 当前源文件 `overseas-selection-1.5.html` → 注入密文生成 `publish/index-1.5.html` → 同步 `publish/index.html`；1.4.3 为回退点。
+- 分享码 `CMNEES6IX4` 不变。发布后必须 14 套 2588 项回归全过 + 线上密文 roundtrip 核验（旧「九套 1019 项」口径已失效）。
+- **GitHub 推送通道应急（2026-12-04）**：git push 经代理可能 502 / TLS 握手失败（github.com 超时但 api.github.com 可达）。可用 `git credential fill` 取凭据 + GitHub REST API 写入；git 会做 CRLF→LF 规范化，API 需上传 LF 版本才能与本地 blob 一致；PATCH ref 必须用完整 SHA。API 生成的 commit hash 与 git 原生不同，只要 tree/blob 一致即可，网络恢复后 `git pull --rebase` 会自动对齐。
 - **密文 blob 必须封装 `{DATA, ORDER, LABEL}` 三层**，页面 `loadDataAndRender()` 读 `payload.DATA`。只塞 DATA 会导致动态内容全空（2026-12-04 踩坑）。发布前除了 roundtrip 比对 DATA 内容，还必须校验 payload 外层结构 + 用 `probe/verify_cipher_render.js` 跑密文页运行时渲染。
 - 改数据后同步更新所有 `asOf`、`PACK_DATE`、`ORG` 及页面硬编码日期，避免残留旧日期。
+- **版本清理长期自动规则（用户 2026-12-04 明确要求）**：每次 GitHub 仓库版本内容更新完成后，自动清理历史版本文件，仅保留最新两个版本 + 最新版本必须沿用的旧版本文件。执行顺序固定：①先检测最新版本必需文件及其依赖关系（页面/脚本/文档里的引用、共享文件），②据此判断可删历史文件（凡被新版本引用、共享或依赖的旧文件一律保留），③删除前校验保留清单，④再删除其余不必要的历史版本文件。以 `版本保留规则.md` + `data/cleanup_versions.py` 为准：先 dry-run 打印保留清单与待删清单、校验无冲突后才 `--apply`。本对话作为唯一发布者，每次发布更新后自动执行，无需再问。
 
 ## 卖家精灵密钥与额度
 

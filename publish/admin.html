@@ -712,7 +712,7 @@ async function loadAll(){
   applyRoleFilter('users');
 }
 function applyRoleFilter(kind){
-  const v=($('inviteRoleFilter')||{}).value||'user';
+  const v=($(kind==='invites'?'inviteRoleFilter':'userRoleFilter')||{}).value||'user';
   if(kind==='invites'){
     const rows=allInvites.filter(r=>roleOf(r)===v);
     $('inviteBody').innerHTML=rows.map(r=>'<tr>'+

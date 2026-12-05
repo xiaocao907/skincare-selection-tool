@@ -192,6 +192,23 @@ vm.runInContext(`Object.defineProperty(globalThis,'navigator',{value:{clipboard:
   await vm.runInContext('globalThis.loadSnapshots()', ctx);
   ck('空快照列表显示提示', mkEl('snapBody').innerHTML.includes('暂无快照'));
 
+  // 角色筛选：两个区块必须各读各的下拉框，互不串扰
+  ck('角色筛选按区块分别取值', /kind==='invites'\?'inviteRoleFilter':'userRoleFilter'/.test(html) && !/const v=\$\('inviteRoleFilter'\)\|\|\{\}\)\.value\|\|'user'/.test(html));
+  vm.runInContext(`allInvites=[
+    {code:'INV-U',role:'user',used_count:0,max_uses:1,active:true,note:''},
+    {code:'INV-A',role:'admin',used_count:1,max_uses:1,active:true,note:''}
+  ];allUsers=[
+    {uid:'UU',phone:'138',role:'user',status:'active',used_code:'INV-U'},
+    {uid:'UA',phone:'139',role:'admin',status:'active',used_code:'INV-A'}
+  ];`, ctx);
+  mkEl('inviteRoleFilter').value = 'admin'; mkEl('userRoleFilter').value = 'user';
+  vm.runInContext('globalThis.applyRoleFilter("invites");globalThis.applyRoleFilter("users");', ctx);
+  ck('邀请码下拉选管理员只显示管理员邀请码', mkEl('inviteBody').innerHTML.includes('INV-A') && !mkEl('inviteBody').innerHTML.includes('INV-U'));
+  ck('注册用户下拉选用户只显示普通用户（不受邀请码下拉影响）', mkEl('userBody').innerHTML.includes('138') && !mkEl('userBody').innerHTML.includes('139'));
+  mkEl('inviteRoleFilter').value = 'user'; mkEl('userRoleFilter').value = 'admin';
+  vm.runInContext('globalThis.applyRoleFilter("invites");globalThis.applyRoleFilter("users");', ctx);
+  ck('反向切换：邀请码显示用户、注册用户显示管理员', mkEl('inviteBody').innerHTML.includes('INV-U') && !mkEl('inviteBody').innerHTML.includes('INV-A') && mkEl('userBody').innerHTML.includes('139') && !mkEl('userBody').innerHTML.includes('138'));
+
   console.log('\n通过 ' + pass + '/' + total);
   process.exit(pass === total ? 0 : 1);
 })();

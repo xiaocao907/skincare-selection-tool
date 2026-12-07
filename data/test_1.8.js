@@ -586,8 +586,13 @@ try{
   run("state.cat='depilatory';state.painAsin='';render();");
   const painHtml=el('pain').innerHTML;
   ok('差评面板新增 ASIN 筛选下拉', /id="painAsin"/.test(painHtml) && /按商品筛选/.test(painHtml));
-  ok('改良方向映射明确标注推断', /改良方向映射（推断，需自行验证）/.test(painHtml) && /需自行验证/.test(painHtml));
+  ok('改良方向矩阵默认可见且标注推断', /class="improveBox"/.test(painHtml) && /改良方向 · 差异化卖点线索/.test(painHtml) && /人工归纳的推断方向，不是数据结论/.test(painHtml) && /点开原文核对后再用/.test(painHtml));
+  ok('改良板块不在折叠区内', painHtml.indexOf('improveBox') >= 0 && painHtml.indexOf('improveBox') < painHtml.indexOf('<details'));
   ok('改良映射不写成推荐理由或利润', !/推荐理由|一定赚钱|利润/.test(painHtml));
+  ok('改良建议覆盖8品类各5主题且四字段齐全', run("Object.keys(IMPROVE_MATRIX).length")===8 && run("Object.values(IMPROVE_MATRIX).every(m=>Object.keys(m).length===5)") && run("Object.values(IMPROVE_MATRIX).every(m=>Object.values(m).every(x=>x.pain&&x.act&&x.verify&&x.listing))"));
+  ok('改良建议四段式展示并附原文例句', (painHtml.match(/class="impCard"/g)||[]).length>=5 && /<b>痛点<\/b>/.test(painHtml) && /<b>动作<\/b>/.test(painHtml) && /<b>验证<\/b>/.test(painHtml) && /<b>卖点<\/b>/.test(painHtml) && /原文：/.test(painHtml));
+  ok('脱毛膏刺激建议落到动作验证与卖点', /48h 斑贴/.test(painHtml) && /同部位对照/.test(painHtml) && /patch test first/.test(painHtml));
+  ok('未归类主题不给自动建议', /未归类，不给自动建议/.test(painHtml));
   ok('全类目差评计数与数据一致', /累计接入 709 条 1–2 星差评样本/.test(painHtml) && /覆盖 23 个 ASIN/.test(painHtml), painHtml.slice(0, 200));
   run("state.painAsin='B0BG1T2DTZ';renderPain();");
   const pOne=el('pain').innerHTML;
@@ -595,7 +600,9 @@ try{
   ok('筛选后只显示该 ASIN 原文', pOne.indexOf('筛选后：'+oneNeg+' 条差评原文')>=0 && pOne.indexOf('全类目：')<0, pOne.slice(0, 200));
   run("state.painAsin='B0DY2F9J8B';renderPain();");
   ok('未覆盖商品如实提示无样本', /该品暂无差评样本/.test(el('pain').innerHTML) && /不编造/.test(el('pain').innerHTML));
-  run("state.painAsin='';render();");
+  run("state.cat='toner';state.painAsin='';render();");
+  ok('小样本主题明确标注样本少', /样本少，谨慎/.test(el('pain').innerHTML));
+  run("state.cat='depilatory';state.painAsin='';render();");
 
   // —— 1.3 实现 1.4 沿用：登录界面单个切换按钮 ——
   const gateHtml = fs.readFileSync(path.join(ROOT, 'publish/index-1.5.html'), 'utf8');
@@ -632,7 +639,13 @@ try{
   // 4.（客户版简介已按用户要求移除，不留残留断言）
   ok('客户版简介已移除', !/clientBriefText|clientBriefHtml|bindBriefCopy|客户版简介/.test(code+html));
   // 5. 数据年龄提示
-  ok('数据年龄按整理日计算且标注下单前核对', /距整理日 '\+days\+' 天，下单前请核对最新行情/.test(code) && /整理于 '\+ORG/.test(code) && /销量\/趋势为 MCP 同口径刷新/.test(html));
+  ok('数据年龄按实际展示日期计算且标注下单前核对', /const shown=m\?m\[0\]:ORG/.test(code) && /距数据日 '\+days\+' 天，下单前请核对最新行情/.test(code) && /整理于 '\+ORG/.test(code) && /销量\/趋势为 MCP 同口径刷新/.test(html));
+  // 云端导入新日期后，距今天数必须跟随展示日期而非停留在硬编码整理日
+  run("window.__dsUpdated='2026-11-20 10:00';renderStats();");
+  const asOfCloud=el('dataAsOf').innerHTML;
+  ok('云端日期优先展示', /数据更新：<\/b>2026-11-20/.test(asOfCloud), asOfCloud.slice(0,140));
+  ok('云端日期下不显示矛盾整理日天数', !/距数据日 0 天/.test(asOfCloud) && /距数据日 \d+ 天/.test(asOfCloud));
+  run("window.__dsUpdated='';renderStats();");
   // 6. 文档口径修正
   const guide=fs.readFileSync(path.join(ROOT,'tool-guide-1.5.html'),'utf8');
   const readme13=fs.readFileSync(path.join(ROOT,'README-1.5.md'),'utf8');

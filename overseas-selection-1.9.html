@@ -122,16 +122,20 @@ a:hover{text-decoration:underline}
 .painth{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:12px}
 .painbar{height:5px;background:var(--panel2);border-radius:3px;overflow:hidden;margin:3px 0 6px}
 .painbar i{display:block;height:100%;background:var(--red)}
-.improveBox{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:10px 12px}
-.improveHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--txt);margin-bottom:6px}
-.improveHead .cue{font-size:11px;color:var(--dim)}
+.improveBox{padding:2px 0}
 .improveRow{display:flex;gap:10px;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.6}
-.impCard{padding:8px 0;border-top:1px solid var(--line)}
-.impTitle{font-weight:600;font-size:12.5px;margin-bottom:3px}
-.impTitle i{font-style:normal;font-size:11px;color:var(--dim);margin-left:6px}
-.impLine{display:flex;gap:8px;font-size:11.5px;line-height:1.6;padding:1px 0}
-.impLine b{flex:0 0 32px;color:var(--blue);font-weight:600}
-.impLine span{color:var(--txt)}
+.impCard{padding:12px 2px 14px;border-bottom:1px solid rgba(95,105,120,.16)}
+.impCard:last-child{border-bottom:none}
+.impTitle{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-weight:600;font-size:12.5px;margin-bottom:8px}
+.impTitle .impThName{color:var(--red);font-weight:700}
+.impBadge{flex:0 0 auto;font-size:10.5px;font-weight:400;color:var(--dim);background:var(--panel2);border-radius:10px;padding:2px 8px;white-space:nowrap}
+.impBadge.warn{color:var(--amber)}
+.impLine{display:flex;gap:8px;font-size:11.5px;line-height:1.7;padding:5px 0}
+.impLine b{flex:0 0 42px;color:var(--blue);font-weight:600}
+.impLine span{color:var(--txt);flex:1 1 auto}
+.impLine.painLine span{color:var(--red)}
+.impQuote{margin:6px 0 2px 40px;padding-left:10px;border-left:2px solid rgba(95,105,120,.25);font-size:11px;line-height:1.6;color:var(--dim)}
+.impQuote b{font-weight:600;color:var(--mut)}
 .improveTh{flex:0 0 auto;min-width:148px;color:var(--txt);font-weight:600}
 .improveTh i{font-style:normal;color:var(--red);font-weight:400;font-size:11px}
 .improveTxt{color:var(--mut)}
@@ -277,7 +281,7 @@ summary:hover{color:var(--blue)}
 </style></head><body>
 <div class="wrap">
 <header>
-  <h1>跨境护肤品选品决策看板 <span class="badge b-purple">1.9 洞察与新鲜度升级版</span></h1>
+  <h1>跨境护肤品选品决策看板 <span class="badge b-purple">1.9版本</span></h1>
   <div class="statline" id="statline"></div>
   <div class="dataAsOf" id="dataAsOf"></div>
 </header>
@@ -302,7 +306,7 @@ summary:hover{color:var(--blue)}
 <div class="insightSections" id="insightSections">
   <div class="checkSection insightSection" id="catCheck">
     <div class="blueHead"><h2>类目体检 · 先看值不值得做</h2><span class="badge b-blue">现有字段计算</span><span class="cue insightScope" id="catCheckScope">当前类目</span></div>
-    <div class="blueSub">分母＝<b>本表过滤后样本</b>，不是全市场份额；以下只做数据体检，不构成推荐。</div>
+    <div class="blueSub">分母＝<b>当前类目全部样本</b>（不随搜索 / 趋势筛选变化），不是全市场份额；以下只做数据体检，不构成推荐。</div>
     <div id="catCheckBody"></div>
   </div>
 
@@ -323,7 +327,7 @@ summary:hover{color:var(--blue)}
   </div>
 </div>
 <div class="controls" id="controls">
-  <input id="search" placeholder="搜索商品名 / 品牌 / ASIN…" style="width:260px">
+  <input id="search" placeholder="搜索商品名 / 品牌 / ASIN（仅过滤竞品表）…" style="width:340px">
   <select id="sortBy">
     <option value="sales">按月销量排序</option>
     <option value="grow">按增长率排序</option>
@@ -353,8 +357,11 @@ summary:hover{color:var(--blue)}
     <div class="candTools" id="candTools" style="display:none">
       <button class="btn" id="candCompare" style="border-color:var(--blue);color:var(--blue)">生成对比会议材料</button>
       <button class="btn" id="candExportCsv">导出候选 CSV</button>
+      <button class="btn" id="candBackup">备份候选</button>
+      <button class="btn" id="candRestore">恢复候选</button>
+      <input type="file" id="candRestoreFile" accept="application/json,.json" style="display:none">
       <button class="btn" id="candClear">清空候选</button>
-      <span class="cue">候选状态保存在本机浏览器，换设备不共享</span>
+      <span class="cue">候选状态保存在本机浏览器，换设备可用「备份 / 恢复」迁移</span>
     </div>
     <div id="candTableWrap"></div>
     <div class="candNote" id="candNote"></div>
@@ -386,8 +393,18 @@ summary:hover{color:var(--blue)}
 </div>
 <div class="grid2">
   <div class="card fcard" id="fcKeywords">
-    <h3 class="foldhead" data-fold="fcKeywords">关键词布局 <span class="hint">月搜索量 · 需供比=搜索量/商品数 · 品牌词不代表蓝海 · 表内滚动</span><button class="expandBtn" data-expand="fcKeywords">展开全部 ▾</button></h3>
+    <h3 class="foldhead" data-fold="fcKeywords">关键词布局 <span class="hint">月搜索量 · 需供比=搜索量/商品数 · 品牌词不代表蓝海 · 表内滚动</span><select id="kwSort" style="margin-left:auto;font-size:11px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--mut)"><option value="search">按搜索量</option><option value="ratio">按需供比</option><option value="ppc">按 PPC</option></select><button class="expandBtn" data-expand="fcKeywords">展开全部 ▾</button></h3>
     <div class="foldbody scrollBox" id="keywords"></div>
+  </div>
+  <div class="card fcard" id="fcPriceBand">
+    <h3 class="foldhead" data-fold="fcPriceBand">价格带结构 <span class="hint">按价格分箱看商品数与中位月销 · 价格估算误差未知</span></h3>
+    <div class="foldbody" id="priceBand"></div>
+  </div>
+</div>
+<div class="grid2" id="extraAnalysis">
+  <div class="card fcard" id="fcImprove">
+    <h3 class="foldhead" data-fold="fcImprove">改良方向 · 差异化卖点线索 <span class="hint">推断非数据结论 · 条数＝当前筛选命中次数（多标签） · 未归类不给建议、排最末 · 核对原文后再用</span><button class="expandBtn" data-expand="fcImprove">展开全部 ▾</button></h3>
+    <div class="foldbody scrollBox" id="improve"></div>
   </div>
   <div class="card fcard" id="fcPain">
     <h3 class="foldhead" data-fold="fcPain">差评痛点证据 <span class="hint">Amazon 真实评论原文 · 主题为多标签计数 · 表内滚动</span><button class="expandBtn" data-expand="fcPain">展开全部 ▾</button></h3>
@@ -403,7 +420,7 @@ summary:hover{color:var(--blue)}
     <b>一、证据分级</b><br>
     <span class="pill">A 级 · 可点开核对</span>Amazon 商品链接、页面评分/评论数、真实差评原文——可逐条打开核对。<br>
     <span class="pill">A- 级 · 算法估算</span>卖家精灵月销量/销额/BSR/品牌份额/关键词搜索量，误差未知，<b>只用于相对排序，不作财务报表</b>。<br>
-    页面评分/评论数抓取覆盖（2026-12-03 正式数据）：脱毛膏 42/42、爽肤水 37/37、身体乳 41/41、面部精华液 58/58、去黑头鼻贴 23/23、洁面乳 31/31、唇膜 19/19、脱毛贴 35/35，合计 286/286；未显示即未采到。8 类差评原文均已采集接入（共 4068 条负评、138 个 ASIN 有样本，另 148 款如实显示无样本）。<br><br>
+    页面评分/评论数抓取覆盖（2026-12-03 正式数据）：脱毛膏 42/42、爽肤水 37/37、身体乳 41/41、面部精华液 58/58、去黑头鼻贴 23/23、洁面乳 31/31、唇膜 19/19、脱毛贴 35/35，合计 286/286；未显示即未采到。8 类差评原文均已采集接入（共 4068 条负评、138 个 ASIN 有样本，另 148 款如实显示无样本）。差评按 ASIN 采样，单个 ASIN 样本量差异大（本库 3–100 条），主题计数受采样量影响，跨商品比较须看覆盖款数；主题「其他」1235 条占 30%，未归类不给自动建议。<br><br>
 
     <b>二、样本范围</b><br>
     8 个类目按 Amazon 小类目白名单 + 标题黑白名单筛选，剔除通气鼻贴、祛痘贴、爽肤棉片、面霜、唇彩、镊子、脱毛仪等非同剂型商品；同一 ASIN 只保留 1 行。面部精华液取历史表 Serums 类目重建为 58 款真精华（品牌由标题识别）；其中 52 款有 2026-11 历史价格，14 款叠加 Amazon 页面实时价格/评分/评论数/二级类目排名（11-24 采集）。<br><br>
@@ -415,12 +432,12 @@ summary:hover{color:var(--blue)}
     · <b>上架优先级（A/B/C）：</b>纯规则分档、不引入新数据、不需填成本。单品档＝趋势标签（起量 1 / 稳定 0.6 / 新品 0.3 / 数据不足 0.2 / 下滑 0）＋月销量在本品类的相对位置（前 30% 计 1 / 中间 40% 计 0.6 / 后 30% 计 0.2），两项平均 ≥0.75 为 A、≥0.5 为 B、其余 C。销量为估算值，只作相对排序。<br>
     · <b>精华液：</b>销量取历史表 2026-11 月列；销额与增长率历史表无此列，2026-12-01 已用卖家精灵 MCP 补齐 52 款销额、46 款增长率，其余留空、不编造。差评主题为多标签计数，同一条评论可计入多个主题，主题数之和大于独立差评数；泵头故障、气味投诉等误标已复核修正。<br>· <b>字段缺口（2026-12-02 补注）：</b>面部精华液的导出表只含 ASIN/标题/父ASIN/月度销量等 31 列，未导出<b>毛利率、FBA 费、上架天数、卖家、Best Seller/Amazon’s Choice 标识</b>等字段，因此这些列在精华液类目显示「—」；其余 7 类目为完整导出（72 列）。缺值不代表为 0，也不参与任何门槛判断。<br>
 
-    <b>五、2026-12-03 加款说明：</b>本次新增 126 款（160→286 款），同类目分位门槛随样本变化重排；脱毛膏销量中位 4,253→1,205、洁面乳 81,656→38,800、身体乳 51,202→30,733。新增款 6 字段（毛利率/FBA/BSR/Buybox/Best Seller/Amazon’s Choice）从原始 72 列导出表同源回填；增长率与月销额保持 MCP 口径。爽肤水热卖榜含 6 款 THAYERS 不同香型独立 ASIN，按同父体去重口径均纳入，同品牌变体集中属忠实口径结果。<br><br><b>四、推荐榜判定（蓝海与热卖，均按类目内分位）</b><br>
+    <b>四、2026-12-03 加款说明：</b>本次新增 126 款（160→286 款），同类目分位门槛随样本变化重排；脱毛膏销量中位 4,253→1,205、洁面乳 81,656→38,800、身体乳 51,202→30,733。新增款 6 字段（毛利率/FBA/BSR/Buybox/Best Seller/Amazon’s Choice）从原始 72 列导出表同源回填；增长率与月销额保持 MCP 口径。爽肤水热卖榜含 6 款 THAYERS 不同香型独立 ASIN，按同父体去重口径均纳入，同品牌变体集中属忠实口径结果。<br><br><b>五、推荐榜判定（蓝海与热卖，均按类目内分位）</b><br>
     · <b title="分位＝同类目内按数值排序的相对位置，如 P75 是超过 75% 商品的位置；只看类目内相对位置，跨类目不可比">为什么要分位：</b>各类目市场大小差异极大（月销中位从不足千到数万、评论中位从数百到数万），统一绝对线会让小类目永远无榜、大类目门槛形同虚设。因此销量/评论/排名一律按<b>所在类目的相对位置</b>判断；只有蓝海的「上架 ≤90 天」保留绝对线（用户指定不变）。分位用线性插值，小样本类目也能算。<br>· <b>样本量：</b>当前门槛基于 <b id="gateN">—</b> 款商品计算<span id="gateWarning"></span>；样本越小，分位越不稳，务必点开原始商品核对。<br>
     · <b>蓝海潜力品：</b>上架 ≤90 天（绝对且有值）＋评论 ≤本类中位＋月销 ≥本类中位＋<b>起量证据</b>＋趋势非下滑，全部满足才推荐。起量证据＝<b>月度趋势「起量」（近3月均值÷前3月均值 ≥1.3）或「新品」标签或增长率 ≥20%（且增长值存在）</b>。<b>2026-12-02 口径修正：</b>「新品」标签无历史基期，增长率天然缺失或为负，原口径与「≤90 天新品」互斥导致全库连续 0 款；现承认新品标签作起量证据，<b>但这不等于已验证增长</b>，须点开链接核对真实销量与趋势。任一条件不满足或关键数据缺失即淘汰——<b>宁缺毋滥，不凑数</b>。通过门槛后五维分数（新品度/低壁垒/起量/关键词/销量，权重 25/20/25/20/10%）只用于门槛内排序，打分基准也按类目内中位归一，不是利润预测；评论少也可能是尚未起量，须点开链接核对。<b>按此口径当前全库 4 款通过</b>（脱毛贴 3 款、身体乳 1 款）。<br>
     · <b>热卖标杆：</b>月销 ≥本类 <span title="同类目月销量从低到高排，排在前 25% 的位置；只看类目内相对位置，跨类目不可比">P75</span>＋趋势起量/稳定＋增长有值且 ≥0＋二级类目排名 ≤本类 <span title="同类目二级类目排名从小到大排（数值越小越好），处于前 25% 的位置">P25</span>，四条全部满足才入榜，可为 0。<b>2026-12-02 起删除原「月销 ≥1 万」绝对线：</b>分档后各类目绝对线均低于本类 P75，当时实测有无该线入榜都是 23 款，它已不起门槛作用；当前 286 款样本下全库 33 款入榜（2026-12-04 增长率口径统一后，原 Excel 直读口径为 42 款）；宁缺毋滥改由 P75＋P25＋趋势＋增长四条真实门槛承担。定位为市场标杆参考，<b>热卖 ≠ 适合切入</b>；小类目品的绝对体量仍可能很小，务必看数字核对。全库总览按<b>每个入榜类目取 1 款</b>展示，点开对应类目可看该类目全部入榜品。<br><br>
 
-    <b>五、边界</b><br>
+    <b>六、边界</b><br>
     系统不含任何无来源的推算型利润指标（供货价上限、竞品毛利率、我的供货毛利率均已移除），不倒推盈利数字；规格成本表已移除，上架优先级改为「趋势 + 销量位置」二维规则分档。睡眠面膜、颈部护理为旧类目已移出；欧洲/东南亚、1688 询盘数据未纳入，不做「海外热度 × 国内询盘」交叉判断。
   </div>
 </div>
@@ -430,6 +447,7 @@ const DATA = {"depilatory":{"label":"脱毛膏","judge":{"tag":"严格核验","c
 const ORDER = ["depilatory","porestrip","bodylotion","waxstrip","serum","cleanser","toner","lipmask"];
 const LABEL = {"depilatory":"脱毛膏","porestrip":"去黑头鼻贴","bodylotion":"身体乳","waxstrip":"脱毛贴","serum":"面部精华液","cleanser":"洁面乳","toner":"爽肤水","lipmask":"唇膜"};
 let state = {cat:'depilatory', sort:'sales', desc:true, q:'', trend:'', collapsed:{}, painAsin:''};
+let showAllBlue=false, showAllHot=false, kwSort='search';
 // 1.9 改良方向矩阵：品类 × 主题。人工归纳的推断建议，不是数据结论，不作为推荐理由。
 // pain=原文集中问题；act=可执行动作；verify=验证方式；listing=可写卖点（须验证通过后使用）
 const IMPROVE_MATRIX={
@@ -879,12 +897,14 @@ function renderCatCheck(){
 function renderHotHome(){
   const wrap=document.getElementById('hotInline'); if(!wrap)return;
   const isAll=state.cat==='all';
-  const list=isAll?hotItems():hotQualifiedAll().filter(r=>r.cat===state.cat);
+  const scoped=isAll?hotQualifiedAll():hotQualifiedAll().filter(r=>r.cat===state.cat);
+  const list=(isAll&&!showAllHot)?hotItems():scoped;
   list.forEach(r=>{if(!r.why)r.why=hotWhy(r);});
   const head=document.getElementById('hotInlineHead');
-  if(head)head.innerHTML='热卖标杆 · 市场已验证'+(isAll?'（全库 '+list.length+' 款）':'（'+(DATA[state.cat]?DATA[state.cat].label:'')+' '+list.length+' 款）');
+  if(head)head.innerHTML='热卖标杆 · 市场已验证'+(isAll?'（全库 '+list.length+' 款）':'（'+(DATA[state.cat]?DATA[state.cat].label:'')+' '+list.length+' 款）')+(isAll&&scoped.length>list.length?' <button class="expandBtn" id="hotToggleAll" style="margin-left:8px">'+(showAllHot?'收起 ▴':'展开全部 '+scoped.length+' 款 ▾')+'</button>':'');
   const sc=document.getElementById('hotInlineScope');
   if(sc)sc.textContent=isAll?'全库汇总':'当前类目 · '+(DATA[state.cat]?DATA[state.cat].label:'');
+  const ht=document.getElementById('hotToggleAll');if(ht)ht.onclick=()=>{showAllHot=!showAllHot;renderHotHome();};
   const el=document.getElementById('hotInlineCards'); if(!el)return;
   if(!list.length){
     // 0 款时只清空空状态文案，保留标题/徽标/范围/口径说明（A 段）
@@ -1001,9 +1021,10 @@ function renderBlueHome(){
   const wrap=document.getElementById('blueInline'); if(!wrap)return;
   const isAll=state.cat==='all';
   const src=blueItems();
-  const list=(isAll?src:src.filter(r=>r.cat===state.cat)).slice(0,3);
+  const scoped=(isAll?src:src.filter(r=>r.cat===state.cat));
+  const list=showAllBlue?scoped:scoped.slice(0,3);
   const head=document.getElementById('blueInlineHead');
-  if(head)head.innerHTML='蓝海潜力品 · '+(isAll?'全库':(DATA[state.cat]?DATA[state.cat].label:''))+'找到 '+list.length+' 款';
+  if(head)head.innerHTML='蓝海潜力品 · '+(isAll?'全库':(DATA[state.cat]?DATA[state.cat].label:''))+'找到 '+list.length+' 款'+(scoped.length>3?' <button class="expandBtn" id="blueToggleAll" style="margin-left:8px">'+(showAllBlue?'收起 ▴':'展开全部 '+scoped.length+' 款 ▾')+'</button>':'');
   const sc=document.getElementById('blueInlineScope');
   if(sc)sc.textContent=isAll?'全库汇总':'当前类目 · '+(DATA[state.cat]?DATA[state.cat].label:'');
   const n=isAll?ORDER.reduce((a,k)=>a+((DATA[k]&&DATA[k].items)||[]).length,0):((DATA[state.cat]&&DATA[state.cat].items)||[]).length;
@@ -1017,6 +1038,7 @@ function renderBlueHome(){
     bs.innerHTML=(isAll?'全库':'本类目')+'共 <b>'+n+'</b> 款参评；其中 <b>'+missHere+'</b> 款因关键数据缺失淘汰，<b>'+(rejHere.length-missHere)+'</b> 款因门槛未过淘汰（两类可重叠，均不构成推荐）。展开下方依据可逐款核对。';
   }
   renderBlueReject(isAll);
+  const bt=document.getElementById('blueToggleAll');if(bt)bt.onclick=()=>{showAllBlue=!showAllBlue;renderBlueHome();};
   const el=document.getElementById('blueInlineCards'); if(!el)return;
   if(!list.length){
     // 0 款时只清空空状态文案，保留标题/徽标/范围/口径说明（A 段）
@@ -1039,10 +1061,21 @@ function renderBlueReject(isAll){
   const near=rej.filter(r=>r.reasons.length===1).slice(0,10);
   const cnt=document.getElementById('blueRejectCount');
   if(cnt)cnt.textContent='（本视图 '+rej.length+' 款未入榜，其中只差一条 '+near.length+' 款）';
-  body.innerHTML=near.length?near.map(r=>'<div class="rejectRow"><b>'+String(r.title||'（标题缺失）').slice(0,52)+'</b> · '+r.catLabel+' · ASIN '+r.asin+
+  const gateCount={};
+  rej.forEach(r=>(r.reasons||[]).forEach(s=>{
+    let k='其他门槛';
+    if(/上架|天数/.test(s))k='上架天数';
+    else if(/评论数/.test(s))k='评论壁垒';
+    else if(/月销量|销量/.test(s))k='月销量';
+    else if(/起量|增长率|趋势/.test(s))k='起量证据';
+    else if(/缺失/.test(s))k='数据缺失';
+    gateCount[k]=(gateCount[k]||0)+1;
+  }));
+  const gateSummary=Object.entries(gateCount).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v+' 款').join(' · ');
+  body.innerHTML='<div class="rejectRow"><b>卡点分布（多标签，可重叠）：</b>'+(gateSummary||'本视图无未入榜样本')+'。仅诊断，不放宽门槛、不改入榜结论。</div>'+(near.length?near.map(r=>'<div class="rejectRow"><b>'+String(r.title||'（标题缺失）').slice(0,52)+'</b> · '+r.catLabel+' · ASIN '+r.asin+
     '<span class="why">卡点：'+r.reasons.join('；')+'</span>'+
     (r.missing.length?'<span class="missList">'+r.missing.map(k=>'<span class="missTag no">'+FIELD_LABEL[k]+' 缺失</span>').join('')+'</span>':'')+
-    ' <a class="blueLink" href="'+r.url+'" target="_blank" rel="noopener">核对商品</a></div>').join(''):'<div class="rejectRow">本视图没有「只差一条」的未入榜样本；其余未入榜品存在多条不满足或关键数据缺失。</div>';
+    ' <a class="blueLink" href="'+r.url+'" target="_blank" rel="noopener">核对商品</a></div>').join(''):'<div class="rejectRow">本视图没有「只差一条」的未入榜样本；其余未入榜品存在多条不满足或关键数据缺失。</div>');
   const arrow=document.getElementById('blueRejectArrow');
   head.onclick=()=>{const open=body.classList.toggle('show');if(arrow)arrow.textContent=open?'▾':'▸';};
 }
@@ -1141,7 +1174,7 @@ function renderStats(){
     let age='';
     try{const days=Math.floor((Date.now()-new Date(shown+'T00:00:00').getTime())/86400000);if(isFinite(days)&&days>=0)age=' · <b style="color:var(--amber)">距数据日 '+days+' 天，下单前请核对最新行情</b>';}catch(_){}
     d.innerHTML='<b>数据更新：</b>'+shown+(upd?'（云端数据集）':'（内置数据集）')+
-      ' · 整理于 '+ORG+'；销量/趋势为 MCP 同口径刷新，其余字段按各自来源标注'+age+'。页面数值口径与「数据说明」一致。';
+      ' · 整理于 '+ORG+'；销量/趋势为 MCP 同口径刷新（按上方数据集日）；分字段：页面评分/主图 12-03 · 价格 11-24/11-30 混合 · 差评原文评论日期见原文、采集日未记录'+age+'。页面数值口径与「数据说明」一致。';
   }
 }
 function renderTabs(){
@@ -1249,6 +1282,26 @@ function renderTable(){
     const k=g.dataset.toggle; state.collapsed[k]=!state.collapsed[k]; renderTable();
   });
 }
+// ==== 价格带结构：只读取现有字段，纯 CSS，不引外部库 ====
+const PRICE_BANDS=[[0,10,'<$10'],[10,20,'$10–20'],[20,30,'$20–30'],[30,50,'$30–50'],[50,Infinity,'>=$50']];
+function renderPriceBand(){
+  const box=document.getElementById('priceBand');if(!box)return;
+  const isAll=state.cat==='all';
+  const items=isAll?ORDER.reduce((a,k)=>a.concat((DATA[k]&&DATA[k].items)||[]),[]):((DATA[state.cat]&&DATA[state.cat].items)||[]);
+  const rows=PRICE_BANDS.map(([lo,hi,label])=>{
+    const g=items.filter(x=>x.price!==null&&x.price!==undefined&&x.price>=lo&&x.price<hi);
+    const med=cmpMedian(g.map(x=>x.sales)),grow=cmpMedian(g.map(x=>x.grow));
+    const mx=Math.max.apply(null,PRICE_BANDS.map(([l,h])=>items.filter(x=>x.price>=l&&x.price<h).length).concat([1]));
+    return {label,n:g.length,med,grow,mx};
+  });
+  const maxN=Math.max.apply(null,rows.map(r=>r.n).concat([1]));
+  let h='<div class="srcNote" style="margin-bottom:8px">'+(isAll?'全库':(DATA[state.cat]?DATA[state.cat].label:''))+' · 价格覆盖 '+items.filter(x=>x.price!==null&&x.price!==undefined).length+'/'+items.length+' 款；增长率缺失 '+items.filter(x=>x.grow===null||x.grow===undefined).length+' 款（显示「—」，不补 0）。价格与销量均为估算，误差未知。</div>';
+  rows.forEach(r=>{
+    h+='<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;font-size:11.5px"><span>'+r.label+'</span><span class="num">'+r.n+' 款 · 中位月销 '+(r.med===null?'—':fmt(Math.round(r.med)))+' · 增长中位 '+(r.grow===null?'—':pct(r.grow))+'</span></div>'+
+      '<div class="bar" style="height:6px"><i style="width:'+(r.n/maxN*100)+'%"></i></div></div>';
+  });
+  box.innerHTML=h;
+}
 function renderShares(){
   if(state.cat==='all'){document.getElementById('brands').innerHTML='<div class="empty">合并视图不合并品牌份额（各品类分母不同），请切换到具体品类查看</div>';return;}
   const d=DATA[state.cat];
@@ -1257,12 +1310,39 @@ function renderShares(){
 }
 function renderKeywords(){
   if(state.cat==='all'){document.getElementById('keywords').innerHTML='<div class="empty">关键词按品类独立挖掘，合并视图不展示；请切换到具体品类查看</div>';return;}
-  const ws=DATA[state.cat].words;
-  document.getElementById('keywords').innerHTML='<div style="font-size:11px;color:var(--dim);margin-bottom:6px">按卖家精灵搜索量取 TOP '+ws.length+'（已按搜索量降序）</div>'+(ws.length?ws.map(w=>
+  const ws=DATA[state.cat].words.slice();
+  if(kwSort==='ratio')ws.sort((a,b)=>(b.ratio===null?-Infinity:b.ratio)-(a.ratio===null?-Infinity:a.ratio));
+  else if(kwSort==='ppc')ws.sort((a,b)=>(b.ppc===null?-Infinity:b.ppc)-(a.ppc===null?-Infinity:a.ppc));
+  else ws.sort((a,b)=>(b.search||0)-(a.search||0));
+  const sortLabel=kwSort==='ratio'?'需供比降序':(kwSort==='ppc'?'PPC 降序':'搜索量降序');
+  document.getElementById('keywords').innerHTML='<div style="font-size:11px;color:var(--dim);margin-bottom:6px">按卖家精灵搜索量取 TOP '+ws.length+'（当前 '+sortLabel+'）</div>'+(ws.length?ws.map(w=>
     '<div class="kwrow"><div class="kwtop"><span class="kwname">'+w.kw+'</span><span class="kwsearch">'+fmt(w.search)+' 次/月</span></div>'+
     '<div class="kwmeta">需供比 '+(w.ratio!==null?w.ratio:'—')+' · 商品数 '+fmt(w.supply)+' · PPC '+(w.ppc!==null?'$'+w.ppc:'—')+(w.ac?' · <span title="Amazon&#39;s Choice，亚马逊算法推荐标识">AC词</span>':'')+' · 搜索词 '+w.src+' · <span class="srcNote">来源 '+(w.source||'未逐词记录')+' · '+(w.asOf||'日期未记录')+'</span></div></div>').join(''):'<div class="empty">无关键词数据</div>');
 }
+let painCtx=null;
+function renderImprove(){
+  const box=document.getElementById('improve');if(!box)return;
+  if(!painCtx||!painCtx.sorted.length){
+    box.innerHTML='<div class="empty">'+(state.cat==='all'?'差评按品类采集，请切换到具体品类查看改良方向':'无主题，不给改良建议')+'</div>';return;
+  }
+  const sorted=painCtx.sorted,mx=painCtx.mx,neg=painCtx.neg;
+  let h='<div class="improveBox">';
+  sorted.forEach(([th,n])=>{
+    const m=mx[th];
+    if(!m){h+='<div class="impCard"><div class="impTitle"><span class="impThName">'+hEsc(th)+'</span><span class="impBadge">'+n+' 条 · 未归类</span></div><div class="impLine"><span>未归类，不给自动建议；请点开原文人工判断</span></div></div>';return;}
+    const q=neg.find(e=>(e.themes||[]).indexOf(th)>=0&&(e.content||e.text))||{};
+    const qt=String(q.content||q.text||'').slice(0,140);
+    h+='<div class="impCard"><div class="impTitle"><span class="impThName">'+hEsc(th)+'</span><span class="impBadge'+(n<10?' warn':'')+'">'+n+' 条'+(n<10?' · 样本少，谨慎':'')+'</span></div>'
+      +'<div class="impLine painLine"><b>痛点：</b><span>'+hEsc(m.pain)+'</span></div>'
+      +'<div class="impLine"><b>动作：</b><span>'+hEsc(m.act)+'</span></div>'
+      +'<div class="impLine"><b>验证：</b><span>'+hEsc(m.verify)+'</span></div>'
+      +'<div class="impLine"><b>卖点：</b><span>'+hEsc(m.listing)+'</span></div>'
+      +(qt?'<div class="impQuote"><b>原文：</b>“'+hEsc(qt)+'…”</div>':'')+'</div>';
+  });
+  box.innerHTML=h;
+}
 function renderPain(){
+  painCtx=null;renderImprove();
   if(state.cat==='all'){document.getElementById('pain').innerHTML='<div class="empty">差评按品类采集，合并视图不展示；请切换到具体品类查看原文证据</div>';return;}
   const d=DATA[state.cat],p=d&&d.pain;
   if(!p){document.getElementById('pain').innerHTML='<div class="empty">该品类未采集差评原文</div>';return;}
@@ -1278,8 +1358,12 @@ function renderPain(){
   if(state.painAsin&&allAsins.indexOf(state.painAsin)<0)state.painAsin='';
   const sel=state.painAsin;
   const neg=all.filter(e=>!sel||e.asin===sel);
-  const tcounts={};
-  neg.forEach(e=>{(e.themes||[]).forEach(t=>{tcounts[t]=(tcounts[t]||0)+1;});});
+  const tcounts={},themeAsins={};
+  neg.forEach(e=>{(e.themes||[]).forEach(t=>{
+    tcounts[t]=(tcounts[t]||0)+1;
+    if(!themeAsins[t])themeAsins[t]={};themeAsins[t][e.asin]=1;
+  });});
+  const coverDen=sel?1:asinsInPain.length;
   const tagTotal=Object.values(tcounts).reduce((a,b)=>a+b,0);
   const max=Math.max(...Object.values(tcounts),1);
   let h='<div class="kwmeta" style="margin-bottom:8px">'+(p.totalReviews<p.negativeCount? '累计接入 '+p.negativeCount+' 条 1–2 星差评样本（含 2026-12-03 新增），覆盖 '+p.coveredAsins+' 个 ASIN': '采集 '+p.totalReviews+' 条评论，筛出 '+p.negativeCount+' 条 1–3 星差评，覆盖 '+p.coveredAsins+' 个 ASIN，剔除 '+(p.dropped||[]).length+' 条噪声')+'；主题为多标签计数，同一评论可重复计入；「其他」为规则无法明确归类者（含西语），点开原文判断</div>';
@@ -1298,22 +1382,18 @@ function renderPain(){
     return;
   }
   h+='<div class="kwmeta" style="margin-bottom:6px">'+(sel?'筛选后：':'全类目：')+neg.length+' 条差评原文，多标签计数 '+tagTotal+' 次'+(sel?'（分母＝该 ASIN，不是全类目）':'（分母＝全类目差评）')+'</div>';
-  const sorted=Object.entries(tcounts).sort((a,b)=>b[1]-a[1]);
-  h+=sorted.length?sorted.map(([th,n])=>'<div class="painth"><span>'+hEsc(th)+'</span><span style="color:var(--red)">'+n+'</span></div><div class="painbar"><i style="width:'+(n/max*100)+'%"></i></div>').join(''):'<div class="empty">该筛选下无差评主题</div>';
+  const sorted=Object.entries(tcounts).sort((a,b)=>{
+    if(a[0]==='其他')return 1;
+    if(b[0]==='其他')return -1;
+    return b[1]-a[1];
+  });
   const mx=IMPROVE_MATRIX[state.cat]||{};
-  h+='<div class="improveBox" style="margin-top:10px"><div class="improveHead"><b>改良方向 · 差异化卖点线索</b><span class="cue">人工归纳的推断方向，不是数据结论；条数＝当前筛选下该主题命中次数（多标签），点开原文核对后再用</span></div>';
-  if(!sorted.length){h+='<div class="empty">无主题，不给改良建议</div>';}
-  else{sorted.forEach(([th,n])=>{
-    const m=mx[th];
-    if(!m){h+='<div class="impCard"><div class="impTitle">'+hEsc(th)+' <i>'+n+' 条 · 未归类，不给自动建议</i></div><div class="impLine"><span>请点开原文人工判断，规则未明确归类，不给自动建议</span></div></div>';return;}
-    const q=neg.find(e=>(e.themes||[]).indexOf(th)>=0&&(e.content||e.text))||{};
-    const qt=String(q.content||q.text||'').slice(0,140);
-    h+='<div class="impCard"><div class="impTitle">'+hEsc(th)+' <i>'+n+' 条'+(n<10?' · 样本少，谨慎':'')+'</i></div>'
-      +'<div class="impLine"><b>痛点</b><span>'+hEsc(m.pain)+(qt?'　原文：“'+hEsc(qt)+'…”':'')+'</span></div>'
-      +'<div class="impLine"><b>动作</b><span>'+hEsc(m.act)+'</span></div>'
-      +'<div class="impLine"><b>验证</b><span>'+hEsc(m.verify)+'</span></div>'
-      +'<div class="impLine"><b>卖点</b><span>'+hEsc(m.listing)+'</span></div></div>';
-  });}
+  painCtx={sorted:sorted,mx:mx,neg:neg};renderImprove();
+  h+='<div class="kwmeta" style="margin:12px 0 6px">主题计数（覆盖 X/Y 款＝该主题命中的 ASIN 数 / 有差评样本的 ASIN 数；「其他」固定排最末）</div>';
+  h+=sorted.length?sorted.map(([th,n])=>{
+    const cv=Object.keys(themeAsins[th]||{}).length;
+    return '<div class="painth"><span>'+hEsc(th)+'</span><span class="cue">覆盖 '+cv+' / '+coverDen+' 款</span><span style="color:var(--red)">'+n+'</span></div><div class="painbar"><i style="width:'+(n/max*100)+'%"></i></div>';
+  }).join(''):'<div class="empty">该筛选下无差评主题</div>';
   h+='<details style="margin-top:8px"><summary>查看差评原文摘录（'+neg.length+' 条）</summary>';
   neg.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).forEach(e=>{
     h+='<div class="quote">"'+hEsc(e.content||e.text||'')+'"<div class="qm">'+(e.rating||'—')+'星 · '+(e.date||'—')+' · ASIN '+hEsc(e.asin||'—')+' · '+hEsc((e.themes||[]).join('、'))+' · <a href="'+hEsc(e.url||'')+'" target="_blank" rel="noopener">原文</a></div></div>';
@@ -1440,12 +1520,40 @@ function renderCandButtons(){
 }
 function candExport(){
   const list=candList();if(!list.length)return;
-  const hdr=['商品名','品牌','ASIN','类目','门槛状态','月销量（估算·误差未知）','增长率','评论数','二级类目排名','趋势','加入时间','链接'];
-  const line=x=>[x.title,x.brand,x.asin,x.catLabel,x.gate,x.sales,pct(x.grow),x.reviews,x.bsrSmall,x.trend,new Date(x.addedAt||Date.now()).toISOString().slice(0,10),x.url]
+  const hdr=['商品名','品牌','ASIN','类目','门槛状态','卡点原因','月销量（估算·误差未知）','增长率','评论数','二级类目排名','趋势','加入时间','链接'];
+  const line=x=>[x.title,x.brand,x.asin,x.catLabel,x.gate,(x.gateReasons||[]).join('；'),x.sales,pct(x.grow),x.reviews,x.bsrSmall,x.trend,new Date(x.addedAt||Date.now()).toISOString().slice(0,10),x.url]
     .map(v=>'"'+String(v===null||v===undefined?'':v).replace(/"/g,'""')+'"').join(',');
   const csv='\uFEFF'+hdr.join(',')+'\n'+list.map(line).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
   a.download='候选清单-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+}
+// 候选备份 / 恢复：只在本机文件间搬运，键名与字段结构保持不变
+function candBackup(){
+  const list=candList();if(!list.length){alert('候选清单为空，无需备份。');return;}
+  const payload={version:1,exportedAt:new Date().toISOString(),candidates:CAND};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  a.download='候选备份-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+}
+function candRestore(file){
+  if(!file)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const p=JSON.parse(String(rd.result||''));
+      const src=p&&p.candidates;
+      if(!src||typeof src!=='object'||Array.isArray(src))throw new Error('bad');
+      let add=0,skip=0;
+      Object.keys(src).forEach(k=>{
+        const v=src[k];
+        if(!v||typeof v!=='object'||v.asin!==k){skip++;return;}
+        if(!CAND[k]){CAND[k]=v;add++;}
+      });
+      candSave();renderCand();renderCandButtons();
+      alert('已恢复 '+add+' 款候选'+(skip?'，跳过 '+skip+' 条无效记录':'')+'；同 ASIN 以本机现有记录为准。');
+    }catch(_){alert('恢复失败：文件不是有效的候选备份 JSON。');}
+  };
+  rd.readAsText(file);
 }
 
 // 品牌份额长度跟随竞品与销量：只改品牌份额，竞品表保持原长度
@@ -1462,9 +1570,10 @@ if(window.addEventListener)window.addEventListener('resize',syncBrandHeight);
 function render(){
   // 蓝海/热卖已无独立 tab：内嵌板块跟随类目显示，主表区始终可见
   renderTabs();renderJudge();renderCatCheck();renderBlueHome();renderHotHome();
-  renderTable();renderShares();renderKeywords();renderPain();applyFold();
+  renderTable();renderShares();renderKeywords();renderPain();renderPriceBand();applyFold();
   renderCand();renderCandButtons();syncBrandHeight();
 }
+const kwSortEl=document.getElementById('kwSort');if(kwSortEl){kwSortEl.value=kwSort;kwSortEl.onchange=e=>{kwSort=e.target.value;renderKeywords();};}
 document.getElementById('search').oninput=e=>{state.q=e.target.value.trim();renderTable();syncBrandHeight();};
 document.getElementById('sortBy').onchange=e=>{state.sort=e.target.value;state.desc=true;renderTable();syncBrandHeight();};
 document.getElementById('trendFilter').onchange=e=>{state.trend=e.target.value;renderTable();syncBrandHeight();};
@@ -1483,6 +1592,9 @@ document.getElementById('candHead').onclick=()=>{
 };
 document.getElementById('candCompare').onclick=candCompare;
 document.getElementById('candExportCsv').onclick=candExport;
+document.getElementById('candBackup').onclick=candBackup;
+document.getElementById('candRestore').onclick=()=>{const f=document.getElementById('candRestoreFile');if(f)f.click();};
+document.getElementById('candRestoreFile').onchange=e=>{const f=e.target.files&&e.target.files[0];candRestore(f);e.target.value='';};
 document.getElementById('candClear').onclick=()=>{
   if(!Object.keys(CAND).length)return;
   if(!window.confirm('清空全部候选品？此操作只清本机候选清单，不影响看板数据。'))return;

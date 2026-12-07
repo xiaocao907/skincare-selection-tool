@@ -69,7 +69,7 @@
 
 只说明最新两个版本；更早版本见各版本 README 与 git 历史（仓库按《版本保留规则》清理）。
 
-### 1.9 洞察与新鲜度升级版（2026-12-07 发布）
+### 1.9版本（2026-12-07 发布）
 
 - **数据新鲜度提示**：「距数据日 N 天，下单前请核对最新行情」按页面实际展示的日期计算，云端导入新数据集后天数随之更新，不再停留在整理日。
 - **改良方向矩阵**：8 品类 × 5 主题 = 40 条具体建议，每条四段（痛点具体化 → 可执行动作 → 验证方式 → Listing 卖点），附当前筛选下真实原文摘录与命中条数；条数 <10 标「样本少，谨慎」，主题「其他」不给自动建议。
@@ -114,7 +114,7 @@
 │   ├── generate_secure_app_1.8.py / _1.7.py  # 发布页生成器
 │   ├── build_recommend_payload.js # 推荐页数据包生成器
 │   ├── import_core.js          # Excel 品类导入内核
-│   ├── test_*.js               # 测试套件（仓库 7 套 / 本地全量 17 套）
+│   ├── test_*.js               # 测试套件（仓库 7 套 / 本地全量 18 套）
 │   └── ...                     # 数据源与中间数据
 ├── probe/                      # 密文/渲染/UI 运行时探针
 ├── README-1.8.md / README-1.7.md / README-1.5.md  # 版本说明
@@ -157,7 +157,7 @@
 
 运行方式：仓库口径从仓库根目录执行 `node data/<测试文件名>.js`；本地全量从 `E:\QY` 执行。仓库按《版本保留规则》保留 1.8 + 1.9 两版看板测试与 5 套通用测试（共 7 套）；`test_admin_1.1.js`、`test_auth_1.1.js` 名字带 1.1 但是当前仍用的通用测试，按保护清单保留。
 
-**密文与运行时探针**（7 个，全 PASS）：`probe/verify_final_blob_1.8.js` 解密与三层结构 `{DATA, ORDER, LABEL}`、`DATA` 与 12-04 正式数据语义一致、无明文残留；`verify_cipher_render.js` 渲染；`verify_cmp_cipher.js` 品类对比；`verify_multi_recommend.js` 多品材料；`verify_ui_1.8.js` 本轮三项 UI 改动运行时；`verify_build_chain_1.8.js` 生成链（临时目录复跑生成脚本，校验产物完整继承源码功能标记、密文与源码数据同源）；`verify_build_chain_1.9.js` 1.9 生成链（17 项全 PASS，含当前发布页标记一致性校验）。
+**密文与运行时探针**（8 个，全 PASS）：`probe/verify_final_blob_1.8.js` 解密与三层结构 `{DATA, ORDER, LABEL}`、`DATA` 与 12-04 正式数据逐字一致（286 款）、无明文残留；`verify_cipher_render.js` 渲染；`verify_cmp_cipher.js` 品类对比；`verify_multi_recommend.js` 多品材料；`verify_ui_1.9_opt.js` 本轮布局重构/样式/「其他」排序运行时 44/0；`verify_ui_1.8.js`（沿用）数据新鲜度与改良矩阵运行时；`verify_build_chain_1.8.js` 生成链（临时目录复跑生成脚本，校验产物完整继承源码功能标记、密文与源码数据同源）；`verify_build_chain_1.9.js` 1.9 生成链（17 项全 PASS，含当前发布页标记一致性校验）。注意：`probe/verify_final_blob.js`（无版本后缀）硬编码比对 12-03 旧数据，跑会误报 FAIL，勿用。
 
 ---
 

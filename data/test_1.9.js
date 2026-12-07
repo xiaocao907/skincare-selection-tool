@@ -81,7 +81,7 @@ ok('关键词带次/月', /次\/月/.test(html));
 ok('9 个 tab（全部商品+8品类，无独立蓝海/热卖）', el('tabs').innerHTML.split('data-c=').length - 1 === 9);
 ok('蓝海/热卖已无独立 tab', !/data-c="blue"|data-c="hot"/.test(el('tabs').innerHTML));
 ok('全部商品分组 tab 存在', /data-c="all">全部商品（分组）/.test(el('tabs').innerHTML));
-ok('1.9 标题与徽标', /跨境护肤品选品决策看板 1\.9/.test(html) && /1\.9 洞察与新鲜度升级版/.test(html));
+ok('1.9 标题与徽标', /跨境护肤品选品决策看板 1\.9/.test(html) && /1\.9版本/.test(html));
 ok('旧手填面板已移除', !/仅手动填写 · 系统不推算/.test(html) && !/id="pfResetRow"/.test(html));
 // ---- 1.5 新增：会议材料生成入口 ----
 ok('卡片内生成会议材料按钮（热卖+蓝海两处）', (html.match(/data-recasin="'\+r\.asin\+'"/g) || []).length === 2);
@@ -312,7 +312,7 @@ ok('核心原则在看板源码有据', /宁缺毋滥|不弄虚作假/.test(html
 
 // ---- 1.0 版本专项：删板块 + 恢复1688 + 热卖5款 + 版本号 ----
 ok('1.1 无开发参考板块', !/devRef|devTrendDist|开发新品参考/.test(html));
-ok('1.9 源文件版本为1.9', /<title>跨境护肤品选品决策看板 1\.9<\/title>/.test(html) && /1\.9 洞察与新鲜度升级版/.test(html));
+ok('1.9 源文件版本为1.9', /<title>跨境护肤品选品决策看板 1\.9<\/title>/.test(html) && /1\.9版本/.test(html));
 ok('1.1 源码无V16/1.0标识', !/V16 选品决策版/.test(html) && !/1\.0 选品决策版/.test(html));
 ok('1.1 恢复1688表述', /1688 询盘数据未纳入/.test(html));
 ok('1.1 蓝海/热卖0款只删B段保留A段', /0 款时只清空空状态文案/.test(code) && !/暂无同时满足全部硬门槛的蓝海产品/.test(html) && !/暂无符合热卖标杆硬门槛/.test(html) && /口径＝<b>潜力新品<\/b>/.test(html) && /口径＝<b>市场标杆<\/b>/.test(html));
@@ -585,14 +585,15 @@ try{
   // —— 1.3 实现 1.4 沿用：差评按商品筛选 + 改良方向映射 ——
   run("state.cat='depilatory';state.painAsin='';render();");
   const painHtml=el('pain').innerHTML;
+  const improveHtml=el('improve').innerHTML;
   ok('差评面板新增 ASIN 筛选下拉', /id="painAsin"/.test(painHtml) && /按商品筛选/.test(painHtml));
-  ok('改良方向矩阵默认可见且标注推断', /class="improveBox"/.test(painHtml) && /改良方向 · 差异化卖点线索/.test(painHtml) && /人工归纳的推断方向，不是数据结论/.test(painHtml) && /点开原文核对后再用/.test(painHtml));
-  ok('改良板块不在折叠区内', painHtml.indexOf('improveBox') >= 0 && painHtml.indexOf('improveBox') < painHtml.indexOf('<details'));
+  ok('改良方向矩阵默认可见且标注推断', /class="improveBox"/.test(improveHtml) && /改良方向 · 差异化卖点线索/.test(html) && /推断非数据结论/.test(html) && /核对原文后再用/.test(html));
+  ok('改良板块已独立成卡', improveHtml.indexOf('improveBox') >= 0 && el('improve').innerHTML.length > 500);
   ok('改良映射不写成推荐理由或利润', !/推荐理由|一定赚钱|利润/.test(painHtml));
   ok('改良建议覆盖8品类各5主题且四字段齐全', run("Object.keys(IMPROVE_MATRIX).length")===8 && run("Object.values(IMPROVE_MATRIX).every(m=>Object.keys(m).length===5)") && run("Object.values(IMPROVE_MATRIX).every(m=>Object.values(m).every(x=>x.pain&&x.act&&x.verify&&x.listing))"));
-  ok('改良建议四段式展示并附原文例句', (painHtml.match(/class="impCard"/g)||[]).length>=5 && /<b>痛点<\/b>/.test(painHtml) && /<b>动作<\/b>/.test(painHtml) && /<b>验证<\/b>/.test(painHtml) && /<b>卖点<\/b>/.test(painHtml) && /原文：/.test(painHtml));
-  ok('脱毛膏刺激建议落到动作验证与卖点', /48h 斑贴/.test(painHtml) && /同部位对照/.test(painHtml) && /patch test first/.test(painHtml));
-  ok('未归类主题不给自动建议', /未归类，不给自动建议/.test(painHtml));
+  ok('改良建议四段式展示并附原文例句', (improveHtml.match(/class="impCard"/g)||[]).length>=5 && /<b>痛点：<\/b>/.test(improveHtml) && /<b>动作：<\/b>/.test(improveHtml) && /<b>验证：<\/b>/.test(improveHtml) && /<b>卖点：<\/b>/.test(improveHtml) && /原文：/.test(improveHtml));
+  ok('脱毛膏刺激建议落到动作验证与卖点', /48h 斑贴/.test(improveHtml) && /同部位对照/.test(improveHtml) && /patch test first/.test(improveHtml));
+  ok('未归类主题不给自动建议', /未归类，不给自动建议/.test(improveHtml));
   ok('全类目差评计数与数据一致', /累计接入 709 条 1–2 星差评样本/.test(painHtml) && /覆盖 23 个 ASIN/.test(painHtml), painHtml.slice(0, 200));
   run("state.painAsin='B0BG1T2DTZ';renderPain();");
   const pOne=el('pain').innerHTML;
@@ -601,7 +602,7 @@ try{
   run("state.painAsin='B0DY2F9J8B';renderPain();");
   ok('未覆盖商品如实提示无样本', /该品暂无差评样本/.test(el('pain').innerHTML) && /不编造/.test(el('pain').innerHTML));
   run("state.cat='toner';state.painAsin='';render();");
-  ok('小样本主题明确标注样本少', /样本少，谨慎/.test(el('pain').innerHTML));
+  ok('小样本主题明确标注样本少', /样本少，谨慎/.test(el('improve').innerHTML));
   run("state.cat='depilatory';state.painAsin='';render();");
 
   // —— 1.3 实现 1.4 沿用：登录界面单个切换按钮 ——

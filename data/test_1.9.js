@@ -595,6 +595,7 @@ try{
   ok('脱毛膏刺激建议落到动作验证与卖点', /48h 斑贴/.test(improveHtml) && /同部位对照/.test(improveHtml) && /patch test first/.test(improveHtml));
   ok('未归类主题不给自动建议', /未归类，不给自动建议/.test(improveHtml));
   ok('全类目差评计数与数据一致', /累计接入 709 条 1–2 星差评样本/.test(painHtml) && /覆盖 23 个 ASIN/.test(painHtml), painHtml.slice(0, 200));
+  ok('主题覆盖口径为占比≥15%的款数', /覆盖 X\/Y 款＝该主题在该款差评中占比 ≥15% 的 ASIN 数/.test(painHtml) && html.includes('themeAsinHits[th][a]/(asinNegTotal[a]||1)>=0.15') && !html.includes('Object.keys(themeAsins[th]||{}).length'));
   run("state.painAsin='B0BG1T2DTZ';renderPain();");
   const pOne=el('pain').innerHTML;
   const oneNeg=run("DATA.depilatory.pain.allNegative.filter(e=>e.asin==='B0BG1T2DTZ').length");
@@ -715,7 +716,7 @@ try{
   ctx.renderCand && ctx.renderCand();
   const candHtml = el('candTableWrap').innerHTML;
   ok('候选表已渲染', candHtml.indexOf('candTable') >= 0 && candHtml.indexOf('门槛状态') >= 0);
-  ok('非入榜候选显示不可生成', candHtml.indexOf('不可生成') >= 0);
+  ok('非入榜候选也有生成会议材料按钮', candHtml.indexOf('title="未入榜：跳转后显示真实门槛原因，不生成材料、不进入推荐结论"') >= 0 && candHtml.indexOf('不可生成') < 0);
   ok('入榜候选显示生成会议材料', candHtml.indexOf('生成会议材料') >= 0);
   ok('候选面板 DOM 存在', html.indexOf('id="candPanel"') >= 0);
   ok('候选按钮覆盖卡片与竞品表', (html.match(/data-candasin/g) || []).length >= 4);
@@ -724,10 +725,14 @@ try{
   if (bAsin) { vm.runInContext('candRemove(' + JSON.stringify(bAsin) + ')', ctx); ok('候选移除生效', !vm.runInContext('CAND[' + JSON.stringify(bAsin) + ']', ctx)); }
   else ok('候选移除生效', false);
 
-  // 竞品与销量：点标题折叠（与其他 fcard 一致，不加回提示文字）
-  ok('竞品卡片可折叠', /class="card fcard" id="mainTableCard"/.test(html) && /class="foldhead" data-fold="mainTableCard">竞品与销量/.test(html));
+  // 卡片标题栏不再提供点击折叠：内容始终展开
+  ok('竞品卡片标题栏结构仍在', /class="card fcard" id="mainTableCard"/.test(html) && /class="foldhead" data-fold="mainTableCard">竞品与销量/.test(html));
   ok('竞品内容受 foldbody 控制', /<div class="tableScroll foldbody">/.test(html));
-  ok('竞品折叠未加回提示文字', !/竞品与销量[^<]*点标题折叠/.test(html) && html.indexOf('点标题折叠')<0);
+  ok('仅数据说明标题栏可点击折叠', /const noteHead=document\.getElementById\('fcDataNoteHead'\)/.test(html) && /noteHead\.onclick=\(\)=>/.test(html) && !/\.foldhead'\)\.forEach\(h=>/.test(html));
+  ok('数据说明默认折叠', /<div class="card fcard folded" id="fcDataNote">/.test(html) && /id="fcDataNoteHead"/.test(html));
+  ok('数据说明带展开箭头', /id="fcDataNoteArrow">▸/.test(html) && /foldArrow/.test(html));
+  ok('全部商品视图不再自动折叠分析卡', !/isAll\s*\?\s*'\s*folded/.test(html) && !/c\.className\s*=\s*'card fcard'\s*\+\s*\(isAll/.test(html));
+  ok('标题栏鼠标样式非指针', /\.foldhead\{cursor:default/.test(html) && !/\.foldhead\{cursor:pointer/.test(html));
 
   // ---- 1.6 B 方案（1.7 沿用）：候选清单强化为批量对比会议材料 ----
   ok('B方案 批量对比按钮存在', html.indexOf('id="candCompare"') >= 0 && html.indexOf('生成对比会议材料') >= 0);

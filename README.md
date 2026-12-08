@@ -90,34 +90,34 @@
 ```
 .
 ├── publish/                    # 发布页（线上运行）
-│   ├── index.html              # 1.8 选品看板 + 登录门禁（当前入口，2026-12-05 发布）
-│   ├── index-1.8.html          # 1.8 发布页（当前）
-│   ├── index-1.7.html          # 1.7 发布页（上一版）
+│   ├── index.html              # 1.9 选品看板 + 登录门禁（当前入口，2026-12-07 发布）
+│   ├── index-1.9.html          # 1.9 发布页（当前）
+│   ├── index-1.8.html          # 1.8 发布页（上一版）
 │   ├── index-1.5.html          # 1.5 发布页（回退点，被测试依赖保留）
 │   ├── admin.html              # 后台管理（共用）
 │   ├── tool-guide.html         # 使用说明通用入口
-│   ├── tool-guide-1.8.html     # 1.8 使用说明（当前）
-│   ├── tool-guide-1.7.html     # 1.7 使用说明（上一版）
+│   ├── tool-guide-1.9.html     # 1.9 使用说明（当前）
+│   ├── tool-guide-1.8.html     # 1.8 使用说明（上一版）
 │   └── tool-guide-1.5.html     # 1.5 使用说明（被测试依赖保留）
-├── overseas-selection-1.8.html # 1.8 看板源文件（当前）
-├── overseas-selection-1.7.html # 1.7 看板源文件（上一版）
-├── recommend-1.8.html          # 1.8 会议材料生成推荐页
-├── recommend-1.7.html          # 1.7 推荐页（上一版）
-├── tool-guide-1.8.html / tool-guide-1.7.html  # 使用说明源文件
+├── overseas-selection-1.9.html # 1.9 看板源文件（当前）
+├── overseas-selection-1.8.html # 1.8 看板源文件（上一版）
+├── recommend-1.9.html          # 1.9 会议材料生成推荐页
+├── recommend-1.8.html          # 1.8 推荐页（上一版）
+├── tool-guide-1.9.html / tool-guide-1.8.html  # 使用说明源文件
 ├── vendor/pptxgenjs.bundle.js  # 推荐页 PPT 生成库（独立加载）
 ├── 关键词/                      # 各品类关键词导出 xlsx
 ├── 当前综合数据/                # 当前卖家精灵数据 xlsx
 ├── 历史数据/                    # 历史原始导出 xlsx
 ├── data/                       # 数据、构建脚本、测试套件
 │   ├── all_formal_20261204.json # 当前正式数据集（286 款）
-│   ├── _blob_1.8.b64 / _blob_1.7.b64  # 发布页密文（1.8 复用 1.7 数据）
-│   ├── generate_secure_app_1.8.py / _1.7.py  # 发布页生成器
+│   ├── _blob_1.9.b64 / _blob_1.8.b64  # 发布页密文
+│   ├── generate_secure_app_1.9.py / _1.8.py  # 发布页生成器
 │   ├── build_recommend_payload.js # 推荐页数据包生成器
 │   ├── import_core.js          # Excel 品类导入内核
 │   ├── test_*.js               # 测试套件（仓库 7 套 / 本地全量 18 套）
 │   └── ...                     # 数据源与中间数据
 ├── probe/                      # 密文/渲染/UI 运行时探针
-├── README-1.8.md / README-1.7.md / README-1.5.md  # 版本说明
+├── README-1.9.md / README-1.8.md / README-1.5.md  # 版本说明
 ├── 版本保留规则.md / data/cleanup_versions.py  # 版本保留规则与清理脚本
 ├── 网站功能与数据采集分析说明-2026-12-02.html  # 接手/核对用
 └── README.md                   # 本文件
@@ -137,27 +137,28 @@
 
 ## 八、测试
 
-**仓库口径**（从仓库根目录跑，7 套 **943 项全过**，2026-12-07 版本清理后实测）：
+**仓库口径**（从仓库根目录跑，7 套 **944 项全过**，2026-12-08 复测）：
 
 | 测试套件 | 项数 |
 | --- | --- |
 | 1.8 看板 `test_1.8.js`（上一版） | 402 |
-| 1.9 看板 `test_1.9.js`（当前） | 402 |
+| 1.9 看板 `test_1.9.js`（当前，含方案 B 差评覆盖口径新增 1 条断言） | 403 |
 | 后台管理 `test_admin_1.1.js` | 67 |
 | Excel 导入内核 `test_import_core.js` | 30 |
 | 登录/注册鉴权 `test_auth_1.1.js` | 18 |
 | 后台导入 `test_admin_import.js` | 17 |
 | 云端密文读取 `test_cloud_load.js` | 7 |
 
-**本地全量口径**（E 盘开发副本，18 套 **4169 项全过**，2026-12-07 实测；含更早版本回归基准，这些旧测试按《版本保留规则》不进仓库）：
+**本地全量口径**（E 盘开发副本，18 套 **4170 项全过**，2026-12-08 复测；含更早版本回归基准，这些旧测试按《版本保留规则》不进仓库）：
 
-- 版本看板测试：`test_1.0.js` 154、`test_1.1.js` 184、`test_1.2.js` 248、`test_1.3.js` 307、`test_1.4.js` 307、`test_1.4.1.js` 307、`test_1.4.2.js` 311、`test_1.4.3.js` 313、`test_1.5.js` 322、`test_1.6.js` 379、`test_1.7.js` 394、`test_1.8.js` 402、`test_1.9.js` 402。
+- 版本看板测试：`test_1.0.js` 154、`test_1.1.js` 184、`test_1.2.js` 248、`test_1.3.js` 307、`test_1.4.js` 307、`test_1.4.1.js` 307、`test_1.4.2.js` 311、`test_1.4.3.js` 313、`test_1.5.js` 322、`test_1.6.js` 379、`test_1.7.js` 394、`test_1.8.js` 402、`test_1.9.js` 403。
 - 通用测试：后台 67 / 导入内核 30 / 鉴权 18 / 后台导入 17 / 云读取 7。
 - 说明：E 盘 `test_1.7.js` 为本地改动版（394 项），仓库已按《版本保留规则》清理 1.7，仅 E 盘保留作回归基准。
+- 方案 B 待发布改动：差评「覆盖 X/Y 款」口径由「主题命中过该 ASIN」改为「该主题占该款差评比例 ≥15% 的 ASIN 数」，主测试 +1 条断言、UI 探针 +7 条断言；数据未改，尚未发布上线。
 
 运行方式：仓库口径从仓库根目录执行 `node data/<测试文件名>.js`；本地全量从 `E:\QY` 执行。仓库按《版本保留规则》保留 1.8 + 1.9 两版看板测试与 5 套通用测试（共 7 套）；`test_admin_1.1.js`、`test_auth_1.1.js` 名字带 1.1 但是当前仍用的通用测试，按保护清单保留。
 
-**密文与运行时探针**（8 个，全 PASS）：`probe/verify_final_blob_1.8.js` 解密与三层结构 `{DATA, ORDER, LABEL}`、`DATA` 与 12-04 正式数据逐字一致（286 款）、无明文残留；`verify_cipher_render.js` 渲染；`verify_cmp_cipher.js` 品类对比；`verify_multi_recommend.js` 多品材料；`verify_ui_1.9_opt.js` 本轮布局重构/样式/「其他」排序运行时 44/0；`verify_ui_1.8.js`（沿用）数据新鲜度与改良矩阵运行时；`verify_build_chain_1.8.js` 生成链（临时目录复跑生成脚本，校验产物完整继承源码功能标记、密文与源码数据同源）；`verify_build_chain_1.9.js` 1.9 生成链（17 项全 PASS，含当前发布页标记一致性校验）。注意：`probe/verify_final_blob.js`（无版本后缀）硬编码比对 12-03 旧数据，跑会误报 FAIL，勿用。
+**密文与运行时探针**（8 个，全 PASS）：`probe/verify_final_blob_1.8.js` 解密与三层结构 `{DATA, ORDER, LABEL}`、`DATA` 与 12-04 正式数据逐字一致（286 款）、无明文残留；`verify_cipher_render.js` 渲染；`verify_cmp_cipher.js` 品类对比；`verify_multi_recommend.js` 多品材料；`verify_ui_1.9_opt.js` 布局重构/样式/「其他」排序/方案 B 覆盖口径运行时 51/0；`verify_ui_1.8.js`（沿用）数据新鲜度与改良矩阵运行时；`verify_build_chain_1.8.js` 生成链（临时目录复跑生成脚本，校验产物完整继承源码功能标记、密文与源码数据同源）；`verify_build_chain_1.9.js` 1.9 生成链（17 项全 PASS，含当前发布页标记一致性校验）。注意：`probe/verify_final_blob.js`（无版本后缀）硬编码比对 12-03 旧数据，跑会误报 FAIL，勿用。
 
 ---
 
@@ -169,4 +170,4 @@
 - 关键词布局只看类目通用词，品牌词的高需供比不代表蓝海。
 - 商品主图缩略图已上线（竞品表悬停查看）；2026-12-03 正式数据 8 类 286/286 款均有真实 Amazon CDN 主图 URL，面部精华液 58 款已随全量刷新补齐。
 
-> 详细的数据口径、字段词典、趋势算法、导入流程见 [`publish/tool-guide-1.8.html`](publish/tool-guide-1.8.html)。
+> 详细的数据口径、字段词典、趋势算法、导入流程见 [`publish/tool-guide-1.9.html`](publish/tool-guide-1.9.html)。

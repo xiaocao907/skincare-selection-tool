@@ -98,5 +98,47 @@ ok('差评卡主题计数含「其他」', painTitles.includes('其他'));
 ok('差评卡「其他」排最末', painTitles.length>0 && painTitles[painTitles.length-1]==='其他');
 ok('排序差异不影响条数', impTitles.length===painTitles.length);
 
+console.log('--- 主题覆盖口径（占比≥15%） ---');
+ok('覆盖口径文案已改为占比阈值', el('pain').innerHTML.includes('占比 ≥15% 的 ASIN 数') && el('pain').innerHTML.includes('占比＝该主题命中数 / 该款差评条数'));
+ok('旧命中数变量已移除', html.includes('themeAsinHits') && html.includes('asinNegTotal') && !html.includes('themeAsins'));
+run("state.cat='serum';state.painAsin='';renderPain();");
+const serumPain=el('pain').innerHTML;
+ok('精华液覆盖分母仍为9款', serumPain.includes('覆盖 9 / 9 款') || /覆盖 \d+ \/ 9 款/.test(serumPain));
+const coverPairs=[...serumPain.matchAll(/class="painth"><span>([^<]+)<\/span><span class="cue">覆盖 (\d+) \/ (\d+) 款/g)].map(m=>[m[1].trim(),+m[2],+m[3]]);
+ok('精华液六主题覆盖数已提取', coverPairs.length===6, JSON.stringify(coverPairs));
+const smell=coverPairs.find(x=>x[0]==='气味难闻');
+const fit=coverPairs.find(x=>x[0]==='贴合/使用不便');
+ok('低频主题覆盖不再满格(气味难闻1/9)', smell && smell[1]===1 && smell[2]===9, JSON.stringify(smell));
+ok('低频主题覆盖不再满格(贴合2/9)', fit && fit[1]===2 && fit[2]===9, JSON.stringify(fit));
+ok('高频主题仍覆盖多数款(刺激8/9)', (()=>{const x=coverPairs.find(y=>y[0]==='刺激/灼伤/过敏');return x&&x[1]===8&&x[2]===9;})(), JSON.stringify(coverPairs));
+run("state.cat='depilatory';render();");
+
+console.log('--- 候选清单操作列与缺失提示 ---');
+ok('覆盖口径补每7条约1条白话', html.includes('15% 约为每 7 条差评有 1 条命中该主题'));
+ok('缺失值提示函数存在', html.includes("function naTip(reason)"));
+ok('竞品表增长率缺失带说明', html.includes("增长率未采到：低基数或数据残缺，留空不推算"));
+ok('竞品表排名缺失带说明', html.includes("二级类目排名未采到，留空不编造"));
+ok('上架天数缺失带说明', html.includes("上架天数未采到，无法判断 ≤90 天"));
+const candSrc=html.match(/function renderCand\(\)\{[\s\S]*?\n\}/);
+ok('候选未入榜品也有生成会议材料按钮', !!candSrc && /'<button class="candBtn" data-recasin="'\+x\.asin\+'" title="'\+\(x\.gateOk\?'/.test(candSrc[0]) && !candSrc[0].includes('不可生成'));
+ok('候选按钮 title 区分入榜/未入榜', html.includes('未入榜：跳转后显示真实门槛原因，不生成材料、不进入推荐结论'));
+ok('候选面板说明写明两类行为', html.includes('入榜品生成材料，未入榜品只显示真实门槛原因'));
+ok('主表CSV仍13列未受影响', html.includes("'月销量（估算·误差未知）','增长率(已归一化)'"));
+
+// 卡片标题栏点击折叠取消：内容常显（运行时 + 源码双重验证）
+ok('仅数据说明标题栏可点击折叠', /const noteHead=document\.getElementById\('fcDataNoteHead'\)/.test(html) && /noteHead\.onclick=\(\)=>/.test(html) && !/\.foldhead'\)\.forEach\(h=>/.test(html));
+ok('数据说明卡默认折叠', html.includes('card fcard folded" id="fcDataNote"'));
+// 运行时：mock 的 classList 不解析 HTML 初始类，先按页面真实状态预设为折叠，再验证点击切换
+run("document.getElementById('fcDataNote').classList.add('folded')");
+run("document.getElementById('fcDataNoteArrow').textContent='▸'");
+run("document.getElementById('fcDataNoteHead').onclick()");
+ok('点击后数据说明展开', !ctx.document.getElementById('fcDataNote').classList.contains('folded'));
+ok('展开后箭头变▾', ctx.document.getElementById('fcDataNoteArrow').textContent === '▾');
+run("document.getElementById('fcDataNoteHead').onclick()");
+ok('再次点击恢复折叠', ctx.document.getElementById('fcDataNote').classList.contains('folded') && ctx.document.getElementById('fcDataNoteArrow').textContent === '▸');
+ok('全部商品视图不自动折叠', !/\(isAll\?' folded'/.test(html));
+ok('展开全部按钮仍保留', html.includes('class="expandBtn"') && run('typeof bindFoldHeads') === 'function');
+ok('标题栏指针样式区分', /\.foldhead\{cursor:default/.test(html) && /\.foldhead\.foldToggle\{cursor:pointer/.test(html) && !/\.foldhead:hover\{color/.test(html));
+
 console.log('\n运行时验证: ' + pass + ' pass / ' + fail + ' fail');
 process.exit(fail ? 1 : 0);

@@ -27,15 +27,17 @@
 - `recommend-1.9.html`、`publish/recommend-1.9.html`
 - `data/generate_secure_app_1.9.py`、`data/test_1.9.js`、`data/_blob_1.9.b64`（内容同 1.8）
 - `tool-guide-1.9.html`、`publish/tool-guide-1.9.html`
-- 探针：`probe/verify_ui_1.9_opt.js`（本轮新增 44 条运行时断言）、`probe/verify_final_blob_1.8.js`（密文三层，用 12-04 正式数据）、`probe/verify_ui_1.8.js`（沿用）
+- 探针：`probe/verify_ui_1.9_opt.js`（本轮新增 51 条运行时断言，含方案 B 覆盖口径 7 条）、`probe/verify_final_blob_1.8.js`（密文三层，用 12-04 正式数据）、`probe/verify_ui_1.8.js`（沿用）
 - 共用后台 `publish/admin.html` 与 `data/import_core.js`、`data/admin_import_js.txt`
 - 版本保留规则见 `版本保留规则.md`，清理脚本 `data/cleanup_versions.py`
 
 ## 四、测试
 
-1.9 交付时 E 盘 18 套 **4169 项全过**（2026-12-07 实测；`test_1.9.js` 402 项，含本轮数据新鲜度、40 条改良矩阵、默认可见共 5 条新断言；1.8 为 402 项、1.7 为 394 项、1.6 为 379 项、1.5 为 322 项、1.4.3 为 313 项、1.4.2 为 311 项、1.4.1 为 307 项、1.4 为 307 项、1.3 为 307 项、1.2 为 248 项、1.1 为 184 项、1.0 为 154 项；后台 63 / 导入内核 30 / 鉴权 18 / 后台导入 17 / 云读取 7）。仓库工作区 7 套 943 项全过（版本清理后）。运行：`node data/test_1.9.js` 等，须从项目根目录跑。
+1.9 当前工作副本 E 盘 18 套 **4170 项全过**（2026-12-08 复测；`test_1.9.js` 403 项，含本轮数据新鲜度、40 条改良矩阵、默认可见共 6 条新断言；1.8 为 402 项、1.7 为 394 项、1.6 为 379 项、1.5 为 322 项、1.4.3 为 313 项、1.4.2 为 311 项、1.4.1 为 307 项、1.4 为 307 项、1.3 为 307 项、1.2 为 248 项、1.1 为 184 项、1.0 为 154 项；后台 67 / 导入内核 30 / 鉴权 18 / 后台导入 17 / 云读取 7）。仓库工作区 7 套 944 项全过（版本清理后）。运行：`node data/test_1.9.js` 等，须从项目根目录跑。
 
-密文校验：`probe/verify_final_blob_1.8.js` 解密成功、三层结构 `{DATA, ORDER, LABEL}` 完整、`DATA` 与 12-04 正式数据逐字一致（286 款）、无明文残留；`probe/verify_cipher_render.js` 渲染 PASS（9 tab / 42 行 / 品牌关键词差评均有内容）；`probe/verify_cmp_cipher.js` 品类对比 PASS；`probe/verify_multi_recommend.js` 多品材料 PASS；`probe/verify_ui_1.9_opt.js` 布局重构与样式运行时 44/0 PASS（含「其他」排最末、标签配色、痛点红字）；`probe/verify_ui_1.8.js`（沿用）数据新鲜度与改良矩阵运行时 PASS。
+> 方案 B 待发布改动（2026-12-08）：差评「覆盖 X/Y 款」口径由「主题命中过该 ASIN」改为「该主题占该款差评比例 ≥15% 的 ASIN 数」，主测试 +1 条断言、UI 探针 +7 条断言；数据未改，线上尚未发布。
+
+密文校验：`probe/verify_final_blob_1.8.js` 解密成功、三层结构 `{DATA, ORDER, LABEL}` 完整、`DATA` 与 12-04 正式数据逐字一致（286 款）、无明文残留；`probe/verify_cipher_render.js` 渲染 PASS（9 tab / 42 行 / 品牌关键词差评均有内容）；`probe/verify_cmp_cipher.js` 品类对比 PASS；`probe/verify_multi_recommend.js` 多品材料 PASS；`probe/verify_ui_1.9_opt.js` 布局重构与样式运行时 51/0 PASS（含「其他」排最末、标签配色、痛点红字、方案 B 覆盖口径）；`probe/verify_ui_1.8.js`（沿用）数据新鲜度与改良矩阵运行时 PASS。
 > 注意：`probe/verify_final_blob.js`（无版本后缀）硬编码比对 12-03 旧数据，跑会误报 `DATA 不一致` FAIL；密文三层校验请用带后缀的 `verify_final_blob_1.8.js`。
 
 ## 五、发布状态

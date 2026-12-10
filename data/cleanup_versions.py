@@ -12,6 +12,10 @@
 import os, re, sys, subprocess
 
 KEEP = 2
+# 版本别名：1.9.5 的产物文件名沿用 2.0（源页/发布页/密文/生成器/测试）
+# 用户 2026-12-10 拍板对外版本为 1.9.5，2.0 只是内部文件名，二者是同一版本，
+# 清理时必须合并为一组，否则会把「上一版 1.9」误判成可删版本。
+VERSION_ALIAS = {'2.0': '1.9.5'}
 # 依赖扫描的文本类型（功能性引用：页面/脚本/生成器；.md 的历史链接不算运行依赖）
 TEXT_EXT = ('.html', '.js', '.py', '.json', '.css', '.txt')
 
@@ -67,7 +71,8 @@ def scan(root):
             for p in VERSION_PATTERNS:
                 m = re.match(p, rel)
                 if m:
-                    groups.setdefault(m.group(1), []).append(rel); hit = True; break
+                    ver = VERSION_ALIAS.get(m.group(1), m.group(1))
+                    groups.setdefault(ver, []).append(rel); hit = True; break
             if hit: continue
             if any(re.match(p, rel) for p in LEGACY_PATTERNS):
                 legacy.append(rel)
@@ -188,6 +193,7 @@ def main():
         sys.exit(1)
 
     print('== 版本保留规则检查 ==')
+    print('版本别名: 2.0 -> 1.9.5（同一版本，仅产物文件名沿用 2.0）')
     print('检测到的版本:', ', '.join(versions))
     print('保留版本:', ', '.join(sorted(keep, key=ver_key)) + f'（共 {len(keep)} 个）')
     print('删除版本:', ', '.join(sorted(drop_versions, key=ver_key)) if drop_versions else '（无）')

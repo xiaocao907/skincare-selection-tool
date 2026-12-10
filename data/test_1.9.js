@@ -672,13 +672,13 @@ try{
   // 8. 1.5 推荐页数据包与看板真实入榜一致（防数据倒退）
   try {
     const rp = JSON.parse(fs.readFileSync(path.join(ROOT,'data/recommend_payload.json'),'utf8'));
-    ok('推荐页数据包基于 286 款正式数据', rp.allIndex.length === 286 && rp.packDate === '2026-12-04');
+    ok('推荐页数据包基于 286 款正式数据', rp.allIndex.length === 286 && rp.packDate === '2026-12-10');
     const bSet = vm.runInContext('blueItems().map(x=>x.cat+"/"+x.asin).sort().join(",")', ctx);
     const hSet = vm.runInContext('hotItems().map(x=>x.cat+"/"+x.asin).sort().join(",")', ctx);
     ok('推荐页蓝海与看板逐条一致', bSet === rp.blue.map(x=>x.cat+'/'+x.asin).sort().join(','));
     ok('推荐页热卖与看板逐条一致', hSet === rp.hot.map(x=>x.cat+'/'+x.asin).sort().join(','));
     const recHtml = fs.readFileSync(path.join(ROOT,'recommend-1.9.html'),'utf8');
-    ok('推荐页内嵌 286 款数据包（自包含）', recHtml.includes('window.RECOMMEND_PAYLOAD =') && recHtml.includes('"packDate":"2026-12-04"'));
+    ok('推荐页内嵌 286 款数据包（自包含）', recHtml.includes('window.RECOMMEND_PAYLOAD =') && recHtml.includes('"packDate":"2026-12-10"'));
     ok('推荐页无外部脚本依赖（分享码门禁下必须自包含）', !/<script[^>]+src=/.test(recHtml));
   } catch(e) { ok('推荐页数据包一致性检查可运行', false, e.message); }
 
@@ -798,12 +798,28 @@ try{
   // ---- 1.7 新增：增长率统一口径 + 榜单数字 ----
   ok('1.7 增长率口径说明已更新', /全库统一由 MCP <code>parentSales<\/code>/.test(html) && !/按 Excel 显示值直读/.test(html));
   ok('1.7 热卖文案33款', /全库 33 款入榜/.test(html) && !/全库 42 款入榜/.test(html));
-  ok('1.9 内嵌DATA为12-04口径', (()=>{const m=html.match(/const DATA = (\{[\s\S]*?\});\nconst ORDER/);if(!m)return false;const em=JSON.parse(m[1]);const src=JSON.parse(fs.readFileSync(path.join(ROOT,'data/all_formal_20261204.json'),'utf8'));return JSON.stringify(em)===JSON.stringify(src.DATA);})());
+  ok('1.9 内嵌DATA为12-04口径', (()=>{const m=html.match(/const DATA = (\{[\s\S]*?\});\r?\nconst ORDER/);if(!m)return false;const em=JSON.parse(m[1]);const src=JSON.parse(fs.readFileSync(path.join(ROOT,'data/all_formal_20261204.json'),'utf8'));return JSON.stringify(em)===JSON.stringify(src.DATA);})());
   const d17=JSON.parse(fs.readFileSync(path.join(ROOT,'data/all_formal_20261204.json'),'utf8'));
   const growN=d17.ORDER.reduce((s,k)=>s+d17.DATA[k].items.filter(x=>x.grow!==null&&x.grow!==undefined&&isFinite(x.grow)).length,0);
   ok('1.7 有增长率247款', growN===247, growN);
   // 品类对比在新口径下仍可用
   ok('1.7 品类对比差评Top1口径不变', serum && Math.abs(serum.top1-314/1033)<0.0005);
+
+  // ---- 种草生成器源码资产（1.9.5 发布内容；1.9 看板已回退为纯 1.9，不再校验看板种草入口）----
+  const promoGen=fs.readFileSync(path.join(ROOT,'data/promo_gen.js'),'utf8');
+  ok('1.9 种草生成器三种模式', /mode==='1'/.test(promoGen)&&/mode==='3'/.test(promoGen)&&/mode==='9'/.test(promoGen));
+  ok('1.9 种草尺寸1080x1440/1080x1080', /W = \(mode==='9'\)\?1080:1080/.test(promoGen)&&/H = \(mode==='9'\)\?1080:1440/.test(promoGen));
+  ok('1.9 种草品牌词过滤', /stripBrand/.test(promoGen)&&/快拆/.test(promoGen)==false);
+  ok('1.9 种草logo遮盖写LOGO', /fillText\('LOGO'/.test(promoGen));
+  ok('1.9 种草免责角标', /销量\/搜索量为估算/.test(promoGen));
+  ok('1.9 logo坐标表12款', (()=>{try{const m=JSON.parse(fs.readFileSync(path.join(ROOT,'data/promo_logo_map.json'),'utf8'));return Object.keys(m.items).length===12;}catch(e){return false;}})());
+  // ---- 1.9 新增：种草图文白名单（仅 A 档 7 款效果达标）----
+  const A7=['B0H2FR3KH1','B0BG1T2DTZ','B0HJ6MPTF4','B08KT2Z93D','B07XXPHQZK','B0C1TZ73G3','B08CMS8P67'];
+  const recHtml=fs.readFileSync(path.join(ROOT,'recommend-1.9.html'),'utf8');
+  const wl=(recHtml.match(/var PROMO_OK=\{([^}]*)\}/)||[])[1]||'';
+  ok('1.9 推荐页白名单7款', A7.every(a=>wl.includes("'"+a+"'")), wl.slice(0,60));
+  ok('1.9 白名单未含B/C档5款', !['B081KL2QYJ','B0HP78BYR6','B0HL78PQRW','B0DG1DQ2S7','B003JFJF4A'].some(a=>wl.includes("'"+a+"'")));
+  ok('1.9 openPromo有白名单拦截', /PROMO_OK\[promoItem\.asin\]/.test(recHtml));
 
   console.log('\nTOTAL', pass, 'pass /', fail, 'fail');
   process.exit(fail ? 1 : 0);

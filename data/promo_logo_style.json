@@ -1,0 +1,166 @@
+{
+  "B0H2FR3KH1": {
+    "brand": "Olay",
+    "colors": [
+      [
+        43,
+        25,
+        27
+      ]
+    ],
+    "font": "sans",
+    "weight": "normal"
+  },
+  "B0HP78BYR6": {
+    "brand": "hoyesch",
+    "colors": [
+      [
+        194,
+        90,
+        126
+      ]
+    ],
+    "font": "serif",
+    "weight": "normal"
+  },
+  "B0HL78PQRW": {
+    "brand": "hoyesch",
+    "colors": [
+      [
+        201,
+        91,
+        129
+      ]
+    ],
+    "font": "serif",
+    "weight": "normal"
+  },
+  "B0HJ6MPTF4": {
+    "brand": "bluugru",
+    "colors": [
+      [
+        254,
+        252,
+        250
+      ]
+    ],
+    "font": "sans",
+    "weight": "bold"
+  },
+  "B08KT2Z93D": {
+    "brand": "eos",
+    "colors": [
+      [
+        255,
+        255,
+        255
+      ]
+    ],
+    "font": "sans",
+    "weight": "normal"
+  },
+  "B081KL2QYJ": {
+    "brand": "PanOxyl",
+    "colors": [
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        255,
+        255,
+        255
+      ]
+    ],
+    "font": "sans",
+    "weight": "bold"
+  },
+  "B0DG1DQ2S7": {
+    "brand": "ANUA",
+    "colors": [
+      [
+        40,
+        90,
+        60
+      ],
+      [
+        40,
+        90,
+        60
+      ]
+    ],
+    "font": "sans",
+    "weight": "normal"
+  },
+  "B07XXPHQZK": {
+    "brand": "LANEIGE",
+    "colors": [
+      [
+        255,
+        228,
+        228
+      ]
+    ],
+    "font": "sans",
+    "weight": "normal"
+  },
+  "B08CMS8P67": {
+    "brand": "ANUA",
+    "colors": [
+      [
+        80,
+        80,
+        80
+      ]
+    ],
+    "font": "sans",
+    "weight": "normal"
+  },
+  "B0BG1T2DTZ": {
+    "brand": "Veet",
+    "colors": [
+      [
+        28,
+        52,
+        85
+      ]
+    ],
+    "font": "script",
+    "weight": "normal"
+  },
+  "B003JFJF4A": {
+    "brand": "Nad's",
+    "colors": [
+      [
+        12,
+        102,
+        68
+      ],
+      [
+        213,
+        66,
+        84
+      ],
+      [
+        26,
+        171,
+        162
+      ]
+    ],
+    "font": "sans",
+    "weight": "bold"
+  },
+  "B0C1TZ73G3": {
+    "brand": "Peach Slices",
+    "colors": [
+      [
+        107,
+        44,
+        49
+      ]
+    ],
+    "font": "sans",
+    "weight": "bold"
+  }
+}

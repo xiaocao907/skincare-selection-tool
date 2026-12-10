@@ -750,8 +750,9 @@ try{
   const recHtmlB = fs.readFileSync(path.join(ROOT,'recommend-1.9.html'),'utf8');
   ok('B方案 推荐页有多品 deck 构造', /function buildMultiDeck/.test(recHtmlB) && /function generateMulti/.test(recHtmlB) && /function multiComparePage/.test(recHtmlB));
   ok('B方案 推荐页识别 asins 参数', /URLSearchParams\(location\.search\)\.get\('asins'\)/.test(recHtmlB));
-  ok('B方案 推荐页多品只纳入榜', /res=lookup\(a\);\s*if\(res\.ok\)\{items\.push\(res\);\}/.test(recHtmlB));
-  ok('B方案 推荐页多品跳过未入榜并列原因', /skipped\.push\(\{asin:a,res:res\}\)/.test(recHtmlB) && /未入榜，已跳过不混入材料/.test(recHtmlB));
+  // 2026-12-10 口径变更：全部商品均可生成，多品不再只纳入榜品；skipped 仅指数据集外 ASIN。
+  ok('B方案 推荐页多品纳入全部商品', /res=lookup\(a\);\s*if\(res\.ok\)\{items\.push\(res\.item\);/.test(recHtmlB));
+  ok('B方案 推荐页多品仅跳过数据集外 ASIN', /skipped\.push\(\{asin:a,res:res\}\)/.test(recHtmlB) && /款不在数据集，已跳过/.test(recHtmlB));
   ok('B方案 多品封面/对比总表/结论三页齐备', /multiCoverPage\(deck\),methodPage\(\),multiComparePage\(deck\)/.test(recHtmlB) && /multiConclusionPage\(deck\)/.test(recHtmlB));
   ok('B方案 下载支持多品命名', /多品对比推荐-'\+deck\.items\.length\+'款/.test(recHtmlB));
 

@@ -1,18 +1,20 @@
-// 构建「会议推荐页」精简数据包：只含入榜商品 + 类目分位 + 差评主题 + 少量关键词。
-// 筛选逻辑与 overseas-selection-1.4.3.html 的 blueItems()/hotItems() 保持一致，不另设口径。
+// 构建「会议推荐页」数据包：入榜商品 + 类目分位 + 差评主题 + 关键词 + 全库商品索引。
+// 筛选逻辑与 overseas-selection-2.0.html 的 blueItems()/hotItems() 保持一致，不另设口径。
+// 注意：重建会重置 pain 到主数据全量口径；当前发布版 pain 含后续补采结果，
+//       如需保留请先备份 recommend_payload.json，或用 data/patch_recommend_allindex.js 做增量补丁。
 // 用法：node data/build_recommend_payload.js  →  data/recommend_payload.json
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRC = path.join(ROOT, 'data', 'all_formal_20261204.json');
+const SRC = path.join(ROOT, 'data', 'all_formal_20261210.json');
 const OUT = path.join(ROOT, 'data', 'recommend_payload.json');
 
 const d = JSON.parse(fs.readFileSync(SRC, 'utf8'));
 const DATA = d.DATA;
 const ORDER = d.ORDER;
 const LABEL = d.LABEL;
-const PACK_DATE = '2026-12-04';
+const PACK_DATE = '2026-12-10';
 const BLUE_GATE = { maxDays: 90, minGrow: 0.2 };
 
 function pctile(arr, p) {
@@ -176,13 +178,20 @@ const payload = {
   blue: blue.map(r => Object.assign({}, r, { board: 'blue', pain: painFor(r.cat, r.asin), words: wordsFor(r.cat) })),
   hot: hotAll.out.map(r => Object.assign({}, r, { board: 'hot', pain: painFor(r.cat, r.asin), words: wordsFor(r.cat) })),
   hotTotalQualified: hotAll.total,
-  // 全库字段索引：仅用于判断输入 ASIN 是否入榜、给出未入榜原因；不用于生成会议材料
+  // 全库字段索引：既用于入榜判断，也供「全部商品生成会议材料」时构造页面。
+  // 补齐主数据已有字段（价格/评分/链接/图片/来源/日期）；pain / words 不补，
+  // 非每款都有采集，材料里显示「未采集/需人工补充」，不编造。
   allIndex: ORDER.reduce(function(arr, k) {
     ((DATA[k] && DATA[k].items) || []).forEach(function(x) {
       arr.push({
-        asin: x.asin, cat: k, title: x.title, brand: x.brand,
+        asin: x.asin, cat: k, catLabel: LABEL[k], title: x.title, brand: x.brand,
+        url: x.url || '', img: x.img || '',
+        price: (x.price === undefined || x.price === null) ? null : x.price,
+        stars: (x.stars === undefined || x.stars === null) ? null : x.stars,
         sales: x.sales, reviews: parseReviews(x.reviews), days: x.days,
-        grow: x.grow, trend: (x.trend && x.trend.tag) || '', bsrSmall: x.bsrSmall
+        grow: x.grow, trend: (x.trend && x.trend.tag) || '', bsrSmall: x.bsrSmall,
+        rev: (x.rev === undefined || x.rev === null) ? null : x.rev,
+        source: x.source || '', asOf: x.asOf || ''
       });
     });
     return arr;

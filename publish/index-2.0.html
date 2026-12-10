@@ -1952,11 +1952,11 @@ function candAdd(asin){
   const tog=document.getElementById('candToggle');if(tog)tog.textContent='收起 ▴';
 }
 function candRemove(asin){delete CAND[asin];candSave();renderCand();renderCandButtons();}
-// B 方案：把入榜候选 ASIN 批量送到推荐页生成多品对比材料；非入榜品不混入
+// B 方案（无入口，保留）：把候选 ASIN 批量送到推荐页生成多品对比材料；全部商品均可生成
 function candCompare(){
-  const ok=candList().filter(x=>x.gateOk);
-  if(!ok.length){alert('候选清单里还没有入榜品。收藏不等于入榜，非入榜品不能生成会议材料。');return;}
-  const asins=ok.map(x=>x.asin);
+  const list=candList();
+  if(!list.length){alert('候选清单还是空的，请先加入候选商品。');return;}
+  const asins=list.map(x=>x.asin);
   window.location.href='recommend-1.9.html?asins='+encodeURIComponent(asins.join(','));
 }
 function findItemByAsin(asin){
@@ -1969,7 +1969,7 @@ function renderCand(){
   const cnt=document.getElementById('candCount');if(cnt)cnt.textContent=list.length+' 款';
   const empty=document.getElementById('candEmpty'),tools=document.getElementById('candTools'),wrap=document.getElementById('candTableWrap'),note=document.getElementById('candNote');
   if(!wrap||!empty||!tools||!note)return;
-  if(!list.length){empty.style.display='';tools.style.display='none';wrap.innerHTML='';note.innerHTML='候选品仅作对比与留痕；<b>收藏不等于入榜</b>，未入榜品不得进入推荐结论页。';return;}
+  if(!list.length){empty.style.display='';tools.style.display='none';wrap.innerHTML='';note.innerHTML='候选品仅作对比与留痕；<b>收藏不等于入榜</b>，入榜与否只影响材料口吻：入榜品为推荐口径，未入榜品为中性数据简报、不构成推荐。';return;}
   empty.style.display='none';tools.style.display='';
   const inCount=list.filter(x=>x.gateOk).length,outCount=list.length-inCount;
   let h='<table class="candTable"><thead><tr><th>商品 / ASIN</th><th>类目</th><th>门槛状态</th><th class="num">月销</th><th class="num">销量增长</th><th class="num">评论</th><th class="num">排名</th><th>趋势</th><th>操作</th></tr></thead><tbody>';
@@ -1984,13 +1984,13 @@ function renderCand(){
       '<td class="num">'+(x.bsrSmall?fmt(x.bsrSmall):naTip('二级类目排名未采到，留空不编造'))+'</td>'+
       '<td>'+hEsc(x.trend||'—')+'</td>'+
       '<td>'+(x.url?'<a class="blueLink" href="'+x.url+'" target="_blank" rel="noopener">核对商品</a> ':'')+
-        '<button class="candBtn" data-recasin="'+x.asin+'" title="'+(x.gateOk?'生成该品会议材料':'未入榜：跳转后显示真实门槛原因，不生成材料、不进入推荐结论')+'">生成会议材料</button> '+
+        '<button class="candBtn" data-recasin="'+x.asin+'" title="'+(x.gateOk?'生成该品会议材料（推荐口径）':'生成该品数据简报（未入榜，不构成推荐）')+'">生成会议材料</button> '+
         '<button class="candBtn promoCand" data-promasin="'+x.asin+'" style="border-color:rgba(230,184,92,.6);color:#8a6500;background:rgba(230,184,92,.08)">生成种草图文</button> '+
         '<button class="candBtn danger" data-candrm="'+x.asin+'">移除</button></td></tr>';
   });
   h+='</tbody></table>';
   wrap.innerHTML=h;
-  note.innerHTML='共 '+list.length+' 款：入榜 '+inCount+' 款、非入榜 '+outCount+' 款。全部商品点「生成会议材料」均跳转推荐页：<b>入榜品生成材料，未入榜品只显示真实门槛原因、不生成材料、不进入推荐结论页</b>；点「核对商品」回到 Amazon 自行判断，不构成推荐。月销/增长为 A- 算法估算，只作相对排序。';
+  note.innerHTML='共 '+list.length+' 款：入榜 '+inCount+' 款、非入榜 '+outCount+' 款。全部商品均可点「生成会议材料」：<b>入榜品为推荐口径，未入榜品为中性单品数据简报、标注不构成推荐</b>；点「核对商品」回到 Amazon 自行判断。月销/增长为 A- 算法估算，只作相对排序。';
   wrap.querySelectorAll('[data-candrm]').forEach(b=>b.onclick=()=>candRemove(b.dataset.candrm));
   wrap.querySelectorAll('[data-recasin]').forEach(b=>b.onclick=()=>{window.location.href='recommend-1.9.html?asin='+encodeURIComponent(b.dataset.recasin);});
   wrap.querySelectorAll('[data-promasin]').forEach(p=>p.onclick=()=>{if(!promoOk(p.dataset.promasin)){alert('该品品牌Logo替换效果未达发布标准，暂不支持生成种草图文。');return;}window.location.href='recommend-1.9.html?asin='+encodeURIComponent(p.dataset.promasin)+'&promo=1';});
@@ -2001,7 +2001,7 @@ function renderCandButtons(){
     const has=!!CAND[a];const g=candGate(a);
     b.className='candBtn'+(has?' added':(g.ok?'':' warn'));
     b.textContent=has?'✓ 已候选':(g.ok?'加入候选':'加入对比（未入榜）');
-    b.title=has?'点击移除':(g.ok?'入榜品可加入候选并生成会议材料':'未入榜品只可加入对比，不进入推荐结论');
+    b.title=has?'点击移除':(g.ok?'入榜品可加入候选并生成会议材料':'未入榜品可加入对比，可生成中性数据简报（不构成推荐）');
     b.onclick=()=>has?candRemove(a):candAdd(a);
   });
   mark('[data-candasin]');

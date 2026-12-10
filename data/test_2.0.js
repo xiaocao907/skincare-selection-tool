@@ -149,11 +149,31 @@ let rNew=0,rOld1030=0,rOld1204=0;
     if(k==='asOf'&&v==='2026-11-30')rOld1030++;
     if(k==='asOf'&&v==='2026-12-04')rOld1204++;
     w(v);}})(recPayload);
-ok('推荐页商品 asOf 12-10 共12处', rNew===12, rNew);
+// 放开全部商品生成后，allIndex 286 款补齐了 asOf：12 + 286 = 298
+ok('推荐页商品 asOf 12-10 覆盖全库', rNew>=recPayload.allIndex.length+recPayload.blue.length+recPayload.hot.length, rNew);
 ok('推荐页 11-30 历史采集日保留72处', rOld1030===72, rOld1030);
 ok('推荐页 asOf 无残留 12-04', rOld1204===0, rOld1204);
 ok('推荐页 canvas 水印日期 12-10', recHtml.includes('数据整理 2026-12-10') && !recHtml.includes('数据整理 2026-12-04'));
 ok('发布页推荐页同名一致', recHtml === rd('publish/recommend-1.9.html'));
+
+// ---- 8. 全部商品可生成会议材料（2026-12-10 新增）----
+ok('allIndex 保留 286 款', recPayload.allIndex.length===286, recPayload.allIndex.length);
+const idx0=recPayload.allIndex[0];
+ok('allIndex 补齐价格/评分/链接/图片/来源/日期',
+   idx0.price!==undefined && idx0.stars!==undefined && !!idx0.url && !!idx0.img && !!idx0.source && !!idx0.asOf);
+ok('allIndex 不含 pain/words（不编造未采集数据）',
+   recPayload.allIndex.every(x=>x.pain===undefined && x.words===undefined));
+ok('入榜品数据零改动（blue=4/hot=8）', recPayload.blue.length===4 && recPayload.hot.length===8);
+ok('lookup 放开：非入榜品返回 ok/all',
+   recHtml.includes("return {ok:true,item:item,board:'all',reasons:reasons};"));
+ok('非入榜品标注不构成推荐', recHtml.includes('未通过蓝海/热卖门槛') && recHtml.includes('不构成推荐'));
+ok('入榜品保留推荐口径', recHtml.includes("isRanked(deck.board)?'唯一候选':'未入榜 · 不构成推荐'"));
+ok('showReject 仅处理数据集外 ASIN', recHtml.includes('该 ASIN 不在当前数据集中'));
+ok('多品对比不再跳过未入榜品', !recHtml.includes('只纳入榜品，未入榜的跳过'));
+ok('看板候选清单：全部商品均可生成（源页）', src20.includes('全部商品均可点「生成会议材料」'));
+ok('看板候选清单：全部商品均可生成（发布页）', pubMain.includes('全部商品均可点「生成会议材料」'));
+ok('源页/发布页推荐页同名一致（改后）', recHtml === rd('publish/recommend-1.9.html'));
+ok('发布页别名与索引一致（改后）', pub20 === pubMain);
 
 console.log('TOTAL ' + pass + ' pass / ' + fail + ' fail');
 process.exit(fail ? 1 : 0);

@@ -718,7 +718,15 @@ async function afterAuth(r,isSignup,invite,phone){
     }
   }
   if(typeof acctFetchPhone==='function')acctFetchPhone();
+  syncAccountUI();
   return true;
+}
+
+// 登录态 UI 统一同步：表单登录与刷新恢复走同一条路径，避免只在一处显示账号入口
+function syncAccountUI(){
+  const al=document.getElementById('authLogout');if(al)al.style.display='';
+  if(typeof initAccountMenu==='function')initAccountMenu();
+  authMsg('');
 }
 
 async function submitAuth(){
@@ -851,6 +859,8 @@ function acctToggleMenu(force){
 
 function initAccountMenu(){
   const wrap=document.getElementById('acctWrap');if(!wrap)return;
+  if(window.__acctMenuBound)return; // 避免重复绑定 document 点击与菜单事件
+  window.__acctMenuBound=true;
   const btn=document.getElementById('acctBtn');
   if(btn)btn.onclick=(e)=>{e.stopPropagation();acctToggleMenu();};
   document.addEventListener('click',(e)=>{const m=document.getElementById('acctMenu'),w=document.getElementById('acctWrap');if(m&&w&&!w.contains(e.target))m.classList.remove('open');});
@@ -912,7 +922,7 @@ async function bootstrap(){
     await initCloud();bindAuth();
     const ok=await restoreSession();
     if(!ok){showGate(true);authMsg('');applyInviteFromUrl();}
-    else{document.getElementById('authLogout').style.display='';initAccountMenu();}
+    else{syncAccountUI();}
   }catch(err){
     showGate(true);authMsg('初始化失败：'+(err.message||'网络错误'));
   }
@@ -1750,7 +1760,7 @@ function renderTable(){
     else if(state.trend)hint2='可尝试：把趋势切回「全部趋势」，或切换到其他类目';
     document.getElementById('tbody').innerHTML='<tr><td colspan="'+nc+'"><div class="emptyInfo"><b>没有符合条件的商品</b><div>当前筛选：'+parts.join(' · ')+'</div><div class="dim">'+hint2+'。此结果按硬门槛如实显示，未放宽标准凑数。</div></div></td></tr>';return;
   }
-  if(!isAll){document.getElementById('tbody').innerHTML=rows.map(x=>rowHtml(x,false)).join('');return;}
+  if(!isAll){document.getElementById('tbody').innerHTML=rows.map(x=>rowHtml(x,false)).join('');renderCandButtons();return;}
   let h='';
   ORDER.forEach(k=>{
     const g=rows.filter(x=>x._cat===k);
@@ -1763,6 +1773,7 @@ function renderTable(){
   document.querySelectorAll('.grouprow').forEach(g=>g.onclick=()=>{
     const k=g.dataset.toggle; state.collapsed[k]=!state.collapsed[k]; renderTable();
   });
+  renderCandButtons();
 }
 // ==== 价格带结构：只读取现有字段，纯 CSS，不引外部库 ====
 const PRICE_BANDS=[[0,10,'<$10'],[10,20,'$10–20'],[20,30,'$20–30'],[30,50,'$30–50'],[50,Infinity,'>=$50']];

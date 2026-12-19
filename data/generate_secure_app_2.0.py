@@ -312,7 +312,15 @@ async function afterAuth(r,isSignup,invite,phone){
     }
   }
   if(typeof acctFetchPhone==='function')acctFetchPhone();
+  syncAccountUI();
   return true;
+}
+
+// 登录态 UI 统一同步：表单登录与刷新恢复走同一条路径，避免只在一处显示账号入口
+function syncAccountUI(){
+  const al=document.getElementById('authLogout');if(al)al.style.display='';
+  if(typeof initAccountMenu==='function')initAccountMenu();
+  authMsg('');
 }
 
 async function submitAuth(){
@@ -445,6 +453,8 @@ function acctToggleMenu(force){
 
 function initAccountMenu(){
   const wrap=document.getElementById('acctWrap');if(!wrap)return;
+  if(window.__acctMenuBound)return; // 避免重复绑定 document 点击与菜单事件
+  window.__acctMenuBound=true;
   const btn=document.getElementById('acctBtn');
   if(btn)btn.onclick=(e)=>{e.stopPropagation();acctToggleMenu();};
   document.addEventListener('click',(e)=>{const m=document.getElementById('acctMenu'),w=document.getElementById('acctWrap');if(m&&w&&!w.contains(e.target))m.classList.remove('open');});
@@ -506,7 +516,7 @@ async function bootstrap(){
     await initCloud();bindAuth();
     const ok=await restoreSession();
     if(!ok){showGate(true);authMsg('');applyInviteFromUrl();}
-    else{document.getElementById('authLogout').style.display='';initAccountMenu();}
+    else{syncAccountUI();}
   }catch(err){
     showGate(true);authMsg('初始化失败：'+(err.message||'网络错误'));
   }

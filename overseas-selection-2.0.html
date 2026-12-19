@@ -1279,7 +1279,7 @@ function renderTable(){
     else if(state.trend)hint2='可尝试：把趋势切回「全部趋势」，或切换到其他类目';
     document.getElementById('tbody').innerHTML='<tr><td colspan="'+nc+'"><div class="emptyInfo"><b>没有符合条件的商品</b><div>当前筛选：'+parts.join(' · ')+'</div><div class="dim">'+hint2+'。此结果按硬门槛如实显示，未放宽标准凑数。</div></div></td></tr>';return;
   }
-  if(!isAll){document.getElementById('tbody').innerHTML=rows.map(x=>rowHtml(x,false)).join('');return;}
+  if(!isAll){document.getElementById('tbody').innerHTML=rows.map(x=>rowHtml(x,false)).join('');renderCandButtons();return;}
   let h='';
   ORDER.forEach(k=>{
     const g=rows.filter(x=>x._cat===k);
@@ -1292,6 +1292,7 @@ function renderTable(){
   document.querySelectorAll('.grouprow').forEach(g=>g.onclick=()=>{
     const k=g.dataset.toggle; state.collapsed[k]=!state.collapsed[k]; renderTable();
   });
+  renderCandButtons();
 }
 // ==== 价格带结构：只读取现有字段，纯 CSS，不引外部库 ====
 const PRICE_BANDS=[[0,10,'<$10'],[10,20,'$10–20'],[20,30,'$20–30'],[30,50,'$30–50'],[50,Infinity,'>=$50']];

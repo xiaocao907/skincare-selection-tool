@@ -36,6 +36,9 @@ login_css = """
 #authGate.hidden{display:none}
 #authChecking{position:fixed;inset:0;z-index:10000;background:#f4f6f9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#57606e;font-size:13px}
 #authChecking.hidden{display:none}
+/* ==== 窄屏提示：看板按桌面版排版，窄屏仅提示建议电脑端，不改布局 ==== */
+#narrowTip{display:none;position:sticky;top:0;z-index:9998;background:#fff7e6;border-bottom:1px solid #ffd591;color:#8a6100;padding:9px 14px;font-size:13px;line-height:1.5;text-align:center}
+@media (max-width:820px){#narrowTip{display:block}}
 .spin{width:26px;height:26px;border:3px solid #dfe4ec;border-top-color:#1f5fd6;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .authbox{width:min(420px,92vw);background:#ffffff;border:1px solid #dfe4ec;border-radius:14px;padding:26px 24px;box-shadow:0 20px 60px rgba(15,23,42,.14)}
@@ -94,7 +97,8 @@ src2 = src2.replace('</style>', login_css + '\n</style>', 1)
 
 # ---------- 3. 注入登录 UI DOM（body 开始处）----------
 auth_html = """
-<div id="authChecking"><div class="spin"></div><div>正在验证登录状态…</div></div>
+<div id="narrowTip">当前屏幕较窄，看板按桌面版排版后整体缩小。为便于查看选品数据，建议使用电脑端打开。</div>
+<div id="authChecking"><div class="spin"></div><div id="authCheckingText">正在验证登录状态…</div></div>
 <div id="authGate" class="hidden">
   <div class="authbox">
     <h1>跨境护肤品开品系统</h1>
@@ -174,8 +178,25 @@ auth_js = r"""
 const CDN_URL='https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js';
 let cloud=null, session=null, authMode='login', loginMethod='password', pendingOtp=null, pendingSignup=null;
 
+// ==== 首屏加载提示：验证耗时过长时给出可感知反馈与重试入口（不改单文件架构）====
+let _authSlowTimers=[];
+function startAuthSlowHint(){
+  if(typeof setTimeout!=='function'||typeof clearTimeout!=='function')return; // 测试沙箱无定时器，跳过
+  _authSlowTimers.forEach(clearTimeout);_authSlowTimers=[];
+  const txt=document.getElementById('authCheckingText');
+  _authSlowTimers.push(setTimeout(()=>{if(txt)txt.textContent='仍在验证登录状态，网络较慢请稍候…';},5000));
+  _authSlowTimers.push(setTimeout(()=>{
+    if(txt)txt.textContent='加载时间较长，可能是网络或云端服务响应慢。';
+    let box=document.getElementById('authRetryBox');
+    if(!box){box=document.createElement('div');box.id='authRetryBox';box.style.cssText='margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:8px';
+      const b=document.createElement('button');b.textContent='刷新重试';b.style.cssText='background:#1f5fd6;color:#fff;border:0;border-radius:8px;padding:8px 18px;font-size:13px;cursor:pointer';b.onclick=()=>location.reload();
+      box.appendChild(b);const c=document.getElementById('authChecking');if(c)c.appendChild(box);}
+  },12000));
+}
+function stopAuthSlowHint(){if(typeof clearTimeout!=='function')return;_authSlowTimers.forEach(clearTimeout);_authSlowTimers=[];}
+
 function authMsg(t,ok){const e=document.getElementById('authMsg');if(e){e.textContent=t||'';e.className='msg'+(ok?' ok':'');}}
-function showGate(show){const g=document.getElementById('authGate');const r=document.getElementById('appRoot');const c=document.getElementById('authChecking');if(g)g.className=show?'':'hidden';if(r){r.className=show?'blurred':'';r.style.display='';}if(c)c.className='hidden';}
+function showGate(show){stopAuthSlowHint();const g=document.getElementById('authGate');const r=document.getElementById('appRoot');const c=document.getElementById('authChecking');if(g)g.className=show?'':'hidden';if(r){r.className=show?'blurred':'';r.style.display='';}if(c)c.className='hidden';}
 function setAuthMode(m){
   authMode=m;
   const tg=document.getElementById('authToggle'),lf=document.getElementById('loginFields'),sf=document.getElementById('signupFields'),su=document.getElementById('authSubmit');
@@ -512,6 +533,7 @@ function initAccountMenu(){
 }
 
 async function bootstrap(){
+  startAuthSlowHint();
   try{
     await initCloud();bindAuth();
     const ok=await restoreSession();

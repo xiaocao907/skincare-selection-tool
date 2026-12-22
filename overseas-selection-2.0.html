@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>跨境护肤品选品决策看板 1.9.5</title>
 <style>
 :root{--bg:#f4f6f9;--panel:#ffffff;--panel2:#f0f3f8;--line:#dfe4ec;--txt:#1f2733;--mut:#57606e;--dim:#8b95a5;
@@ -837,7 +837,7 @@ function hotCardHtml(r,i){
       '<div style="display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap">'+
         '<button class="blueOpen" data-hd="'+i+'">看依据</button>'+
         '<button data-recasin="'+r.asin+'" style="display:inline-block;background:rgba(31,95,214,.06);border:1px solid rgba(31,95,214,.5);border-radius:6px;color:var(--blue);font-size:12px;padding:5px 12px;line-height:1.4;cursor:pointer">生成会议材料</button>'+
-        '<button data-promasin="'+r.asin+'" style="display:inline-block;background:rgba(230,184,92,.10);border:1px solid rgba(230,184,92,.6);border-radius:6px;color:#8a6500;font-size:12px;padding:5px 12px;line-height:1.4;cursor:pointer">生成种草图文</button>'+
+        '<button data-promasin="'+r.asin+'" style="display:inline-block;background:rgba(230,184,92,.10);border:1px solid rgba(230,184,92,.6);border-radius:6px;color:#8a6500;font-size:12px;padding:5px 12px;line-height:1.4;cursor:pointer">生成数据海报（内部）</button>'+
         '<button class="candBtn" data-candasin="'+r.asin+'">加入候选</button>'+
         '<a class="blueLink" href="'+r.url+'" target="_blank" rel="noopener">打开 Amazon 商品 →</a>'+
       '</div>'+
@@ -925,7 +925,7 @@ function renderHotHome(){
   });
   el.querySelectorAll('[data-recasin]').forEach(b=>b.onclick=()=>{
     window.location.href='recommend-1.9.html?asin='+encodeURIComponent(b.dataset.recasin);
-    el.querySelectorAll('[data-promasin]').forEach(p=>p.onclick=()=>{if(!promoOk(p.dataset.promasin)){alert('该品品牌Logo替换效果未达发布标准，暂不支持生成种草图文。');return;}window.location.href='recommend-1.9.html?asin='+encodeURIComponent(p.dataset.promasin)+'&promo=1';});
+    el.querySelectorAll('[data-promasin]').forEach(p=>p.onclick=()=>{if(!promoOk(p.dataset.promasin)){alert('该品品牌Logo替换效果未达发布标准，暂不支持生成数据海报。');return;}if(!confirm('提示：当前「生成数据海报」产出的是内部数据核对图（含月销/评分/ASIN），不是对外种草物料。\n对外图文请用独立工作台，由画师场景图＋秀才定稿文案排版生成。\n\n确认仍要生成内部数据海报？'))return;window.location.href='recommend-1.9.html?asin='+encodeURIComponent(p.dataset.promasin)+'&promo=1';});
   });
 }
 function hEsc(v){return String(v===null||v===undefined?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -1014,7 +1014,7 @@ function blueCardHtml(r,i){
       '<div style="display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap">'+
         '<button class="blueOpen" data-bd="'+i+'">看依据</button>'+
         '<button data-recasin="'+r.asin+'" style="display:inline-block;background:rgba(31,95,214,.06);border:1px solid rgba(31,95,214,.5);border-radius:6px;color:var(--blue);font-size:12px;padding:5px 12px;line-height:1.4;cursor:pointer">生成会议材料</button>'+
-        '<button data-promasin="'+r.asin+'" style="display:inline-block;background:rgba(230,184,92,.10);border:1px solid rgba(230,184,92,.6);border-radius:6px;color:#8a6500;font-size:12px;padding:5px 12px;line-height:1.4;cursor:pointer">生成种草图文</button>'+
+        '<button data-promasin="'+r.asin+'" style="display:inline-block;background:rgba(230,184,92,.10);border:1px solid rgba(230,184,92,.6);border-radius:6px;color:#8a6500;font-size:12px;padding:5px 12px;line-height:1.4;cursor:pointer">生成数据海报（内部）</button>'+
         '<button class="candBtn" data-candasin="'+r.asin+'">加入候选</button>'+
         '<a class="blueLink" href="'+r.url+'" target="_blank" rel="noopener">打开 Amazon 商品 →</a>'+
       '</div>'+
@@ -1061,7 +1061,7 @@ function renderBlueHome(){
   });
   el.querySelectorAll('[data-recasin]').forEach(b=>b.onclick=()=>{
     window.location.href='recommend-1.9.html?asin='+encodeURIComponent(b.dataset.recasin);
-    el.querySelectorAll('[data-promasin]').forEach(p=>p.onclick=()=>{if(!promoOk(p.dataset.promasin)){alert('该品品牌Logo替换效果未达发布标准，暂不支持生成种草图文。');return;}window.location.href='recommend-1.9.html?asin='+encodeURIComponent(p.dataset.promasin)+'&promo=1';});
+    el.querySelectorAll('[data-promasin]').forEach(p=>p.onclick=()=>{if(!promoOk(p.dataset.promasin)){alert('该品品牌Logo替换效果未达发布标准，暂不支持生成数据海报。');return;}if(!confirm('提示：当前「生成数据海报」产出的是内部数据核对图（含月销/评分/ASIN），不是对外种草物料。\n对外图文请用独立工作台，由画师场景图＋秀才定稿文案排版生成。\n\n确认仍要生成内部数据海报？'))return;window.location.href='recommend-1.9.html?asin='+encodeURIComponent(p.dataset.promasin)+'&promo=1';});
   });
 }
 // 未入榜样本：只展示「只差一条」的品，明确不构成推荐（F-06）
@@ -1515,7 +1515,7 @@ function renderCand(){
       '<td>'+hEsc(x.trend||'—')+'</td>'+
       '<td>'+(x.url?'<a class="blueLink" href="'+x.url+'" target="_blank" rel="noopener">核对商品</a> ':'')+
         '<button class="candBtn" data-recasin="'+x.asin+'" title="'+(x.gateOk?'生成该品会议材料（推荐口径）':'生成该品数据简报（未入榜，不构成推荐）')+'">生成会议材料</button> '+
-        '<button class="candBtn promoCand" data-promasin="'+x.asin+'" style="border-color:rgba(230,184,92,.6);color:#8a6500;background:rgba(230,184,92,.08)">生成种草图文</button> '+
+        '<button class="candBtn promoCand" data-promasin="'+x.asin+'" style="border-color:rgba(230,184,92,.6);color:#8a6500;background:rgba(230,184,92,.08)">生成数据海报（内部）</button> '+
         '<button class="candBtn danger" data-candrm="'+x.asin+'">移除</button></td></tr>';
   });
   h+='</tbody></table>';
@@ -1523,7 +1523,7 @@ function renderCand(){
   note.innerHTML='共 '+list.length+' 款：入榜 '+inCount+' 款、非入榜 '+outCount+' 款。全部商品均可点「生成会议材料」：<b>入榜品为推荐口径，未入榜品为中性单品数据简报、标注不构成推荐</b>；点「核对商品」回到 Amazon 自行判断。月销/增长为 A- 算法估算，只作相对排序。';
   wrap.querySelectorAll('[data-candrm]').forEach(b=>b.onclick=()=>candRemove(b.dataset.candrm));
   wrap.querySelectorAll('[data-recasin]').forEach(b=>b.onclick=()=>{window.location.href='recommend-1.9.html?asin='+encodeURIComponent(b.dataset.recasin);});
-  wrap.querySelectorAll('[data-promasin]').forEach(p=>p.onclick=()=>{if(!promoOk(p.dataset.promasin)){alert('该品品牌Logo替换效果未达发布标准，暂不支持生成种草图文。');return;}window.location.href='recommend-1.9.html?asin='+encodeURIComponent(p.dataset.promasin)+'&promo=1';});
+  wrap.querySelectorAll('[data-promasin]').forEach(p=>p.onclick=()=>{if(!promoOk(p.dataset.promasin)){alert('该品品牌Logo替换效果未达发布标准，暂不支持生成数据海报。');return;}if(!confirm('提示：当前「生成数据海报」产出的是内部数据核对图（含月销/评分/ASIN），不是对外种草物料。\n对外图文请用独立工作台，由画师场景图＋秀才定稿文案排版生成。\n\n确认仍要生成内部数据海报？'))return;window.location.href='recommend-1.9.html?asin='+encodeURIComponent(p.dataset.promasin)+'&promo=1';});
 }
 function renderCandButtons(){
   const mark=(sel)=>document.querySelectorAll(sel).forEach(b=>{
